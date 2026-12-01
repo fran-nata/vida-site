@@ -1,0 +1,10 @@
+---
+import TopicHubPage from '../../../components/TopicHubPage.astro';
+import { tags } from '../../../data/taxonomy';
+
+export function getStaticPaths() {
+  return tags.map((tag) => ({ params: { slug: tag.fr.slug }, props: { tag } }));
+}
+const { tag } = Astro.props;
+---
+<TopicHubPage tag={tag} />

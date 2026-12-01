@@ -1,0 +1,10 @@
+---
+import GlossaryTermPage from '../../../../components/GlossaryTermPage.astro';
+import { glossary } from '../../../../data/glossary';
+
+export function getStaticPaths() {
+  return glossary.map((term) => ({ params: { slug: term.en.slug }, props: { term } }));
+}
+const { term } = Astro.props;
+---
+<GlossaryTermPage term={term} lang="en" />

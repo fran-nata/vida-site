@@ -6,6 +6,8 @@
  * listed in `media`. Pages, cards, the homepage feature and the sitemap pick it up automatically.
  * Missing files render as clearly labelled placeholders (and log a warning at build time).
  */
+import type { TagKey } from './taxonomy';
+
 export type L = { fr: string; en: string };
 
 export interface ProjectImage {
@@ -53,6 +55,7 @@ export interface Project {
   mediaDir: string;
   type: 'commercial' | 'residential';
   published: boolean;
+  tags: TagKey[];
   /** Shown in the homepage "featured project" card. First published project wins if none is flagged. */
   featured?: boolean;
   media: {
@@ -75,6 +78,7 @@ export const projects: Project[] = [
     mediaDir: '/projets/clinique-dentaire',
     type: 'commercial',
     published: true,
+    tags: ['intimite', 'chaleur', 'eblouissement', 'commercial'],
     media: {
       hero: {
         file: 'hero.jpg',
@@ -383,6 +387,7 @@ export const projects: Project[] = [
     mediaDir: '/projets/maison-coin-de-rue',
     type: 'residential',
     published: true,
+    tags: ['intimite', 'chaleur', 'residentiel'],
     featured: true,
     media: {
       hero: {

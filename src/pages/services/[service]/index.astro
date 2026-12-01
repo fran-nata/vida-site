@@ -5,9 +5,12 @@ import ImagePlaceholder from '../../../components/ImagePlaceholder.astro';
 import LocationCard from '../../../components/LocationCard.astro';
 import FaqAccordion from '../../../components/FaqAccordion.astro';
 import ContactCta from '../../../components/ContactCta.astro';
+import RelatedContent from '../../../components/RelatedContent.astro';
+import type { TagKey } from '../../../data/taxonomy';
 import { services } from '../../../data/services';
 import { cities } from '../../../data/cities';
 import { site } from '../../../lib/site';
+const relatedTags: Record<string, TagKey[]> = { 'pellicule-solaire': ['chaleur', 'eblouissement', 'uv'], 'pellicule-intimite': ['intimite'], 'pellicule-securite': ['securite', 'vitrage'], 'pellicule-decorative': ['decoratif', 'intimite'], 'heat-control-window-film': ['chaleur', 'eblouissement', 'uv'], 'privacy-window-film': ['intimite'], 'security-window-film': ['securite', 'vitrage'], 'decorative-window-film': ['decoratif', 'intimite'] };
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -112,5 +115,6 @@ const serviceLd = {
 
   <FaqAccordion faqs={service.faqs} />
 
+  <RelatedContent tags={relatedTags[service.slug] ?? []} exclude={`/services/${service.slug}/`} />
   <ContactCta title="Réduisez la chaleur dès aujourd'hui" description={`Obtenez votre estimation gratuite pour la ${service.name.toLowerCase()}.`} />
 </Layout>

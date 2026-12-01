@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import SiteSearch from './SiteSearch.astro';
 interface Props {
   lang?: 'fr' | 'en';
   /** Path of this page's equivalent in the other language, for the FR/EN switcher. */
@@ -8,14 +9,14 @@ interface Props {
 const { lang = 'fr', alternatePath } = Astro.props;
 const isEn = lang === 'en';
 const home = isEn ? '/en/' : '/';
-const estimateAnchor = `${home}#estimate`;
+const estimateAnchor = isEn ? '/en/#estimate' : '/#estimateur';
 const switcherHref = isEn ? (alternatePath ?? '/') : (alternatePath ?? '/en/');
 ---
 <header id="site-header" class="sticky top-0 z-50 backdrop-blur-sm border-b" style="background-color: rgba(255,255,255,0.95); border-color: var(--color-border); transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4 sm:gap-6">
-    <Logo href={home} />
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-3 sm:gap-6">
+    <Logo href={home} class="shrink-0" />
     {isEn ? (
-      <nav class="hidden lg:flex gap-5 xl:gap-7 items-center">
+      <nav class="hidden xl:flex gap-6 2xl:gap-7 items-center">
         <a href="/en/services/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Services</a>
         <a href="/en/house-window-tint/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Window Tint</a>
         <a href="/en/projects/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Our Work</a>
@@ -25,7 +26,7 @@ const switcherHref = isEn ? (alternatePath ?? '/') : (alternatePath ?? '/en/');
         <a href="/en/blog/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Blog</a>
       </nav>
     ) : (
-      <nav class="hidden lg:flex gap-5 xl:gap-7 items-center">
+      <nav class="hidden xl:flex gap-6 2xl:gap-7 items-center">
         <a href="/services/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Services</a>
         <a href="/produits/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Produits</a>
         <a href="/projets/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Réalisations</a>
@@ -36,17 +37,20 @@ const switcherHref = isEn ? (alternatePath ?? '/') : (alternatePath ?? '/en/');
         <a href="/blog/" class="relative text-[15px] font-medium py-1 after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">Blogue</a>
       </nav>
     )}
-    <a href={estimateAnchor} class="btn-glow hidden sm:inline-block bg-accent text-white px-5 py-2.5 rounded-[10px] text-sm font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">{isEn ? 'Get an Estimate' : 'Estimation & Réservation'}</a>
-    <a href={switcherHref} class="font-heading hidden sm:inline-flex items-center gap-1 text-[13px] font-bold text-navy border border-border rounded-full px-3 py-1.5 hover:border-accent hover:text-accent transition-colors duration-200" aria-label={isEn ? 'Passer au français' : 'Switch to English'}>
-      {isEn ? 'FR' : 'EN'}
-    </a>
-    <button id="menu-toggle" type="button" aria-label={isEn ? 'Open menu' : 'Ouvrir le menu'} aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0 -mr-1.5">
-      <span class="menu-bar block w-6 h-[2px] bg-navy transition-transform duration-300"></span>
-      <span class="menu-bar block w-6 h-[2px] bg-navy transition-opacity duration-300"></span>
-      <span class="menu-bar block w-6 h-[2px] bg-navy transition-transform duration-300"></span>
-    </button>
+    <div class="flex items-center gap-1.5 sm:gap-3 xl:gap-4 shrink-0">
+      <SiteSearch lang={lang} />
+      <a href={estimateAnchor} class="btn-glow hidden sm:inline-block bg-accent text-white px-5 py-2.5 rounded-[10px] text-sm font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">{isEn ? 'Get an Estimate' : 'Estimation & Réservation'}</a>
+      <a href={switcherHref} class="font-heading hidden sm:inline-flex items-center gap-1 text-[13px] font-bold text-navy border border-border rounded-full px-3 py-1.5 hover:border-accent hover:text-accent transition-colors duration-200" aria-label={isEn ? 'Passer au français' : 'Switch to English'}>
+        {isEn ? 'FR' : 'EN'}
+      </a>
+      <button id="menu-toggle" type="button" aria-label={isEn ? 'Open menu' : 'Ouvrir le menu'} aria-expanded="false" aria-controls="mobile-nav" class="xl:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0 -mr-1.5">
+        <span class="menu-bar block w-6 h-[2px] bg-navy transition-transform duration-300"></span>
+        <span class="menu-bar block w-6 h-[2px] bg-navy transition-opacity duration-300"></span>
+        <span class="menu-bar block w-6 h-[2px] bg-navy transition-transform duration-300"></span>
+      </button>
+    </div>
   </div>
-  <nav id="mobile-nav" class="lg:hidden overflow-hidden" style="max-height: 0; transition: max-height 300ms ease;">
+  <nav id="mobile-nav" class="xl:hidden overflow-hidden" style="max-height: 0; transition: max-height 300ms ease;">
     {isEn ? (
       <div class="flex flex-col px-5 sm:px-8 pb-5 pt-1 gap-1 border-t border-border">
         <a href="/en/services/" class="text-[15px] font-medium py-2.5 border-b border-border">Services</a>
@@ -105,6 +109,6 @@ const switcherHref = isEn ? (alternatePath ?? '/') : (alternatePath ?? '/en/');
     };
     toggle.addEventListener('click', () => setOpen(!open));
     mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && open) setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1280 && open) setOpen(false); });
   }
 </script>

@@ -3,6 +3,7 @@ title: "House window tint vs. curtains: which blocks heat better?"
 description: "A comparison between house window tint and blackout curtains for reducing heat and glare in a home or office."
 date: "2026-03-12"
 category: "Thermal comfort"
+tags: ['chaleur', 'eblouissement', 'intimite', 'residentiel']
 image: "/images/comparaison-avant-apres-pellicule-solaire-maison-montreal.jpg"
 frSlug: "pellicule-solaire-vs-rideaux"
 ---

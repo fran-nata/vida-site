@@ -3,6 +3,7 @@ title: "Security window film: how to reinforce your windows against break-ins"
 description: "How security window film reinforces existing glass against impact, breakage, and residential or commercial break-in attempts."
 date: "2026-05-22"
 category: "Security"
+tags: ['securite', 'vitrage']
 image: "/images/impact-fissure-vitre-pellicule-securite-bureau-montreal.jpg"
 frSlug: "pellicule-securite-renforcer-fenetres"
 ---

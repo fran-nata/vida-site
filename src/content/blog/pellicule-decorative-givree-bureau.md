@@ -3,6 +3,7 @@ title: "Pellicule décorative givrée : moderniser son bureau à moindre coût"
 description: "Comment la pellicule décorative givrée modernise un bureau ou une clinique tout en délimitant les espaces, à moindre coût qu'une rénovation."
 date: "2026-07-21"
 category: "Décoratif"
+tags: ['decoratif', 'intimite', 'commercial']
 image: "/images/corridor-bureau-cloison-vitree-givree-rayures-montreal.jpg"
 enSlug: "frosted-decorative-film-modernize-office"
 ---

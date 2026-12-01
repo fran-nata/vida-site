@@ -3,6 +3,7 @@ title: "How much does house window tint cost in Quebec?"
 description: "Factors that shape the price of house window tint installation in Quebec: glass area, film type, accessibility."
 date: "2026-05-05"
 category: "Price & estimate"
+tags: ['chaleur', 'installation', 'residentiel']
 image: "/images/installation-pellicule-solaire-vue-montreal.jpg"
 frSlug: "cout-installation-pellicule-solaire-quebec"
 ---

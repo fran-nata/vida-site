@@ -3,6 +3,7 @@ title: "5 signes qu'il est temps d'installer une pellicule solaire chez vous"
 description: "5 signes indiquant qu'une pellicule solaire pour fenêtre pourrait améliorer le confort de votre maison : chaleur, éblouissement, décoloration, factures."
 date: "2026-07-03"
 category: "Confort thermique"
+tags: ['chaleur', 'eblouissement', 'uv', 'residentiel']
 image: "/images/reduction-eblouissement-chaleur-pellicule-solaire-fenetre.jpg"
 enSlug: "5-signs-you-need-house-window-tint"
 ---

@@ -3,6 +3,7 @@ title: "Pellicule anti-UV : protéger vos meubles et planchers du soleil"
 description: "Comment la pellicule anti-UV pour fenêtre protège vos meubles, planchers de bois et tissus contre la décoloration causée par le soleil."
 date: "2026-04-02"
 category: "Protection UV"
+tags: ['uv', 'residentiel']
 image: "/images/salon-lumineux-plancher-bois-fenetres-panoramiques-montreal.jpg"
 enSlug: "uv-window-film-protect-furniture"
 ---

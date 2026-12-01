@@ -161,3 +161,13 @@ a.btn-glow[href^="tel:"] {
     animation: none;
   }
 }
+
+/* Glossary terms auto-linked inside blog articles */
+.glossary-link {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+.glossary-link:hover {
+  color: var(--color-accent);
+}

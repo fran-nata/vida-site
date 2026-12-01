@@ -3,6 +3,7 @@ title: "Bathroom privacy window film: the complete guide"
 description: "A guide to choosing and installing bathroom privacy window film: frosted finishes, preserved brightness, moisture resistance."
 date: "2026-04-18"
 category: "Privacy film"
+tags: ['intimite', 'residentiel']
 image: "/images/salle-de-bain-fenetres-givrees-douche-vitree-montreal.jpg"
 frSlug: "pellicule-intimite-salle-de-bain-guide"
 ---

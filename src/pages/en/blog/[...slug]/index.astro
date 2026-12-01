@@ -4,7 +4,10 @@ import Layout from '../../../../components/Layout.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import ImagePlaceholder from '../../../../components/ImagePlaceholder.astro';
 import ContactCta from '../../../../components/ContactCta.astro';
+import RelatedContent from '../../../../components/RelatedContent.astro';
+import type { TagKey } from '../../../../data/taxonomy';
 import { site } from '../../../../lib/site';
+import { linkGlossaryTerms } from '../../../../lib/glossaryLinks';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blogEn');
@@ -16,6 +19,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// Link the first mention of glossary terms; falls back to the plain render if no HTML is exposed.
+const linkedHtml = post.rendered?.html ? linkGlossaryTerms(post.rendered.html, 'en') : null;
 const formattedDate = new Date(post.data.date).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const alternatePath = post.data.frSlug ? `/blog/${post.data.frSlug}/` : '/blog/';
 ---
@@ -40,10 +45,11 @@ const alternatePath = post.data.frSlug ? `/blog/${post.data.frSlug}/` : '/blog/'
       priority
     />
     <div class="prose-article text-base leading-relaxed text-ink">
-      <Content />
+      {linkedHtml ? <Fragment set:html={linkedHtml} /> : <Content />}
     </div>
   </article>
 
+  <RelatedContent tags={post.data.tags as TagKey[]} lang="en" exclude={`/en/blog/${post.id}/`} />
   <ContactCta lang="en" />
 </Layout>
 

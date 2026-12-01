@@ -3,6 +3,7 @@ title: "Pellicule d'intimité pour salle de bain : guide complet"
 description: "Guide pour choisir et installer une pellicule d'intimité pour salle de bain : finis givrés, luminosité conservée, résistance à l'humidité."
 date: "2026-04-18"
 category: "Pellicule d'intimité"
+tags: ['intimite', 'residentiel']
 image: "/images/salle-de-bain-fenetres-givrees-douche-vitree-montreal.jpg"
 enSlug: "bathroom-privacy-window-film-guide"
 ---

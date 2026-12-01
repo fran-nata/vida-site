@@ -1,0 +1,43 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactCta from './ContactCta.astro';
+import { getContentIndex } from '../lib/contentIndex';
+import { tags, topicHref } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const all = await getContentIndex(lang);
+---
+<Layout
+  title={isEn ? `Window film topics: heat, privacy, security and more | ${site.name}` : `Sujets : chaleur, intimité, sécurité et plus | ${site.name}`}
+  description={isEn ? 'Browse every guide, glossary term, project and film by topic: heat, glare, UV, privacy, security, decorative film, glass types and installation.' : "Parcourez nos guides, termes du lexique, réalisations et films par sujet : chaleur, éblouissement, UV, intimité, sécurité, décoratif, vitrage et installation."}
+  canonicalPath={isEn ? '/en/topics/' : '/sujets/'}
+  lang={lang}
+  alternatePath={isEn ? '/sujets/' : '/en/topics/'}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Topics' : 'Sujets' }]} />
+
+  <section class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-10 text-center">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Topics' : 'Sujets'}</p>
+    <h1 class="font-heading text-[28px] sm:text-[42px] font-extrabold tracking-tight mb-5 reveal reveal-d1">{isEn ? 'Browse by topic' : 'Parcourir par sujet'}</h1>
+    <p class="text-[17px] leading-relaxed text-muted max-w-[680px] mx-auto reveal reveal-d2">{isEn ? 'Each topic gathers our services, articles, glossary terms, projects and films on the same subject.' : 'Chaque sujet regroupe nos services, articles, termes du lexique, réalisations et films sur une même question.'}</p>
+  </section>
+
+  <ul class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {tags.map((t) => (
+      <li class="reveal">
+        <a href={topicHref(t.key, lang)} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
+          <span class="font-heading text-[18px] font-bold text-navy mb-2 group-hover:text-accent transition-colors duration-200">{t[lang].label}</span>
+          <span class="text-[14px] leading-relaxed text-muted mb-3">{t[lang].intro}</span>
+          <span class="mt-auto text-[13px] font-semibold text-accent">{all.filter((e) => e.tags.includes(t.key)).length} {isEn ? 'pages →' : 'pages →'}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <ContactCta lang={lang} />
+</Layout>

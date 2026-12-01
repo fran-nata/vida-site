@@ -1,0 +1,72 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactCta from './ContactCta.astro';
+import { getContentIndex, type Kind } from '../lib/contentIndex';
+import { tags, topicHref, type Tag } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  tag: Tag;
+  lang?: 'fr' | 'en';
+}
+const { tag, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const t = tag[lang];
+const all = await getContentIndex(lang);
+const matches = all.filter((e) => e.tags.includes(tag.key));
+const sections: { kind: Kind; title: string }[] = [
+  { kind: 'service', title: isEn ? 'Services' : 'Services' },
+  { kind: 'project', title: isEn ? 'Our work' : 'Réalisations' },
+  { kind: 'blog', title: isEn ? 'Articles' : 'Articles' },
+  { kind: 'glossary', title: isEn ? 'Glossary' : 'Lexique' },
+  { kind: 'product', title: isEn ? 'Tekton films' : 'Films Tekton' },
+];
+const indexHref = isEn ? '/en/topics/' : '/sujets/';
+const href = topicHref(tag.key, lang);
+---
+<Layout
+  title={isEn ? `${t.label}: window film guides, terms and projects | ${site.name}` : `${t.label} : guides, lexique et réalisations | ${site.name}`}
+  description={t.intro}
+  canonicalPath={href}
+  lang={lang}
+  alternatePath={topicHref(tag.key, isEn ? 'fr' : 'en')}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Topics' : 'Sujets', href: indexHref }, { label: t.label }]} />
+
+  <section class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-10 text-center">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Topic' : 'Sujet'}</p>
+    <h1 class="font-heading text-[28px] sm:text-[42px] font-extrabold tracking-tight mb-5 reveal reveal-d1">{t.label}</h1>
+    <p class="text-[17px] leading-relaxed text-muted max-w-[680px] mx-auto reveal reveal-d2">{t.intro}</p>
+  </section>
+
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-14 space-y-12">
+    {sections.map((s) => {
+      const items = matches.filter((m) => m.kind === s.kind);
+      if (!items.length) return null;
+      return (
+        <section aria-label={s.title}>
+          <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-5 reveal">{s.title} <span class="text-muted-2 font-semibold text-[16px]">({items.length})</span></h2>
+          <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {items.map((it) => (
+              <li class="reveal">
+                <a href={it.href} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
+                  <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-1.5 group-hover:text-accent transition-colors duration-200">{it.title}</span>
+                  <span class="text-[14px] leading-relaxed text-muted line-clamp-3">{it.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+
+    <div class="flex flex-wrap items-center gap-2 pt-2" data-pagefind-ignore>
+      <span class="text-[13px] font-semibold text-muted-2 mr-1">{isEn ? 'Other topics:' : 'Autres sujets :'}</span>
+      {tags.filter((x) => x.key !== tag.key).map((x) => (
+        <a href={topicHref(x.key, lang)} class="text-[13px] font-semibold text-navy bg-bg-light border border-border rounded-full px-3 py-1 hover:border-accent hover:text-accent transition-colors duration-200">{x[lang].label}</a>
+      ))}
+    </div>
+  </div>
+
+  <ContactCta lang={lang} />
+</Layout>

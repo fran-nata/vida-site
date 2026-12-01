@@ -3,6 +3,7 @@ title: "5 signs it's time for house window tint"
 description: "5 signs that house window tint could improve your home's comfort: heat, glare, fading, and high energy bills."
 date: "2026-07-03"
 category: "Thermal comfort"
+tags: ['chaleur', 'eblouissement', 'uv', 'residentiel']
 image: "/images/reduction-eblouissement-chaleur-pellicule-solaire-fenetre.jpg"
 frSlug: "5-signes-pellicule-solaire"
 ---

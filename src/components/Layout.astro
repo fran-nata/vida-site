@@ -70,7 +70,9 @@ const localBusinessLd = {
   </head>
   <body>
     <Header lang={lang} alternatePath={alternatePath} />
-    <slot />
+    <main data-pagefind-body>
+      <slot />
+    </main>
     <Footer lang={lang} />
     <CallButton lang={lang} />
     <CookieBanner lang={lang} />

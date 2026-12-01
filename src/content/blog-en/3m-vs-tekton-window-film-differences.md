@@ -3,6 +3,7 @@ title: "3M vs Tekton window film: what's the difference?"
 description: "A comparison between 3M and Tekton Performance Films for residential and commercial windows: optical clarity, heat rejection, warranty."
 date: "2026-06-09"
 category: "Products"
+tags: ['chaleur', 'uv', 'vitrage']
 image: "/images/comparaison-pellicule-fenetre-jour-soir-vue-montreal.jpg"
 frSlug: "pellicule-3m-vs-tekton-differences"
 ---

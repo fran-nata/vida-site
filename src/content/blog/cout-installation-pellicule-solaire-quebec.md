@@ -3,6 +3,7 @@ title: "Combien coûte l'installation de pellicule solaire au Québec ?"
 description: "Facteurs qui influencent le prix d'installation de pellicule solaire pour fenêtres au Québec : surface, type de pellicule, accessibilité."
 date: "2026-05-05"
 category: "Prix & estimation"
+tags: ['chaleur', 'installation', 'residentiel']
 image: "/images/installation-pellicule-solaire-vue-montreal.jpg"
 enSlug: "house-window-tint-cost-quebec"
 ---

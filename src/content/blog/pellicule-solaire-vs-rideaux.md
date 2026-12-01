@@ -3,6 +3,7 @@ title: "Pellicule solaire vs rideaux : que choisir pour bloquer la chaleur ?"
 description: "Comparaison entre pellicule solaire pour fenêtre et rideaux occultants pour réduire la chaleur et l'éblouissement dans une maison ou un bureau."
 date: "2026-03-12"
 category: "Confort thermique"
+tags: ['chaleur', 'eblouissement', 'intimite', 'residentiel']
 image: "/images/comparaison-avant-apres-pellicule-solaire-maison-montreal.jpg"
 enSlug: "house-window-tint-vs-curtains"
 ---

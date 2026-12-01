@@ -3,6 +3,7 @@ title: "UV window film: protecting your furniture and floors from the sun"
 description: "How UV window film protects your furniture, wood floors, and fabrics from sun fading."
 date: "2026-04-02"
 category: "UV protection"
+tags: ['uv', 'residentiel']
 image: "/images/salon-lumineux-plancher-bois-fenetres-panoramiques-montreal.jpg"
 frSlug: "pellicule-anti-uv-proteger-meubles"
 ---

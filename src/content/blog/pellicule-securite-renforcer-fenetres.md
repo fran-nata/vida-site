@@ -3,6 +3,7 @@ title: "Pellicule de sécurité : comment renforcer vos fenêtres contre l'effra
 description: "Comment la pellicule de sécurité renforce le vitrage existant contre les chocs, le bris et les tentatives d'effraction résidentielles et commerciales."
 date: "2026-05-22"
 category: "Sécurité"
+tags: ['securite', 'vitrage']
 image: "/images/impact-fissure-vitre-pellicule-securite-bureau-montreal.jpg"
 enSlug: "security-window-film-reinforce-windows"
 ---

@@ -3,6 +3,7 @@ title: "Frosted decorative film: modernize your office for less"
 description: "How frosted decorative window film modernizes an office or clinic while defining spaces, for less than a renovation."
 date: "2026-07-21"
 category: "Decorative"
+tags: ['decoratif', 'intimite', 'commercial']
 image: "/images/corridor-bureau-cloison-vitree-givree-rayures-montreal.jpg"
 frSlug: "pellicule-decorative-givree-bureau"
 ---

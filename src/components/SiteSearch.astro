@@ -1,0 +1,103 @@
+---
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const label = isEn ? 'Search the site' : 'Rechercher sur le site';
+---
+<button
+  type="button"
+  id="site-search-open"
+  aria-label={label}
+  aria-haspopup="dialog"
+  class="shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-navy hover:bg-bg-light hover:text-accent transition-colors duration-200"
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+</button>
+
+<dialog id="site-search-dialog" aria-label={label} class="site-search-dialog">
+  <div class="flex items-center justify-between gap-4 mb-3">
+    <p class="font-heading text-[17px] font-bold text-navy">{label}</p>
+    <button type="button" id="site-search-close" class="w-9 h-9 flex items-center justify-center rounded-full text-navy hover:bg-bg-light" aria-label={isEn ? 'Close search' : 'Fermer la recherche'}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <div id="site-search-ui"></div>
+  <p id="site-search-unavailable" class="hidden text-[14px] text-muted">
+    {isEn ? 'Search is available on the published site.' : 'La recherche est disponible sur le site publié.'}
+  </p>
+</dialog>
+
+<style is:global>
+  .site-search-dialog {
+    width: min(720px, calc(100% - 32px));
+    max-height: calc(100dvh - 64px);
+    margin: 32px auto auto;
+    padding: 20px;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(30, 23, 56, 0.25);
+    overflow-y: auto;
+  }
+  .site-search-dialog::backdrop {
+    background: rgba(30, 23, 56, 0.45);
+  }
+  #site-search-ui {
+    --pagefind-ui-primary: var(--color-navy);
+    --pagefind-ui-text: var(--color-ink);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--color-bg-light);
+    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-font: var(--font-body);
+    --pagefind-ui-scale: 0.85;
+  }
+</style>
+
+<script>
+  const openBtn = document.getElementById('site-search-open');
+  const dialog = document.getElementById('site-search-dialog') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('site-search-close');
+  let loaded: Promise<void> | null = null;
+
+  const loadPagefind = () => {
+    if (loaded) return loaded;
+    loaded = new Promise<void>((resolve) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/pagefind/pagefind-ui.css';
+      document.head.appendChild(css);
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        // @ts-expect-error PagefindUI is provided by the script above
+        new window.PagefindUI({ element: '#site-search-ui', showSubResults: true, showImages: false, resetStyles: false, autofocus: true });
+        resolve();
+      };
+      script.onerror = () => {
+        document.getElementById('site-search-unavailable')?.classList.remove('hidden');
+        resolve();
+      };
+      document.head.appendChild(script);
+    });
+    return loaded;
+  };
+
+  openBtn?.addEventListener('click', async () => {
+    if (!dialog) return;
+    dialog.showModal();
+    await loadPagefind();
+    (dialog.querySelector('input') as HTMLInputElement | null)?.focus();
+  });
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && dialog && !dialog.open) {
+      e.preventDefault();
+      openBtn?.click();
+    }
+  });
+</script>

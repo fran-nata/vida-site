@@ -1,0 +1,144 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import RelatedContent from './RelatedContent.astro';
+import ContactCta from './ContactCta.astro';
+import { guideHref, type Guide } from '../data/guides';
+import { glossaryByKey, glossaryHref, serviceLinks, type GlossaryTerm } from '../data/glossary';
+import { products } from '../data/products';
+import { productsEn } from '../data/productsEn';
+import { projects } from '../data/projects';
+import { tagByKey, topicHref } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  guide: Guide;
+  lang?: 'fr' | 'en';
+}
+const { guide, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const c = guide[lang];
+const href = guideHref(guide, lang);
+const indexHref = isEn ? '/en/guides/' : '/guides/';
+const terms = guide.glossary.map((k) => glossaryByKey(k)).filter((g): g is GlossaryTerm => !!g);
+const productList = (guide.products ?? [])
+  .map((slug) => (isEn ? productsEn : products).find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => !!p);
+const project = guide.project ? projects.find((p) => p.id === guide.project && p.published) : undefined;
+const service = serviceLinks[guide.service][lang];
+const estimateHref = isEn ? '/en/#estimate' : '/#estimateur';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: c.title,
+  description: c.short,
+  inLanguage: lang === 'en' ? 'en-CA' : 'fr-CA',
+  mainEntityOfPage: `${site.domain}${href}`,
+  author: { '@type': 'Organization', name: site.name, url: site.domain },
+  publisher: { '@type': 'Organization', name: site.name, url: site.domain },
+};
+---
+<Layout
+  title={`${c.title} | ${isEn ? 'Guide' : 'Guide pratique'} ${site.name}`}
+  description={c.short}
+  canonicalPath={href}
+  lang={lang}
+  alternatePath={guideHref(guide, isEn ? 'fr' : 'en')}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Guides' : 'Guides', href: indexHref }, { label: c.title }]} />
+
+  <article class="max-w-[800px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-4">
+    <div class="flex flex-wrap items-center gap-2 mb-4 reveal">
+      <span class="text-[13px] font-bold tracking-wide uppercase text-accent mr-1">{isEn ? 'Practical guide' : 'Guide pratique'}</span>
+      {guide.tags.slice(0, 2).map((t) => (
+        <a href={topicHref(t, lang)} class="text-[12px] font-semibold text-navy bg-bg-light border border-border rounded-full px-2.5 py-0.5 hover:border-accent hover:text-accent transition-colors duration-200">{tagByKey(t)[lang].label}</a>
+      ))}
+    </div>
+    <h1 class="font-heading text-[26px] sm:text-[38px] font-extrabold tracking-tight leading-tight mb-5 reveal reveal-d1">{c.title}</h1>
+    <p class="text-[18px] leading-relaxed text-ink font-medium mb-5 reveal reveal-d2">{c.short}</p>
+    <p class="text-base leading-relaxed text-muted reveal reveal-d3">{c.intro}</p>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-4">{isEn ? 'Why it happens' : 'Pourquoi ça arrive'}</h2>
+    <div class="space-y-4 text-base leading-relaxed text-muted">
+      {c.why.map((p) => <p>{p}</p>)}
+    </div>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-5">{isEn ? 'The possible solutions' : 'Les solutions possibles'}</h2>
+    <ol class="space-y-4">
+      {c.options.map((o, i) => (
+        <li class="flex gap-4 bg-white border border-border rounded-2xl p-5 sm:p-6">
+          <span class="w-8 h-8 shrink-0 rounded-full bg-bg-light text-navy font-heading font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3 class="font-heading text-[17px] font-bold mb-1.5">{o.title}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{o.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section class="mt-11 bg-bg-light rounded-2xl p-6 sm:p-7" aria-labelledby="advice-title">
+      <h2 id="advice-title" class="font-heading text-[20px] font-bold mb-2">{isEn ? 'Our advice' : 'Notre conseil'}</h2>
+      <p class="text-[15px] leading-relaxed text-ink">{c.advice}</p>
+    </section>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-4">{isEn ? 'Good to know' : 'À savoir'}</h2>
+    <ul class="space-y-2.5">
+      {c.limits.map((l) => (
+        <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">!</span><span>{l}</span></li>
+      ))}
+    </ul>
+
+    {project && (
+      <a href={isEn ? `/en/projects/${project.en.slug}/` : `/projets/${project.fr.slug}/`} class="group mt-11 flex flex-col sm:flex-row gap-4 items-start bg-white border border-border rounded-2xl p-5 sm:p-6 hover:shadow-lg hover:border-transparent transition-all duration-200">
+        <img src={`${project.mediaDir}/${project.media.hero.file}`} alt="" loading="lazy" class="w-full sm:w-40 aspect-[4/3] object-cover rounded-xl" />
+        <span>
+          <span class="block text-[12px] font-bold uppercase tracking-wide text-accent mb-1">{isEn ? 'A real project' : 'Un cas réel'}</span>
+          <span class="block font-heading text-[17px] font-bold text-navy leading-snug mb-1.5 group-hover:text-accent transition-colors duration-200">{project[lang].title}</span>
+          <span class="block text-[14px] leading-relaxed text-muted">{project[lang].cardSummary}</span>
+        </span>
+      </a>
+    )}
+
+    {productList.length > 0 && (
+      <section class="mt-11" aria-labelledby="films-title">
+        <h2 id="films-title" class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-4">{isEn ? 'Tekton films to consider' : 'Films Tekton à considérer'}</h2>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {productList.map((p) => (
+            <li>
+              <a href={isEn ? `/en/products/#${p.slug}` : `/produits/#${p.slug}`} class="block h-full bg-white border border-border rounded-2xl p-4 hover:border-accent transition-colors duration-200">
+                <span class="block font-heading text-[16px] font-bold text-navy">Tekton {p.name}</span>
+                <span class="block text-[14px] text-muted">{p.tagline}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="text-[13px] text-muted-2 mt-3">{isEn ? 'The right film depends on your glass and goals; we confirm it during the free assessment.' : "Le bon film dépend de votre vitrage et de vos objectifs ; nous le confirmons lors de l'évaluation gratuite."}</p>
+      </section>
+    )}
+
+    {terms.length > 0 && (
+      <div class="mt-10">
+        <h2 class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Useful terms' : 'Termes utiles'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {terms.map((t) => (
+            <li><a href={glossaryHref(t, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{t[lang].term}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <aside class="mt-11 bg-navy text-white rounded-2xl p-6 sm:p-7" data-pagefind-ignore>
+      <p class="font-heading text-[18px] font-bold mb-2">{isEn ? 'Not sure which solution fits your windows?' : 'Pas certain de la solution pour vos fenêtres ?'}</p>
+      <p class="text-[15px] leading-relaxed text-footer-muted mb-5">{isEn ? 'We assess your glass on site and recommend the right option, free of charge.' : 'Nous évaluons votre vitrage sur place et recommandons la bonne option, gratuitement.'}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={estimateHref} class="btn-glow inline-block px-6 py-3 rounded-[10px] text-[15px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5">{isEn ? 'Get an estimate' : 'Demander une estimation'}</a>
+        <a href={service.href} class="font-heading inline-block border-2 border-white text-white px-6 py-3 rounded-[10px] text-[15px] font-bold transition-all duration-200 hover:bg-white hover:text-navy">{service.label} →</a>
+      </div>
+    </aside>
+  </article>
+
+  <FaqAccordion faqs={c.faq} title={isEn ? 'Frequently asked questions' : 'Questions fréquentes'} />
+  <RelatedContent tags={guide.tags} lang={lang} exclude={href} />
+  <ContactCta lang={lang} />
+</Layout>

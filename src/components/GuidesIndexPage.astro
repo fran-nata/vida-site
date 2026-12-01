@@ -1,0 +1,64 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactCta from './ContactCta.astro';
+import { guides, guideHref } from '../data/guides';
+import { tags } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+// Each guide is listed once, under its first (main) tag.
+const sections = tags
+  .map((t) => ({ tag: t, items: guides.filter((g) => g.tags[0] === t.key) }))
+  .filter((s) => s.items.length > 0);
+---
+<Layout
+  title={isEn ? `Window film guides: ${guides.length} common problems solved | ${site.name}` : `Guides pratiques : ${guides.length} problèmes de fenêtres et leurs solutions | ${site.name}`}
+  description={isEn ? 'Room too hot, glare on screens, neighbours seeing in, faded floors, vulnerable glass: practical guides to the most common window problems and their solutions.' : "Pièce trop chaude, reflets sur l'écran, vis-à-vis, plancher décoloré, vitrage vulnérable : des guides pratiques sur les problèmes de fenêtres les plus courants et leurs solutions."}
+  canonicalPath={isEn ? '/en/guides/' : '/guides/'}
+  lang={lang}
+  alternatePath={isEn ? '/guides/' : '/en/guides/'}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: 'Guides' }]} />
+
+  <section class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-8 text-center">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Practical guides' : 'Guides pratiques'}</p>
+    <h1 class="font-heading text-[28px] sm:text-[42px] font-extrabold tracking-tight mb-5 reveal reveal-d1">{isEn ? 'Your window problems, solved' : 'Vos problèmes de fenêtres, et comment les régler'}</h1>
+    <p class="text-[17px] leading-relaxed text-muted max-w-[680px] mx-auto reveal reveal-d2">
+      {isEn
+        ? `${guides.length} practical guides: why the problem happens, the possible solutions, our advice and the limits to know.`
+        : `${guides.length} guides pratiques : pourquoi le problème survient, les solutions possibles, notre conseil et les limites à connaître.`}
+    </p>
+  </section>
+
+  <nav aria-label={isEn ? 'Guide topics' : 'Sujets des guides'} class="max-w-[1000px] mx-auto px-5 sm:px-8 pb-10" data-pagefind-ignore>
+    <ul class="flex flex-wrap justify-center gap-2">
+      {sections.map((s) => (
+        <li><a href={`#${s.tag[lang].slug}`} class="inline-block text-[13px] font-semibold text-navy bg-bg-light border border-border rounded-full px-3 py-1 hover:border-accent hover:text-accent transition-colors duration-200">{s.tag[lang].label} ({s.items.length})</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-16 space-y-12">
+    {sections.map((s) => (
+      <section id={s.tag[lang].slug} aria-labelledby={`h-${s.tag.key}`}>
+        <h2 id={`h-${s.tag.key}`} class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-5">{s.tag[lang].label}</h2>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {s.items.map((g) => (
+            <li>
+              <a href={guideHref(g, lang)} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
+                <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-2 group-hover:text-accent transition-colors duration-200">{g[lang].title}</span>
+                <span class="text-[14px] leading-relaxed text-muted line-clamp-3">{g[lang].short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <ContactCta lang={lang} />
+</Layout>

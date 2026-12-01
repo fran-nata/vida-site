@@ -5,10 +5,11 @@ import { products } from '../data/products';
 import { productsEn } from '../data/productsEn';
 import { publishedProjects } from '../data/projects';
 import { glossary, glossaryHref } from '../data/glossary';
+import { guides, guideHref } from '../data/guides';
 import type { TagKey } from '../data/taxonomy';
 
 export type Lang = 'fr' | 'en';
-export type Kind = 'service' | 'glossary' | 'blog' | 'project' | 'product';
+export type Kind = 'service' | 'guide' | 'glossary' | 'blog' | 'project' | 'product';
 
 export interface IndexEntry {
   kind: Kind;
@@ -39,6 +40,7 @@ const productTags: Record<string, TagKey[]> = {
 export const kindLabel = (kind: Kind, lang: Lang): string =>
   ({
     service: lang === 'en' ? 'Service' : 'Service',
+    guide: lang === 'en' ? 'Guide' : 'Guide pratique',
     glossary: lang === 'en' ? 'Glossary' : 'Lexique',
     blog: lang === 'en' ? 'Blog' : 'Blogue',
     project: lang === 'en' ? 'Our work' : 'Réalisation',
@@ -67,6 +69,10 @@ export async function getContentIndex(lang: Lang): Promise<IndexEntry[]> {
       ? { kind: 'service', title: 'House window tint', description: 'Residential window tint for houses and condos in Montreal and nearby areas.', href: '/en/house-window-tint/', tags: ['residentiel', 'chaleur', 'intimite'] }
       : { kind: 'service', title: 'Vitres teintées résidentielles', description: 'Vitres teintées pour maisons et condos à Montréal et dans les environs.', href: '/vitres-teintees/', tags: ['residentiel', 'chaleur', 'intimite'] },
   );
+
+  for (const g of guides) {
+    entries.push({ kind: 'guide', title: g[lang].title, description: g[lang].short, href: guideHref(g, lang), tags: g.tags });
+  }
 
   for (const g of glossary) {
     entries.push({ kind: 'glossary', title: g[lang].term, description: g[lang].short, href: glossaryHref(g, lang), tags: g.tags });
@@ -106,7 +112,7 @@ export async function getContentIndex(lang: Lang): Promise<IndexEntry[]> {
 export async function getRelated(lang: Lang, tags: TagKey[], excludeHref: string | undefined, limit = 6, perKind = 2): Promise<IndexEntry[]> {
   const all = await getContentIndex(lang);
   const want = new Set(tags);
-  const kindOrder: Kind[] = ['glossary', 'blog', 'project', 'service', 'product'];
+  const kindOrder: Kind[] = ['guide', 'glossary', 'blog', 'project', 'service', 'product'];
   const scored = all
     .filter((e) => e.href !== excludeHref)
     .map((e) => ({ e, score: e.tags.filter((t) => want.has(t)).length }))

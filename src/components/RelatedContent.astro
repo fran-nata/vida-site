@@ -23,7 +23,7 @@ const topics = [...new Set(tags)].slice(0, 6);
       {items.map((it) => (
         <li class="reveal">
           <a href={it.href} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
-            <span class="text-[11px] font-bold uppercase tracking-wide text-accent mb-1.5">{kindLabel(it.kind, lang)}</span>
+            <span class="text-[12px] font-bold uppercase tracking-wide text-accent mb-1.5">{kindLabel(it.kind, lang)}</span>
             <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-1.5 group-hover:text-accent transition-colors duration-200">{it.title}</span>
             <span class="text-[14px] leading-relaxed text-muted line-clamp-3">{it.description}</span>
           </a>

@@ -17,7 +17,7 @@ const delayClass = index > 0 ? `reveal-d${Math.min(index, 8)}` : '';
     <div class="transition-transform duration-500 group-hover:scale-110">
       <ImagePlaceholder caption={service.photoCaption} hue={service.hue} aspect="aspect-[4/3]" class="rounded-none" src={service.photo} />
     </div>
-    <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+    <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[12px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
       <span aria-hidden="true">{service.icon}</span> {service.tagline}
     </span>
   </div>
@@ -30,7 +30,7 @@ const delayClass = index > 0 ? `reveal-d${Math.min(index, 8)}` : '';
       ))}
     </ul>
     <div class="mt-auto pt-4 border-t border-border flex items-center justify-between gap-3">
-      <span class="text-[11px] text-muted-2">{service.tags}</span>
+      <span class="text-[12px] text-muted-2">{service.tags}</span>
     </div>
     <a href={resolvedHref} class="mt-3 text-[13px] font-bold text-accent inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">{isEn ? 'Estimate & Booking →' : 'Estimation & Réservation →'}</a>
   </div>

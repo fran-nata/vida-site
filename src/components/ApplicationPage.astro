@@ -1,0 +1,122 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import ServiceCta from './ServiceCta.astro';
+import RelatedContent from './RelatedContent.astro';
+import ContactCta from './ContactCta.astro';
+import { applicationHref, type Application } from '../data/applications';
+import { guides, guideHref } from '../data/guides';
+import { glossaryByKey, glossaryHref } from '../data/glossary';
+import { products } from '../data/products';
+import { productsEn } from '../data/productsEn';
+import { filmHref } from '../data/films';
+import { tagByKey, topicHref } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  app: Application;
+  lang?: 'fr' | 'en';
+}
+const { app, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const c = app[lang];
+const href = applicationHref(app, lang);
+const indexHref = isEn ? '/en/applications/' : '/applications/';
+const appGuides = app.guides.map((k) => guides.find((g) => g.key === k)).filter((g) => !!g);
+const films = app.products.map((s) => (isEn ? productsEn : products).find((p) => p.slug === s)).filter((p) => !!p);
+const terms = app.glossary.map((k) => glossaryByKey(k)).filter((g) => !!g);
+---
+<Layout
+  title={`${c.title} | ${site.name}`}
+  description={c.short}
+  canonicalPath={href}
+  lang={lang}
+  alternatePath={applicationHref(app, isEn ? 'fr' : 'en')}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Applications' : 'Applications', href: indexHref }, { label: c.title }]} />
+
+  <article class="max-w-[800px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-4">
+    <div class="flex flex-wrap items-center gap-2 mb-4 reveal">
+      <span class="text-[13px] font-bold tracking-wide uppercase text-accent mr-1">{app.group === 'residential' ? (isEn ? 'Residential' : 'Résidentiel') : 'Commercial'}</span>
+      {app.tags.slice(0, 2).map((t) => (
+        <a href={topicHref(t, lang)} class="text-[12px] font-semibold text-navy bg-bg-light border border-border rounded-full px-2.5 py-0.5 hover:border-accent hover:text-accent transition-colors duration-200">{tagByKey(t)[lang].label}</a>
+      ))}
+    </div>
+    <h1 class="font-heading text-[26px] sm:text-[38px] font-extrabold tracking-tight leading-tight mb-5 reveal reveal-d1">{c.title}</h1>
+    <p class="text-[18px] leading-relaxed text-ink font-medium mb-5 reveal reveal-d2">{c.short}</p>
+    <p class="text-base leading-relaxed text-muted reveal reveal-d3">{c.intro}</p>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-4">{isEn ? 'The most common problems' : 'Les problèmes les plus fréquents'}</h2>
+    <ul class="space-y-2.5">
+      {c.problems.map((p) => (
+        <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">•</span><span>{p}</span></li>
+      ))}
+    </ul>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-5">{isEn ? 'Which film fits?' : 'Quel type de film ?'}</h2>
+    <ul class="space-y-4">
+      {c.film.map((f) => (
+        <li class="bg-white border border-border rounded-2xl p-5 sm:p-6">
+          <h3 class="font-heading text-[17px] font-bold mb-1.5">{f.title}</h3>
+          <p class="text-[15px] leading-relaxed text-muted">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    {films.length > 0 && (
+      <section class="mt-8" aria-labelledby="films-title">
+        <h2 id="films-title" class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Tekton films to consider' : 'Films Tekton à considérer'}</h2>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {films.map((p) => (
+            <li>
+              <a href={filmHref(p!.slug, lang)} class="block h-full bg-white border border-border rounded-2xl p-4 hover:border-accent transition-colors duration-200">
+                <span class="block font-heading text-[16px] font-bold text-navy">Tekton {p!.name}</span>
+                <span class="block text-[14px] text-muted">{p!.tagline}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-4">{isEn ? 'What we check on site' : 'Ce que nous vérifions sur place'}</h2>
+    <ul class="space-y-2.5">
+      {c.check.map((p) => (
+        <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">✓</span><span>{p}</span></li>
+      ))}
+    </ul>
+
+    {appGuides.length > 0 && (
+      <section class="mt-11" aria-labelledby="guides-title">
+        <h2 id="guides-title" class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-4">{isEn ? 'Go deeper: detailed guides' : 'Pour aller plus loin : les guides détaillés'}</h2>
+        <ul class="space-y-3">
+          {appGuides.map((g) => (
+            <li>
+              <a href={guideHref(g!, lang)} class="group block bg-white border border-border rounded-2xl p-4 sm:p-5 hover:shadow-lg hover:border-transparent transition-all duration-200">
+                <span class="block font-heading text-[16px] font-bold leading-snug text-navy mb-1 group-hover:text-accent transition-colors duration-200">{g![lang].title}</span>
+                <span class="block text-[14px] leading-relaxed text-muted line-clamp-2">{g![lang].short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {terms.length > 0 && (
+      <div class="mt-10">
+        <h2 class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Useful terms' : 'Termes utiles'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {terms.map((t) => (
+            <li><a href={glossaryHref(t!, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{t![lang].term}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="mt-11"><ServiceCta service={app.service} lang={lang} /></div>
+  </article>
+
+  <FaqAccordion faqs={c.faq} title={isEn ? 'Frequently asked questions' : 'Questions fréquentes'} />
+  <RelatedContent tags={app.tags} lang={lang} exclude={href} />
+  <ContactCta lang={lang} />
+</Layout>

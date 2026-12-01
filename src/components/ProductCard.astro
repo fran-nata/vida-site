@@ -1,6 +1,7 @@
 ---
 import type { Product } from '../data/products';
 import ImagePlaceholder from './ImagePlaceholder.astro';
+import { filmHref } from '../data/films';
 interface Props {
   product: Product;
   index?: number;
@@ -49,6 +50,9 @@ const serviceHref = isEn ? `/en/services/${product.serviceSlug}/` : `/services/$
     ))}
   </div>
 
+  <a href={filmHref(product.slug, lang)} class="text-[13px] font-bold text-navy inline-flex items-center gap-1 mb-2 hover:text-accent transition-colors duration-200">
+    {isEn ? 'Full film page →' : 'Fiche détaillée du film →'}
+  </a>
   <a href={serviceHref} class="text-[13px] font-bold text-accent inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
     {isEn ? 'See related service →' : 'Voir le service associé →'}
   </a>

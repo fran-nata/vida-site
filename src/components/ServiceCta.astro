@@ -1,0 +1,20 @@
+---
+import { serviceLinks, type ServiceKey } from '../data/glossary';
+interface Props {
+  service: ServiceKey;
+  lang?: 'fr' | 'en';
+  title?: string;
+}
+const { service, lang = 'fr', title } = Astro.props;
+const isEn = lang === 'en';
+const link = serviceLinks[service][lang];
+const estimateHref = isEn ? '/en/#estimate' : '/#estimateur';
+---
+<aside class="bg-navy text-white rounded-2xl p-6 sm:p-7" data-pagefind-ignore>
+  <p class="font-heading text-[18px] font-bold mb-2">{title ?? (isEn ? 'Not sure what fits your windows?' : 'Pas certain de ce qui convient à vos fenêtres ?')}</p>
+  <p class="text-[15px] leading-relaxed text-footer-muted mb-5">{isEn ? 'We assess your glass on site and recommend the right option, free of charge.' : 'Nous évaluons votre vitrage sur place et recommandons la bonne option, gratuitement.'}</p>
+  <div class="flex flex-wrap gap-3">
+    <a href={estimateHref} class="btn-glow inline-block px-6 py-3 rounded-[10px] text-[15px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5">{isEn ? 'Get an estimate' : 'Demander une estimation'}</a>
+    <a href={link.href} class="font-heading inline-block border-2 border-white text-white px-6 py-3 rounded-[10px] text-[15px] font-bold transition-all duration-200 hover:bg-white hover:text-navy">{link.label} →</a>
+  </div>
+</aside>

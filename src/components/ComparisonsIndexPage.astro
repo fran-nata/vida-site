@@ -1,0 +1,52 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactCta from './ContactCta.astro';
+import { comparisons, comparisonHref } from '../data/comparisons';
+import { site } from '../lib/site';
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const filmKeys = new Set(['nocturna-visio', 'clarion-keramos', 'silver-bronze', 'frost-fortis-specialty']);
+const groups = [
+  { title: isEn ? 'Film types and alternatives' : 'Types de films et alternatives', items: comparisons.filter((c) => !filmKeys.has(c.key)) },
+  { title: isEn ? 'Tekton film vs Tekton film' : 'Film Tekton contre film Tekton', items: comparisons.filter((c) => filmKeys.has(c.key)) },
+];
+---
+<Layout
+  title={isEn ? `Window Film Comparisons: ${comparisons.length} Side-by-Side Guides | ${site.name}` : `Comparatifs pellicules pour fenêtres : ${comparisons.length} guides côte à côte | ${site.name}`}
+  description={isEn ? 'Reflective or ceramic, frosted or reflective, film or exterior shades, Nocturna or Visio: side-by-side comparisons to choose the right window film.' : "Réfléchissante ou céramique, givré ou réfléchissant, pellicule ou toiles extérieures, Nocturna ou Visio : des comparatifs côte à côte pour choisir la bonne pellicule."}
+  canonicalPath={isEn ? '/en/comparisons/' : '/comparatifs/'}
+  lang={lang}
+  alternatePath={isEn ? '/comparatifs/' : '/en/comparisons/'}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Comparisons' : 'Comparatifs' }]} />
+
+  <section class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-10 text-center">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Comparisons' : 'Comparatifs'}</p>
+    <h1 class="font-heading text-[28px] sm:text-[42px] font-extrabold tracking-tight mb-5 reveal reveal-d1">{isEn ? 'Compare before you choose' : 'Comparer avant de choisir'}</h1>
+    <p class="text-[17px] leading-relaxed text-muted max-w-[680px] mx-auto reveal reveal-d2">{isEn ? 'Side-by-side comparisons: what each option does, when to choose it and what to watch for. Film figures come straight from the manufacturer’s data.' : "Des comparatifs côte à côte : ce que fait chaque option, quand la choisir et ce qu'il faut surveiller. Les chiffres des films viennent directement des données du fabricant."}</p>
+  </section>
+
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-16 space-y-12">
+    {groups.map((g, i) => (
+      <section aria-labelledby={`h-${i}`}>
+        <h2 id={`h-${i}`} class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-5">{g.title}</h2>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {g.items.map((c) => (
+            <li>
+              <a href={comparisonHref(c, lang)} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
+                <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-2 group-hover:text-accent transition-colors duration-200">{c[lang].title}</span>
+                <span class="text-[14px] leading-relaxed text-muted line-clamp-3">{c[lang].short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <ContactCta lang={lang} />
+</Layout>

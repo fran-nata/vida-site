@@ -1,0 +1,10 @@
+---
+import ApplicationPage from '../../../components/ApplicationPage.astro';
+import { applications } from '../../../data/applications';
+
+export function getStaticPaths() {
+  return applications.map((app) => ({ params: { slug: app.fr.slug }, props: { app } }));
+}
+const { app } = Astro.props;
+---
+<ApplicationPage app={app} />

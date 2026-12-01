@@ -9,6 +9,7 @@ import { glossaryByKey, glossaryHref, serviceLinks, type GlossaryTerm } from '..
 import { products } from '../data/products';
 import { productsEn } from '../data/productsEn';
 import { projects } from '../data/projects';
+import { filmHref } from '../data/films';
 import { tagByKey, topicHref } from '../data/taxonomy';
 import { site } from '../lib/site';
 interface Props {
@@ -106,7 +107,7 @@ const ld = {
         <ul class="grid sm:grid-cols-2 gap-3">
           {productList.map((p) => (
             <li>
-              <a href={isEn ? `/en/products/#${p.slug}` : `/produits/#${p.slug}`} class="block h-full bg-white border border-border rounded-2xl p-4 hover:border-accent transition-colors duration-200">
+              <a href={filmHref(p.slug, lang)} class="block h-full bg-white border border-border rounded-2xl p-4 hover:border-accent transition-colors duration-200">
                 <span class="block font-heading text-[16px] font-bold text-navy">Tekton {p.name}</span>
                 <span class="block text-[14px] text-muted">{p.tagline}</span>
               </a>

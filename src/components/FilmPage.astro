@@ -1,0 +1,172 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ServiceCta from './ServiceCta.astro';
+import RelatedContent from './RelatedContent.astro';
+import ContactCta from './ContactCta.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import { products, type Product } from '../data/products';
+import { productsEn } from '../data/productsEn';
+import { filmExtraBySlug, filmHref } from '../data/films';
+import { glossaryByKey, glossaryHref, type ServiceKey } from '../data/glossary';
+import { guides, guideHref } from '../data/guides';
+import { applications, applicationHref } from '../data/applications';
+import { comparisons, comparisonHref } from '../data/comparisons';
+import { topicHref, tagByKey } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  slug: string;
+  lang?: 'fr' | 'en';
+}
+const { slug, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const list: Product[] = isEn ? productsEn : products;
+const product = list.find((p) => p.slug === slug)!;
+const extra = filmExtraBySlug(slug)!;
+const ex = extra[lang];
+const href = filmHref(slug, lang);
+const other = filmHref(slug, isEn ? 'fr' : 'en');
+const serviceKey: ServiceKey = ({ solaire: 'solaire', intimite: 'intimite', securite: 'securite', decorative: 'decorative' } as const)[product.category];
+const terms = extra.glossary.map((k) => glossaryByKey(k)).filter((g) => !!g);
+const peers = list.filter((p) => p.category === product.category);
+const labels = [...new Set(peers.flatMap((p) => p.specs.map((s) => s.label)))];
+const filmGuides = guides.filter((g) => g.products?.includes(slug)).slice(0, 4);
+const filmApps = applications.filter((a) => a.products.includes(slug));
+const filmComps = comparisons.filter((c) => c.products?.includes(slug));
+const relatedFilms = extra.related.map((s) => list.find((p) => p.slug === s)).filter((p): p is Product => !!p);
+const title = isEn ? `Tekton ${product.name} Window Film: Specs, Uses & Comparison | ${site.name}` : `Pellicule Tekton ${product.name} : caractéristiques, usages et comparaison | ${site.name}`;
+const description = `${product.tagline}. ${product.hook}`;
+const productsIndex = isEn ? '/en/products/' : '/produits/';
+---
+<Layout title={title} description={description} canonicalPath={href} lang={lang} alternatePath={other}>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Products' : 'Produits', href: productsIndex }, { label: `Tekton ${product.name}` }]} />
+
+  <section class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    <div>
+      <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Tekton film' : 'Film Tekton'} · {product.categoryLabel}</p>
+      <h1 class="font-heading text-[30px] sm:text-[44px] font-extrabold tracking-tight leading-tight mb-4 reveal reveal-d1">Tekton {product.name}</h1>
+      <p class="font-heading text-[19px] sm:text-[21px] font-bold text-navy mb-4 reveal reveal-d2">{product.tagline}</p>
+      <p class="text-[17px] leading-relaxed text-muted reveal reveal-d3">{product.hook}</p>
+      <div class="flex flex-wrap gap-2 mt-6">
+        {extra.tags.slice(0, 3).map((t) => (
+          <a href={topicHref(t, lang)} class="text-[12px] font-semibold text-navy bg-bg-light border border-border rounded-full px-2.5 py-0.5 hover:border-accent hover:text-accent transition-colors duration-200">{tagByKey(t)[lang].label}</a>
+        ))}
+      </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden border border-border reveal reveal-d2">
+      <ImagePlaceholder caption={product.photoAlt} hue={product.hue} aspect="aspect-[4/3]" class="rounded-none" src={product.photo} priority />
+    </div>
+  </section>
+
+  <section class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-12" aria-labelledby="specs-title">
+    <h2 id="specs-title" class="font-heading text-[22px] sm:text-[28px] font-bold tracking-tight mb-5">{isEn ? 'Key figures' : 'Les chiffres clés'}</h2>
+    <ul class={`grid gap-4 ${product.specs.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+      {product.specs.map((s) => (
+        <li class="bg-white border border-border rounded-2xl p-6">
+          <p class="text-[13px] font-bold uppercase tracking-wide text-muted-2 mb-1">{s.label}</p>
+          <p class="font-heading text-[40px] font-extrabold text-navy leading-none mb-3">{s.value}<span class="text-[22px] text-accent">{s.suffix}</span></p>
+          <p class="text-[15px] leading-relaxed text-muted">{s.outcome}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="text-[13px] text-muted-2 mt-3">{isEn ? 'Manufacturer figures. Actual results depend on your glass and orientation; we confirm them during the free assessment.' : "Chiffres du fabricant. Les résultats réels dépendent de votre vitrage et de son orientation ; nous les confirmons lors de l'évaluation gratuite."}</p>
+  </section>
+
+  <section class="bg-bg-light px-5 sm:px-8 py-12">
+    <div class="max-w-[1100px] mx-auto grid md:grid-cols-2 gap-8">
+      <div>
+        <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-4">{isEn ? 'What it is good for' : 'Pour quels usages'}</h2>
+        <ul class="space-y-3">
+          {ex.bestFor.map((b) => (
+            <li class="flex items-start gap-3 text-[15px] leading-relaxed text-ink"><span class="text-accent font-bold mt-0.5" aria-hidden="true">✓</span><span>{b}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-4">{isEn ? 'Good to know' : 'À garder en tête'}</h2>
+        <ul class="space-y-3">
+          {ex.keepInMind.map((b) => (
+            <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">!</span><span>{b}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1100px] mx-auto px-5 sm:px-8 py-12" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="font-heading text-[22px] sm:text-[28px] font-bold tracking-tight mb-5">{isEn ? `How it compares in the ${product.categoryLabel} range` : `Comment il se compare dans la gamme ${product.categoryLabel}`}</h2>
+    <table class="w-full text-left border border-border rounded-2xl overflow-hidden bg-white text-[15px] max-sm:block">
+      <thead class="bg-bg-light text-[13px] uppercase tracking-wide text-muted-2 max-sm:hidden">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-bold">{isEn ? 'Film' : 'Film'}</th>
+          {labels.map((l) => <th scope="col" class="px-4 py-3 font-bold">{l}</th>)}
+        </tr>
+      </thead>
+      <tbody class="max-sm:block">
+        {peers.map((p) => (
+          <tr class={`border-t border-border max-sm:block max-sm:p-4 ${p.slug === slug ? 'bg-accent/5' : ''}`}>
+            <th scope="row" class="px-4 py-3 font-heading font-bold max-sm:block max-sm:p-0 max-sm:mb-1">
+              <a href={filmHref(p.slug, lang)} class="text-navy hover:text-accent transition-colors duration-200">Tekton {p.name}</a>{p.slug === slug ? (isEn ? ' (this page)' : ' (cette page)') : ''}
+            </th>
+            {labels.map((l) => {
+              const s = p.specs.find((x) => x.label === l);
+              return <td data-label={`${l} : `} class="px-4 py-3 max-sm:block max-sm:p-0 max-sm:before:content-[attr(data-label)] max-sm:before:text-muted-2 max-sm:before:text-[13px]">{s ? `${s.value}${s.suffix}` : '—'}</td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {(filmComps.length > 0 || relatedFilms.length > 0) && (
+      <ul class="flex flex-wrap gap-2.5 mt-5">
+        {filmComps.map((c) => (
+          <li><a href={comparisonHref(c, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{c[lang].title}</a></li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  {filmGuides.length > 0 && (
+    <section class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-12" aria-labelledby="guides-title">
+      <h2 id="guides-title" class="font-heading text-[22px] sm:text-[28px] font-bold tracking-tight mb-5">{isEn ? 'Guides where this film comes up' : 'Guides où ce film est considéré'}</h2>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        {filmGuides.map((g) => (
+          <li>
+            <a href={guideHref(g, lang)} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 hover:shadow-lg hover:border-transparent transition-all duration-200">
+              <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-1.5 group-hover:text-accent transition-colors duration-200">{g[lang].title}</span>
+              <span class="text-[14px] leading-relaxed text-muted line-clamp-2">{g[lang].short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {filmApps.length > 0 && (
+    <section class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-10" aria-labelledby="apps-title">
+      <h2 id="apps-title" class="font-heading text-[20px] font-bold mb-3">{isEn ? 'Where it is used' : 'Où on l’utilise'}</h2>
+      <ul class="flex flex-wrap gap-2.5">
+        {filmApps.map((a) => (
+          <li><a href={applicationHref(a, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{a[lang].title}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-12">
+    {terms.length > 0 && (
+      <div class="mb-8">
+        <h2 class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Useful terms' : 'Termes utiles'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {terms.map((t) => (
+            <li><a href={glossaryHref(t!, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{t![lang].term}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <ServiceCta service={serviceKey} lang={lang} title={isEn ? `Is ${product.name} the right film for you?` : `${product.name} est-il le bon film pour vous ?`} />
+    <p class="mt-6 text-[14px]"><a href={productsIndex} class="font-semibold text-navy hover:text-accent transition-colors duration-200">← {isEn ? 'All Tekton films' : 'Tous les films Tekton'}</a></p>
+  </section>
+
+  <RelatedContent tags={extra.tags} lang={lang} exclude={href} />
+  <ContactCta lang={lang} />
+</Layout>

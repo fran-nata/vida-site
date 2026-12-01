@@ -1,0 +1,10 @@
+---
+import FilmPage from '../../../components/FilmPage.astro';
+import { products } from '../../../data/products';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+}
+const { slug } = Astro.props;
+---
+<FilmPage slug={slug} />

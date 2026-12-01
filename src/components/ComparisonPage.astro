@@ -1,0 +1,139 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import ServiceCta from './ServiceCta.astro';
+import RelatedContent from './RelatedContent.astro';
+import ContactCta from './ContactCta.astro';
+import { comparisonHref, type Comparison } from '../data/comparisons';
+import { guides, guideHref } from '../data/guides';
+import { glossaryByKey, glossaryHref } from '../data/glossary';
+import { products } from '../data/products';
+import { productsEn } from '../data/productsEn';
+import { filmHref } from '../data/films';
+import { site } from '../lib/site';
+interface Props {
+  comparison: Comparison;
+  lang?: 'fr' | 'en';
+}
+const { comparison, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const c = comparison[lang];
+const href = comparisonHref(comparison, lang);
+const indexHref = isEn ? '/en/comparisons/' : '/comparatifs/';
+const terms = comparison.glossary.map((k) => glossaryByKey(k)).filter((g) => !!g);
+const comparisonGuides = comparison.guides.map((k) => guides.find((g) => g.key === k)).filter((g) => !!g);
+const films = (comparison.products ?? []).map((s) => (isEn ? productsEn : products).find((p) => p.slug === s)).filter((p) => !!p);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: c.title,
+  description: c.short,
+  inLanguage: isEn ? 'en-CA' : 'fr-CA',
+  mainEntityOfPage: `${site.domain}${href}`,
+  author: { '@type': 'Organization', name: site.name, url: site.domain },
+  publisher: { '@type': 'Organization', name: site.name, url: site.domain },
+};
+---
+<Layout
+  title={`${c.title} | ${site.name}`}
+  description={c.short}
+  canonicalPath={href}
+  lang={lang}
+  alternatePath={comparisonHref(comparison, isEn ? 'fr' : 'en')}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Comparisons' : 'Comparatifs', href: indexHref }, { label: c.title }]} />
+
+  <article class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-4">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Comparison' : 'Comparatif'}</p>
+    <h1 class="font-heading text-[26px] sm:text-[38px] font-extrabold tracking-tight leading-tight mb-5 reveal reveal-d1">{c.title}</h1>
+    <p class="text-[18px] leading-relaxed text-ink font-medium mb-5 reveal reveal-d2">{c.short}</p>
+    <p class="text-base leading-relaxed text-muted reveal reveal-d3">{c.intro}</p>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-5">{isEn ? 'At a glance' : 'En un coup d’œil'}</h2>
+    <table class="w-full text-left border border-border rounded-2xl overflow-hidden bg-white text-[15px] leading-relaxed max-sm:block">
+      <caption class="sr-only">{c.title}</caption>
+      <thead class="bg-bg-light text-[13px] uppercase tracking-wide text-muted-2 max-sm:hidden">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-bold w-[24%]"><span class="sr-only">{isEn ? 'Criterion' : 'Critère'}</span></th>
+          <th scope="col" class="px-4 py-3 font-bold">{c.aLabel}</th>
+          <th scope="col" class="px-4 py-3 font-bold">{c.bLabel}</th>
+        </tr>
+      </thead>
+      <tbody class="max-sm:block">
+        {c.rows.map((r) => (
+          <tr class="border-t border-border align-top max-sm:block max-sm:p-4">
+            <th scope="row" class="px-4 py-3 font-heading font-bold text-navy max-sm:block max-sm:p-0 max-sm:mb-2">{r.criterion}</th>
+            <td data-label={`${c.aLabel} : `} class="px-4 py-3 text-muted max-sm:block max-sm:p-0 max-sm:mb-1.5 max-sm:before:content-[attr(data-label)] max-sm:before:font-semibold max-sm:before:text-ink">{r.a}</td>
+            <td data-label={`${c.bLabel} : `} class="px-4 py-3 text-muted max-sm:block max-sm:p-0 max-sm:before:content-[attr(data-label)] max-sm:before:font-semibold max-sm:before:text-ink">{r.b}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-10">
+      <section class="bg-white border border-border rounded-2xl p-6" aria-labelledby="choose-a">
+        <h2 id="choose-a" class="font-heading text-[18px] font-bold mb-3">{isEn ? `Choose ${c.aLabel} if…` : `Choisir ${c.aLabel} si…`}</h2>
+        <ul class="space-y-2.5">
+          {c.chooseA.map((x) => <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">✓</span><span>{x}</span></li>)}
+        </ul>
+      </section>
+      <section class="bg-white border border-border rounded-2xl p-6" aria-labelledby="choose-b">
+        <h2 id="choose-b" class="font-heading text-[18px] font-bold mb-3">{isEn ? `Choose ${c.bLabel} if…` : `Choisir ${c.bLabel} si…`}</h2>
+        <ul class="space-y-2.5">
+          {c.chooseB.map((x) => <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">✓</span><span>{x}</span></li>)}
+        </ul>
+      </section>
+    </div>
+
+    <section class="mt-10 bg-bg-light rounded-2xl p-6 sm:p-7" aria-labelledby="verdict-title">
+      <h2 id="verdict-title" class="font-heading text-[20px] font-bold mb-2">{isEn ? 'Our take' : 'Notre avis'}</h2>
+      <p class="text-[15px] leading-relaxed text-ink">{c.verdict}</p>
+    </section>
+
+    {films.length > 0 && (
+      <section class="mt-10" aria-labelledby="films-title">
+        <h2 id="films-title" class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Tekton films mentioned' : 'Films Tekton concernés'}</h2>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {films.map((p) => (
+            <li>
+              <a href={filmHref(p!.slug, lang)} class="block h-full bg-white border border-border rounded-2xl p-4 hover:border-accent transition-colors duration-200">
+                <span class="block font-heading text-[16px] font-bold text-navy">Tekton {p!.name}</span>
+                <span class="block text-[14px] text-muted">{p!.tagline}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {comparisonGuides.length > 0 && (
+      <section class="mt-10" aria-labelledby="guides-title">
+        <h2 id="guides-title" class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Related guides' : 'Guides liés'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {comparisonGuides.map((g) => (
+            <li><a href={guideHref(g!, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{g![lang].title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {terms.length > 0 && (
+      <div class="mt-8">
+        <h2 class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Useful terms' : 'Termes utiles'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {terms.map((t) => (
+            <li><a href={glossaryHref(t!, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{t![lang].term}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="mt-11"><ServiceCta service={comparison.service} lang={lang} /></div>
+  </article>
+
+  <FaqAccordion faqs={c.faq} title={isEn ? 'Frequently asked questions' : 'Questions fréquentes'} />
+  <RelatedContent tags={comparison.tags} lang={lang} exclude={href} />
+  <ContactCta lang={lang} />
+</Layout>

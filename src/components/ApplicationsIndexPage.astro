@@ -1,0 +1,51 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactCta from './ContactCta.astro';
+import { applications, applicationHref } from '../data/applications';
+import { site } from '../lib/site';
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const groups = [
+  { key: 'residential' as const, title: isEn ? 'Homes and condos' : 'Maisons et condos' },
+  { key: 'commercial' as const, title: isEn ? 'Businesses and institutions' : 'Commerces et institutions' },
+];
+---
+<Layout
+  title={isEn ? `Window Film by Room & Building Type | ${site.name}` : `Pellicule pour fenêtres selon la pièce ou le bâtiment | ${site.name}`}
+  description={isEn ? 'Bathroom, condo, home office, clinic, storefront, meeting room, school: what window film suits each space, and what we check on site.' : "Salle de bain, condo, bureau à domicile, clinique, vitrine, salle de conférence, école : quelle pellicule convient à chaque espace, et ce que nous vérifions sur place."}
+  canonicalPath={isEn ? '/en/applications/' : '/applications/'}
+  lang={lang}
+  alternatePath={isEn ? '/applications/' : '/en/applications/'}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Applications' : 'Applications' }]} />
+
+  <section class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-10 text-center">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'Applications' : 'Applications'}</p>
+    <h1 class="font-heading text-[28px] sm:text-[42px] font-extrabold tracking-tight mb-5 reveal reveal-d1">{isEn ? 'Window film for every space' : 'Une pellicule pour chaque espace'}</h1>
+    <p class="text-[17px] leading-relaxed text-muted max-w-[680px] mx-auto reveal reveal-d2">{isEn ? 'Each space has its own problems. Pick yours to see the usual issues, the film types that fit and what we check on site.' : "Chaque espace a ses propres problèmes. Choisissez le vôtre pour voir les problèmes habituels, les films qui conviennent et ce que nous vérifions sur place."}</p>
+  </section>
+
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pb-16 space-y-12">
+    {groups.map((g) => (
+      <section aria-labelledby={`h-${g.key}`}>
+        <h2 id={`h-${g.key}`} class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mb-5">{g.title}</h2>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {applications.filter((a) => a.group === g.key).map((a) => (
+            <li>
+              <a href={applicationHref(a, lang)} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
+                <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-2 group-hover:text-accent transition-colors duration-200">{a[lang].title}</span>
+                <span class="text-[14px] leading-relaxed text-muted line-clamp-3">{a[lang].short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <ContactCta lang={lang} />
+</Layout>

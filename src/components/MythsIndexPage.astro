@@ -1,0 +1,42 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ContactCta from './ContactCta.astro';
+import { myths, mythHref, verdictLabel } from '../data/myths';
+import { site } from '../lib/site';
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const icon = { faux: '✕', vrai: '✓', depend: '≈', partiel: '≈' } as const;
+---
+<Layout
+  title={isEn ? `Window Film Myths: ${myths.length} Common Beliefs, True or False? | ${site.name}` : `Idées reçues sur les pellicules pour fenêtres : ${myths.length} questions, vrai ou faux ? | ${site.name}`}
+  description={isEn ? 'Does film make a house dark? Make windows crack? Peel off? Is reflective film private at night? Honest true-or-false answers on the most common window film beliefs.' : "Une pellicule rend-elle la maison sombre ? Fait-elle casser les vitres ? Se décolle-t-elle ? Le film réfléchissant protège-t-il la nuit ? Des réponses honnêtes aux idées reçues les plus courantes."}
+  canonicalPath={isEn ? '/en/myths/' : '/idees-recues/'}
+  lang={lang}
+  alternatePath={isEn ? '/idees-recues/' : '/en/myths/'}
+>
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Myths' : 'Idées reçues' }]} />
+
+  <section class="max-w-[900px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-10 text-center">
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent mb-3 reveal">{isEn ? 'True or false?' : 'Vrai ou faux ?'}</p>
+    <h1 class="font-heading text-[28px] sm:text-[42px] font-extrabold tracking-tight mb-5 reveal reveal-d1">{isEn ? 'Window film: what is true, what is not' : 'Pellicules pour fenêtres : le vrai et le faux'}</h1>
+    <p class="text-[17px] leading-relaxed text-muted max-w-[680px] mx-auto reveal reveal-d2">{isEn ? 'The most common beliefs about window film, with an honest verdict for each. Some are false, some are true in part, and many depend on the film and the glass.' : "Les idées reçues les plus courantes sur les pellicules, avec un verdict honnête pour chacune. Certaines sont fausses, d'autres vraies en partie, et beaucoup dépendent du film et du vitrage."}</p>
+  </section>
+
+  <ul class="max-w-[1000px] mx-auto px-5 sm:px-8 pb-16 grid sm:grid-cols-2 gap-4">
+    {myths.map((m) => (
+      <li>
+        <a href={mythHref(m, lang)} class="group h-full flex flex-col bg-white border border-border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-transparent">
+          <span class="text-[12px] font-bold uppercase tracking-wide text-accent mb-2"><span aria-hidden="true">{icon[m.verdict]}</span> {verdictLabel(m.verdict, lang)}</span>
+          <span class="font-heading text-[16px] font-bold leading-snug text-navy mb-2 group-hover:text-accent transition-colors duration-200">{isEn ? `“${m[lang].claim}”` : `« ${m[lang].claim} »`}</span>
+          <span class="text-[14px] leading-relaxed text-muted line-clamp-3">{m[lang].verdictText}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <ContactCta lang={lang} />
+</Layout>

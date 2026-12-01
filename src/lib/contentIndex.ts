@@ -9,10 +9,11 @@ import { guides, guideHref } from '../data/guides';
 import { applications, applicationHref } from '../data/applications';
 import { comparisons, comparisonHref } from '../data/comparisons';
 import { filmHref } from '../data/films';
+import { myths, mythHref } from '../data/myths';
 import type { TagKey } from '../data/taxonomy';
 
 export type Lang = 'fr' | 'en';
-export type Kind = 'service' | 'guide' | 'application' | 'comparison' | 'glossary' | 'blog' | 'project' | 'product';
+export type Kind = 'service' | 'guide' | 'application' | 'comparison' | 'myth' | 'glossary' | 'blog' | 'project' | 'product';
 
 export interface IndexEntry {
   kind: Kind;
@@ -46,6 +47,7 @@ export const kindLabel = (kind: Kind, lang: Lang): string =>
     guide: lang === 'en' ? 'Guide' : 'Guide pratique',
     application: lang === 'en' ? 'By space' : 'Par espace',
     comparison: lang === 'en' ? 'Comparison' : 'Comparatif',
+    myth: lang === 'en' ? 'True or false?' : 'Vrai ou faux ?',
     glossary: lang === 'en' ? 'Glossary' : 'Lexique',
     blog: lang === 'en' ? 'Blog' : 'Blogue',
     project: lang === 'en' ? 'Our work' : 'Réalisation',
@@ -87,6 +89,10 @@ export async function getContentIndex(lang: Lang): Promise<IndexEntry[]> {
     entries.push({ kind: 'comparison', title: c[lang].title, description: c[lang].short, href: comparisonHref(c, lang), tags: c.tags });
   }
 
+  for (const m of myths) {
+    entries.push({ kind: 'myth', title: `${isEn ? '“' : '« '}${m[lang].claim}${isEn ? '”' : ' »'}`, description: m[lang].short, href: mythHref(m, lang), tags: m.tags });
+  }
+
   for (const g of glossary) {
     entries.push({ kind: 'glossary', title: g[lang].term, description: g[lang].short, href: glossaryHref(g, lang), tags: g.tags });
   }
@@ -125,7 +131,7 @@ export async function getContentIndex(lang: Lang): Promise<IndexEntry[]> {
 export async function getRelated(lang: Lang, tags: TagKey[], excludeHref: string | undefined, limit = 6, perKind = 2): Promise<IndexEntry[]> {
   const all = await getContentIndex(lang);
   const want = new Set(tags);
-  const kindOrder: Kind[] = ['guide', 'comparison', 'application', 'glossary', 'blog', 'project', 'service', 'product'];
+  const kindOrder: Kind[] = ['guide', 'myth', 'comparison', 'application', 'glossary', 'blog', 'project', 'service', 'product'];
   const scored = all
     .filter((e) => e.href !== excludeHref)
     .map((e) => ({ e, score: e.tags.filter((t) => want.has(t)).length }))

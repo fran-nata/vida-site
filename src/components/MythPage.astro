@@ -1,0 +1,129 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import ServiceCta from './ServiceCta.astro';
+import RelatedContent from './RelatedContent.astro';
+import ContactCta from './ContactCta.astro';
+import { mythHref, verdictLabel, type Myth } from '../data/myths';
+import { guides, guideHref } from '../data/guides';
+import { glossaryByKey, glossaryHref } from '../data/glossary';
+import { products } from '../data/products';
+import { productsEn } from '../data/productsEn';
+import { filmHref } from '../data/films';
+import { tagByKey, topicHref } from '../data/taxonomy';
+import { site } from '../lib/site';
+interface Props {
+  myth: Myth;
+  lang?: 'fr' | 'en';
+}
+const { myth, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
+const c = myth[lang];
+const href = mythHref(myth, lang);
+const indexHref = isEn ? '/en/myths/' : '/idees-recues/';
+const mythGuides = myth.guides.map((k) => guides.find((g) => g.key === k)).filter((g) => !!g);
+const terms = myth.glossary.map((k) => glossaryByKey(k)).filter((g) => !!g);
+const films = (myth.products ?? []).map((s) => (isEn ? productsEn : products).find((p) => p.slug === s)).filter((p) => !!p);
+const badge = {
+  faux: { icon: '✕', cls: 'bg-[#fdecec] text-[#8a1c1c] border-[#f2b8b8]' },
+  vrai: { icon: '✓', cls: 'bg-[#e8f6ec] text-[#14532d] border-[#b7e0c4]' },
+  depend: { icon: '≈', cls: 'bg-[#fff4e0] text-[#7a4a00] border-[#f0d49a]' },
+  partiel: { icon: '≈', cls: 'bg-[#fff4e0] text-[#7a4a00] border-[#f0d49a]' },
+}[myth.verdict];
+const startsWithLabel = c.verdictText.toLowerCase().startsWith(verdictLabel(myth.verdict, lang).toLowerCase());
+const title = isEn ? `“${c.claim}”: true or false? | ${site.name}` : `« ${c.claim} » : vrai ou faux ? | ${site.name}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: isEn ? `“${c.claim}”: true or false?` : `« ${c.claim} » : vrai ou faux ?`,
+  description: c.short,
+  inLanguage: isEn ? 'en-CA' : 'fr-CA',
+  mainEntityOfPage: `${site.domain}${href}`,
+  author: { '@type': 'Organization', name: site.name, url: site.domain },
+  publisher: { '@type': 'Organization', name: site.name, url: site.domain },
+};
+---
+<Layout title={title} description={c.short} canonicalPath={href} lang={lang} alternatePath={mythHref(myth, isEn ? 'fr' : 'en')}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Myths' : 'Idées reçues', href: indexHref }, { label: c.claim }]} />
+
+  <article class="max-w-[800px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-4">
+    <div class="flex flex-wrap items-center gap-2 mb-4 reveal">
+      <span class="text-[13px] font-bold tracking-wide uppercase text-accent mr-1">{isEn ? 'True or false?' : 'Vrai ou faux ?'}</span>
+      {myth.tags.slice(0, 2).map((t) => (
+        <a href={topicHref(t, lang)} class="text-[12px] font-semibold text-navy bg-bg-light border border-border rounded-full px-2.5 py-0.5 hover:border-accent hover:text-accent transition-colors duration-200">{tagByKey(t)[lang].label}</a>
+      ))}
+    </div>
+    <h1 class="font-heading text-[26px] sm:text-[38px] font-extrabold tracking-tight leading-tight mb-6 reveal reveal-d1">{isEn ? `“${c.claim}”` : `« ${c.claim} »`}</h1>
+
+    <div class={`flex items-start gap-3 border rounded-2xl p-4 sm:p-5 mb-6 reveal reveal-d2 ${badge.cls}`}>
+      <span class="w-9 h-9 shrink-0 rounded-full bg-white/70 flex items-center justify-center font-heading font-extrabold text-[18px]" aria-hidden="true">{badge.icon}</span>
+      <p class="text-[16px] leading-snug"><span class="font-heading font-extrabold">{isEn ? 'Verdict:' : 'Verdict :'}</span> {startsWithLabel ? '' : <strong class="font-heading font-extrabold">{verdictLabel(myth.verdict, lang)}. </strong>}{c.verdictText}</p>
+    </div>
+
+    <p class="text-[18px] leading-relaxed text-ink font-medium mb-2 reveal reveal-d3">{c.short}</p>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-4">{isEn ? 'Why people believe it' : 'Pourquoi on le croit'}</h2>
+    <ul class="space-y-2.5">
+      {c.why.map((w) => <li class="flex items-start gap-3 text-[15px] leading-relaxed text-muted"><span class="text-accent font-bold mt-0.5" aria-hidden="true">•</span><span>{w}</span></li>)}
+    </ul>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-11 mb-4">{isEn ? 'The reality' : 'La réalité'}</h2>
+    <div class="space-y-4 text-base leading-relaxed text-muted">
+      {c.reality.map((p) => <p>{p}</p>)}
+    </div>
+
+    <section class="mt-10 bg-bg-light rounded-2xl p-6 sm:p-7" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title" class="font-heading text-[20px] font-bold mb-3">{isEn ? 'What to remember' : 'À retenir'}</h2>
+      <ul class="space-y-2.5">
+        {c.takeaways.map((t) => <li class="flex items-start gap-3 text-[15px] leading-relaxed text-ink"><span class="text-accent font-bold mt-0.5" aria-hidden="true">✓</span><span>{t}</span></li>)}
+      </ul>
+    </section>
+
+    <h2 class="font-heading text-[22px] sm:text-[26px] font-bold tracking-tight mt-10 mb-3">{isEn ? 'Our advice' : 'Notre conseil'}</h2>
+    <p class="text-[15px] leading-relaxed text-muted">{c.advice}</p>
+
+    {films.length > 0 && (
+      <section class="mt-10" aria-labelledby="films-title">
+        <h2 id="films-title" class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Tekton films mentioned' : 'Films Tekton mentionnés'}</h2>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {films.map((p) => (
+            <li>
+              <a href={filmHref(p!.slug, lang)} class="block h-full bg-white border border-border rounded-2xl p-4 hover:border-accent transition-colors duration-200">
+                <span class="block font-heading text-[16px] font-bold text-navy">Tekton {p!.name}</span>
+                <span class="block text-[14px] text-muted">{p!.tagline}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {mythGuides.length > 0 && (
+      <section class="mt-10" aria-labelledby="guides-title">
+        <h2 id="guides-title" class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Related guides' : 'Guides liés'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {mythGuides.map((g) => (
+            <li><a href={guideHref(g!, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{g![lang].title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {terms.length > 0 && (
+      <div class="mt-8">
+        <h2 class="font-heading text-[18px] font-bold mb-3">{isEn ? 'Useful terms' : 'Termes utiles'}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {terms.map((t) => (
+            <li><a href={glossaryHref(t!, lang)} class="inline-block text-[14px] font-semibold text-navy bg-white border border-border rounded-[10px] px-3.5 py-2 hover:border-accent hover:text-accent transition-colors duration-200">{t![lang].term}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="mt-11"><ServiceCta service={myth.service} lang={lang} /></div>
+  </article>
+
+  <RelatedContent tags={myth.tags} lang={lang} exclude={href} />
+  <ContactCta lang={lang} />
+</Layout>

@@ -1,0 +1,10 @@
+---
+import MythPage from '../../../../components/MythPage.astro';
+import { myths } from '../../../../data/myths';
+
+export function getStaticPaths() {
+  return myths.map((myth) => ({ params: { slug: myth.en.slug }, props: { myth } }));
+}
+const { myth } = Astro.props;
+---
+<MythPage myth={myth} lang="en" />

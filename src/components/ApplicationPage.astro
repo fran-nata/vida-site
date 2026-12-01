@@ -1,4 +1,5 @@
 ---
+import { titleWithBrand, fitDescription } from '../lib/seo';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import FaqAccordion from './FaqAccordion.astro';
@@ -27,8 +28,8 @@ const films = app.products.map((s) => (isEn ? productsEn : products).find((p) =>
 const terms = app.glossary.map((k) => glossaryByKey(k)).filter((g) => !!g);
 ---
 <Layout
-  title={`${c.title} | ${site.name}`}
-  description={c.short}
+  title={titleWithBrand(c.title)}
+  description={fitDescription(c.short)}
   canonicalPath={href}
   lang={lang}
   alternatePath={applicationHref(app, isEn ? 'fr' : 'en')}

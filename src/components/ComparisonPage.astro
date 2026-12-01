@@ -1,4 +1,6 @@
 ---
+import { titleWithBrand, fitDescription } from '../lib/seo';
+import { comparisonSeoTitles } from '../data/seoTitles';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import FaqAccordion from './FaqAccordion.astro';
@@ -36,8 +38,8 @@ const ld = {
 };
 ---
 <Layout
-  title={`${c.title} | ${site.name}`}
-  description={c.short}
+  title={titleWithBrand(comparisonSeoTitles[comparison.key]?.[lang] ?? c.title)}
+  description={fitDescription(c.short)}
   canonicalPath={href}
   lang={lang}
   alternatePath={comparisonHref(comparison, isEn ? 'fr' : 'en')}

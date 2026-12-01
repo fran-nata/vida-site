@@ -1,4 +1,6 @@
 ---
+import { titleWithBrand } from '../../../lib/seo';
+import { blogSeoTitles } from '../../../data/seoTitles';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../components/Layout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
@@ -25,7 +27,7 @@ const formattedDate = new Date(post.data.date).toLocaleDateString('fr-CA', { yea
 const alternatePath = post.data.enSlug ? `/en/blog/${post.data.enSlug}/` : '/en/blog/';
 ---
 <Layout
-  title={`${post.data.title} | Blogue ${site.name}`}
+  title={titleWithBrand(blogSeoTitles[post.id] ?? post.data.title)}
   description={post.data.description}
   canonicalPath={`/blog/${post.id}/`}
   alternatePath={alternatePath}

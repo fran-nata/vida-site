@@ -1,4 +1,5 @@
 ---
+import { fitTitle, fitDescription, serviceSeo } from '../../../../../lib/seo';
 import Layout from '../../../../../components/Layout.astro';
 import Breadcrumb from '../../../../../components/Breadcrumb.astro';
 import LocationCard from '../../../../../components/LocationCard.astro';
@@ -60,8 +61,8 @@ const serviceLd = {
 };
 ---
 <Layout
-  title={`${service.name} in ${city.name} | ${site.name}`}
-  description={`${service.name} installed on your existing windows in ${city.name} (${city.region}). ${service.tagline}. Free estimate, residential and commercial.`}
+  title={fitTitle([`${serviceSeo[service.slug].en.headShort} in ${city.name} | ${site.name}`, `${serviceSeo[service.slug].en.headShort} in ${city.name}`])}
+  description={fitDescription(`${serviceSeo[service.slug].en.headShort} in ${city.name}: ${serviceSeo[service.slug].en.benefit}. Professional installation, residential and commercial. Free estimate.`)}
   canonicalPath={`/en/services/${service.slug}/${city.slug}/`}
   lang="en"
   alternatePath={`/services/${frSlugMap[service.slug]}/${city.slug}/`}

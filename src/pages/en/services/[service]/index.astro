@@ -1,4 +1,5 @@
 ---
+import { fitTitle, serviceSeo } from '../../../../lib/seo';
 import Layout from '../../../../components/Layout.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import ImagePlaceholder from '../../../../components/ImagePlaceholder.astro';
@@ -41,7 +42,7 @@ const serviceLd = {
 };
 ---
 <Layout
-  title={service.metaTitle}
+  title={fitTitle([`${serviceSeo[service.slug].en.head}: guide & installation | ${site.name}`, `${serviceSeo[service.slug].en.headShort}: guide & installation | ${site.name}`, `${serviceSeo[service.slug].en.headShort}: installation | ${site.name}`])}
   description={service.metaDescription}
   canonicalPath={`/en/services/${service.slug}/`}
   lang="en"

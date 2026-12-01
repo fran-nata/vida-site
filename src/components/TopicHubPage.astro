@@ -1,4 +1,5 @@
 ---
+import { fitTitle } from '../lib/seo';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import ContactCta from './ContactCta.astro';
@@ -29,7 +30,7 @@ const indexHref = isEn ? '/en/topics/' : '/sujets/';
 const href = topicHref(tag.key, lang);
 ---
 <Layout
-  title={isEn ? `${t.label}: window film guides, terms and projects | ${site.name}` : `${t.label} : guides, lexique et réalisations | ${site.name}`}
+  title={fitTitle(isEn ? [`${t.label}: window film guides | ${site.name}`, `${t.label}: window film guides`, t.label] : [`${t.label} : guides et lexique | ${site.name}`, `${t.label} : guides et lexique`, t.label])}
   description={t.intro}
   canonicalPath={href}
   lang={lang}

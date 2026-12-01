@@ -1,4 +1,5 @@
 ---
+import { fitTitle, fitDescription } from '../lib/seo';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import ServiceCta from './ServiceCta.astro';
@@ -34,8 +35,10 @@ const filmGuides = guides.filter((g) => g.products?.includes(slug)).slice(0, 4);
 const filmApps = applications.filter((a) => a.products.includes(slug));
 const filmComps = comparisons.filter((c) => c.products?.includes(slug));
 const relatedFilms = extra.related.map((s) => list.find((p) => p.slug === s)).filter((p): p is Product => !!p);
-const title = isEn ? `Tekton ${product.name} Window Film: Specs, Uses & Comparison | ${site.name}` : `Pellicule Tekton ${product.name} : caractéristiques, usages et comparaison | ${site.name}`;
-const description = `${product.tagline}. ${product.hook}`;
+const title = isEn
+  ? fitTitle([`Tekton ${product.name} Window Film: Specs & Uses | ${site.name}`, `Tekton ${product.name} Window Film | ${site.name}`, `Tekton ${product.name} Window Film`])
+  : fitTitle([`Pellicule Tekton ${product.name} : fiche et usages | ${site.name}`, `Pellicule Tekton ${product.name} | ${site.name}`, `Pellicule Tekton ${product.name}`]);
+const description = fitDescription(`${product.tagline}. ${product.hook}`);
 const productsIndex = isEn ? '/en/products/' : '/produits/';
 ---
 <Layout title={title} description={description} canonicalPath={href} lang={lang} alternatePath={other}>

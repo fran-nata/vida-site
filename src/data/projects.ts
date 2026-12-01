@@ -196,7 +196,7 @@ export const projects: Project[] = [
         "De grandes fenêtres, des fauteuils de traitement visibles de l'extérieur et des pièces trop chaudes l'été. Une pellicule réfléchissante a permis à cette clinique de la région de Montréal de rouvrir ses rideaux le jour.",
       cardSummary:
         "Les fauteuils de traitement étaient visibles de l'extérieur et les rideaux restaient fermés. Avec la pellicule réfléchissante, la clinique peut les ouvrir le jour, dans des pièces plus confortables.",
-      metaTitle: 'Clinique dentaire à Montréal : pellicule réfléchissante, intimité et confort | Vida Vitres',
+      metaTitle: 'Clinique dentaire : pellicule d’intimité | Vida Vitres',
       metaDescription:
         "Comment une pellicule réfléchissante a apporté plus d'intimité de jour et plus de confort à une clinique dentaire de la région de Montréal, rideaux ouverts. Photos et vidéos avant-après.",
       overview: [
@@ -292,7 +292,7 @@ export const projects: Project[] = [
         'Large windows, treatment chairs visible from outside and rooms that overheated in summer. Reflective window film let this Montreal-area clinic open its curtains again during the day.',
       cardSummary:
         'The treatment chairs could be seen from outside, so the curtains stayed closed. With reflective film, the clinic can open them during the day, in more comfortable rooms.',
-      metaTitle: 'Dental Clinic, Montreal Area: Reflective Window Film for Privacy & Comfort | Vida Vitres',
+      metaTitle: 'Dental Clinic Window Film in Montreal: Privacy | Vida Vitres',
       metaDescription:
         'How reflective window film brought more daytime privacy and comfort to a Montreal-area dental clinic, with the curtains open. Before-and-after photos and videos.',
       overview: [
@@ -473,7 +473,7 @@ export const projects: Project[] = [
         "Des fenêtres neuves, cachées derrière de grands rideaux parce que la maison est au coin d'une rue passante. Une pellicule réfléchissante a redonné à la famille la lumière, la vue et plus d'intimité le jour.",
       cardSummary:
         "Sur un terrain de coin très exposé, de grands rideaux bloquaient des fenêtres neuves. Avec la pellicule réfléchissante, la lumière et la vue sont revenues, avec plus d'intimité le jour.",
-      metaTitle: 'Maison de coin de rue : pellicule réfléchissante pour plus d’intimité et de confort | Vida Vitres',
+      metaTitle: 'Maison de coin de rue : pellicule d’intimité | Vida Vitres',
       metaDescription:
         "Comment une pellicule réfléchissante a redonné intimité, lumière et confort à une maison de coin de rue de la région de Montréal, sans rideaux pour bloquer les fenêtres. Photos avant et après.",
       overview: [
@@ -566,7 +566,7 @@ export const projects: Project[] = [
         'New windows hidden behind big curtains because the house sits on a busy street corner. Reflective window film gave the family their light, their view and more daytime privacy back.',
       cardSummary:
         'On a very exposed corner lot, big curtains were blocking brand-new windows. With reflective film, the light and the view are back, with more privacy during the day.',
-      metaTitle: 'Corner-Lot Home: Reflective Window Film for Privacy & Comfort | Vida Vitres',
+      metaTitle: 'Corner-Lot Home Window Film: Privacy | Vida Vitres',
       metaDescription:
         'How reflective window film restored privacy, light and comfort to a corner-lot home in the Montreal area, without curtains blocking the windows. Before-and-after photos.',
       overview: [

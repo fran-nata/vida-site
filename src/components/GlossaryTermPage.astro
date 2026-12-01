@@ -1,4 +1,5 @@
 ---
+import { fitTitle, descWithCta } from '../lib/seo';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import RelatedContent from './RelatedContent.astro';
@@ -19,8 +20,10 @@ const indexHref = isEn ? '/en/glossary/' : '/lexique/';
 const related = term.related.map((k) => glossaryByKey(k)).filter((g): g is GlossaryTerm => !!g);
 const service = term.service ? serviceLinks[term.service][lang] : undefined;
 const estimateHref = isEn ? '/en/#estimate' : '/#estimateur';
-const title = isEn ? `${c.term}: definition | Window Film Glossary | ${site.name}` : `${c.term} : définition | Lexique de la pellicule pour fenêtres | ${site.name}`;
-const description = c.short.length > 150 ? c.short : `${c.short} ${isEn ? 'Explained simply by Vida Vitres, window film specialists in Montreal.' : 'Expliqué simplement par Vida Vitres, spécialiste en pellicules pour fenêtres à Montréal.'}`;
+const title = isEn
+  ? fitTitle([`${c.term}: definition | Window Film Glossary | ${site.name}`, `${c.term}: definition | ${site.name}`, `${c.term}: definition`])
+  : fitTitle([`${c.term} : définition | Lexique | ${site.name}`, `${c.term} : définition | ${site.name}`, `${c.term} : définition`]);
+const description = descWithCta(c.short, isEn ? 'Explained by Vida Vitres, window film specialists in Montreal.' : 'Expliqué par Vida Vitres, spécialiste de la pellicule à Montréal.');
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTerm',

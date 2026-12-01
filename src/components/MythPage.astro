@@ -1,4 +1,6 @@
 ---
+import { titleWithBrand, fitDescription } from '../lib/seo';
+import { mythSeoTitles } from '../data/seoTitles';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import ServiceCta from './ServiceCta.astro';
@@ -31,7 +33,7 @@ const badge = {
   partiel: { icon: '≈', cls: 'bg-[#fff4e0] text-[#7a4a00] border-[#f0d49a]' },
 }[myth.verdict];
 const startsWithLabel = c.verdictText.toLowerCase().startsWith(verdictLabel(myth.verdict, lang).toLowerCase());
-const title = isEn ? `“${c.claim}”: true or false? | ${site.name}` : `« ${c.claim} » : vrai ou faux ? | ${site.name}`;
+const title = titleWithBrand(mythSeoTitles[myth.key]?.[lang] ?? c.claim);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -43,7 +45,7 @@ const ld = {
   publisher: { '@type': 'Organization', name: site.name, url: site.domain },
 };
 ---
-<Layout title={title} description={c.short} canonicalPath={href} lang={lang} alternatePath={mythHref(myth, isEn ? 'fr' : 'en')}>
+<Layout title={title} description={fitDescription(c.short)} canonicalPath={href} lang={lang} alternatePath={mythHref(myth, isEn ? 'fr' : 'en')}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Breadcrumb items={[{ label: isEn ? 'Home' : 'Accueil', href: isEn ? '/en/' : '/' }, { label: isEn ? 'Myths' : 'Idées reçues', href: indexHref }, { label: c.claim }]} />
 

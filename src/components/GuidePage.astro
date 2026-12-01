@@ -1,4 +1,6 @@
 ---
+import { titleWithBrand, fitDescription } from '../lib/seo';
+import { guideSeoTitles } from '../data/seoTitles';
 import Layout from './Layout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import FaqAccordion from './FaqAccordion.astro';
@@ -40,8 +42,8 @@ const ld = {
 };
 ---
 <Layout
-  title={`${c.title} | ${isEn ? 'Guide' : 'Guide pratique'} ${site.name}`}
-  description={c.short}
+  title={titleWithBrand(guideSeoTitles[guide.key]?.[lang] ?? c.title)}
+  description={fitDescription(c.short)}
   canonicalPath={href}
   lang={lang}
   alternatePath={guideHref(guide, isEn ? 'fr' : 'en')}

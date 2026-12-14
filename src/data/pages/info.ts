@@ -135,7 +135,6 @@ export const coverstylFr: InfoContent = {
   intro: [
     'Coverstyl propose des pellicules adhésives qui changent le fini d’une surface existante. Elles ne sont pas destinées aux fenêtres : on les pose sur des portes, des murs, des comptoirs, des armoires ou du mobilier, pour les rénover sans les remplacer.',
   ],
-  placeholders: ['collections offertes, fiches techniques et photos fournies par le fournisseur', 'garantie Coverstyl'],
   sections: [
     { heading: 'Où les utiliser', bullets: [
       'Portes et cadres.', 'Murs, colonnes et comptoirs de réception.', 'Armoires et mobilier.', 'Bureaux, commerces, restaurants et habitations.',
@@ -155,7 +154,6 @@ export const coverstylEn: InfoContent = {
   intro: [
     'Coverstyl makes adhesive films that change the finish of an existing surface. They are not window films: they go on doors, walls, counters, cabinets and furniture, to renew them without replacing them.',
   ],
-  placeholders: ['collections offertes, fiches techniques et photos fournies par le fournisseur', 'garantie Coverstyl'],
   sections: [
     { heading: 'Where to use them', bullets: [
       'Doors and frames.', 'Walls, columns and reception desks.', 'Cabinets and furniture.', 'Offices, shops, restaurants and homes.',
@@ -175,7 +173,6 @@ export const solarscreenFr: InfoContent = {
   intro: [
     'Solarscreen est un fabricant luxembourgeois de pellicules adhésives pour vitrage. Nous proposons ses films de contrôle solaire et de sécurité, en complément de la gamme Tekton.',
   ],
-  placeholders: ['produits Solarscreen retenus et leurs données (VLT, TSER, UV, épaisseur, classement de sécurité)', 'garantie Solarscreen'],
   sections: [
     { heading: 'Contrôle solaire', paragraphs: ['Ces films réduisent la chaleur, l’éblouissement et les rayons UV qui traversent le verre. Le bon choix dépend du vitrage, de l’orientation et de la clarté que vous voulez garder. Voir la <a href="/services/pellicule-solaire/">pellicule solaire</a>.'] },
     { heading: 'Sécurité', paragraphs: ['Les films de sécurité retiennent les fragments quand le verre se brise. Ils ne rendent pas une vitre incassable. Voir la <a href="/services/pellicule-securite/">pellicule de sécurité</a>.'] },
@@ -191,7 +188,6 @@ export const solarscreenEn: InfoContent = {
   intro: [
     'Solarscreen is a Luxembourg maker of adhesive films for glazing. We offer its solar control and security films alongside the Tekton range.',
   ],
-  placeholders: ['produits Solarscreen retenus et leurs données (VLT, TSER, UV, épaisseur, classement de sécurité)', 'garantie Solarscreen'],
   sections: [
     { heading: 'Solar control', paragraphs: ['These films reduce the heat, glare and UV that pass through glass. The right one depends on the glazing, the orientation and how clear you want the window to stay. See <a href="/en/services/heat-control-window-film/">heat control film</a>.'] },
     { heading: 'Security', paragraphs: ['Security films hold the fragments when glass breaks. They do not make a window unbreakable. See <a href="/en/services/security-window-film/">security window film</a>.'] },

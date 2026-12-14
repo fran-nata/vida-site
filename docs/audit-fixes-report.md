@@ -27,10 +27,13 @@ Placeholders show in the development preview and are hidden on the published sit
 
 - Price ranges (cost guides and service pages)
 - Warranty length and terms (Tekton, Solarscreen, Coverstyl) and labour warranty
-- Coverstyl and Solarscreen product data
 - Project photos and one real local project for the area pages
 - Commercial project examples
 - About page: your background and a photo
+
+## Decided
+
+- No Coverstyl or Solarscreen product details (specs, collections) will be added. Their pages stay general.
 
 ## Please check
 

@@ -1,4 +1,5 @@
 ---
+import { businessRef, areaServed } from '../../lib/schema';
 import Layout from '../../components/Layout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import LocationCard from '../../components/LocationCard.astro';
@@ -42,8 +43,8 @@ const serviceLd = {
   serviceType: 'Vitres teintées résidentielles',
   name: `Vitres teintées résidentielles | ${site.name}`,
   description: "Installation de vitres teintées pour maisons dans le Grand Montréal — pellicule solaire posée sur le verre existant, sans remplacement de fenêtres.",
-  areaServed: 'Grand Montréal',
-  provider: { '@type': 'LocalBusiness', name: site.name },
+  areaServed,
+  provider: businessRef,
 };
 ---
 <Layout

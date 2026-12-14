@@ -25,3 +25,5 @@ Idéale pour les salles de conférence et open spaces, elle crée une séparatio
 - Zones givrées ciblées pour l'intimité (salles de réunion)
 
 Transformez vos espaces avec la [pellicule décorative Vida Vitres](/services/pellicule-decorative/).
+
+Vous êtes sur la Rive-Nord ? Voyez la [pellicule décorative à Laval](/services/pellicule-decorative/laval/).

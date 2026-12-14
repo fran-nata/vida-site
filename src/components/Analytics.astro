@@ -6,17 +6,20 @@
      delay -- whichever comes first -- so tracking still starts within the
      same pageview. -->
 <script>
+  // The gtag queue exists from the start, so events fired before the (deferred)
+  // Google script arrives are kept and sent once it loads.
+  window.dataLayer = window.dataLayer || [];
+  function gtag(..._args: unknown[]) { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  // Add ?ga_debug=1 to any URL to see that visit in GA4 DebugView.
+  gtag('config', 'G-DYKK7S0NRJ', new URLSearchParams(location.search).has('ga_debug') ? { debug_mode: true } : {});
+
   function loadAnalytics() {
     // Google tag (gtag.js)
     const gaScript = document.createElement('script');
     gaScript.async = true;
     gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-DYKK7S0NRJ';
     document.head.appendChild(gaScript);
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-DYKK7S0NRJ');
 
     // Meta Pixel
     (function (f: any, b: Document, e: string, v: string) {
@@ -51,6 +54,55 @@
   events.forEach((e) => window.addEventListener(e, trigger, { once: true, passive: true }));
   window.addEventListener('cookie-consent-accepted', trigger, { once: true });
   setTimeout(trigger, 4000);
+
+  // ---- Lead tracking ----
+  function track(name: string, params: Record<string, string> = {}) {
+    trigger();
+    gtag('event', name, { page_path: location.pathname, ...params });
+  }
+
+  // Every phone and email link, wherever it is on the site.
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+      if (!link) return;
+      track(link.getAttribute('href')!.startsWith('tel:') ? 'click_phone' : 'click_email');
+    },
+    true,
+  );
+
+  // Quote tool: it is an iframe on another domain, so this page only sees that it
+  // took focus (first interaction) and whatever the tool chooses to post back.
+  // See docs/quiz-lead-tracking.md.
+  const QUIZ_ORIGIN = 'https://vitres-quiz.vibepreview.com';
+  const quizFrame = () => document.getElementById('estimator-iframe') as HTMLIFrameElement | null;
+  let quoteStarted = false;
+  let leadSent = false;
+
+  function quoteStart() {
+    if (quoteStarted) return;
+    quoteStarted = true;
+    track('quote_start', { form_location: location.pathname });
+  }
+
+  window.addEventListener('blur', () => {
+    setTimeout(() => {
+      const frame = quizFrame();
+      if (frame && document.activeElement === frame) quoteStart();
+    }, 0);
+  });
+
+  window.addEventListener('message', (event) => {
+    const frame = quizFrame();
+    if (!frame || event.source !== frame.contentWindow || event.origin !== QUIZ_ORIGIN) return;
+    if (event.data?.type === 'vv-quiz-start') quoteStart();
+    if (event.data?.type === 'vv-quiz-lead' && !leadSent) {
+      leadSent = true;
+      quoteStart();
+      track('generate_lead', { form_location: location.pathname });
+    }
+  });
 </script>
 
 <noscript>

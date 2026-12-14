@@ -1,0 +1,52 @@
+---
+import Placeholder from './Placeholder.astro';
+interface Props {
+  lang?: 'fr' | 'en';
+  /** Short version used on the service pages: links to the full cost guide. */
+  compact?: boolean;
+  service?: string;
+}
+const { lang = 'fr', compact = false, service } = Astro.props;
+const isEn = lang === 'en';
+const guide = isEn ? '/en/blog/house-window-tint-cost-quebec/' : '/blog/cout-installation-pellicule-solaire-quebec/';
+const factors = isEn
+  ? [
+      ['Type of film', 'Solar, privacy, security and decorative films are built differently. A thick security film or a ceramic solar film usually costs more than a basic frosted film.'],
+      ['Glass size and type', 'The price follows the area of glass covered. Very large panes, small divided lights, textured glass and some coated units take more time or need a specific film.'],
+      ['Access', 'Ground-floor windows are quick to reach. Stairwells, high windows, skylights and exterior installation can require ladders or a lift.'],
+      ['Number of windows', 'Travel and setup are spread over the job, so the cost per window usually drops when several are done in one visit.'],
+    ]
+  : [
+      ['Type de pellicule', "Les pellicules solaires, d'intimité, de sécurité et décoratives ne sont pas fabriquées de la même façon. Une pellicule de sécurité épaisse ou une solaire céramique coûte habituellement plus cher qu'un givré de base."],
+      ['Dimensions et type de vitrage', 'Le prix suit la superficie vitrée. Les très grands panneaux, les petits carreaux, le verre texturé et certains vitrages à enduit demandent plus de temps ou un film précis.'],
+      ['Accès', "Les fenêtres au rez-de-chaussée sont rapides à atteindre. Une cage d'escalier, des fenêtres en hauteur, un puits de lumière ou une pose extérieure peuvent exiger une échelle ou une nacelle."],
+      ['Nombre de fenêtres', 'Le déplacement et la préparation sont répartis sur le projet : le coût par fenêtre baisse habituellement quand plusieurs sont faites en une visite.'],
+    ];
+const examples = isEn ? 'one standard window, one patio door, a full main floor' : 'une fenêtre standard, une porte-patio, tout un rez-de-chaussée';
+const heading = isEn
+  ? (service ? `How much does ${service.toLowerCase()} cost?` : 'Price ranges')
+  : (service ? `Combien coûte la ${service.toLowerCase()} ?` : 'Fourchettes de prix');
+---
+<section id={isEn ? 'price' : 'prix'} class:list={['max-w-[900px] mx-auto px-5 sm:px-8', compact ? 'py-12 sm:py-14' : 'py-8']}>
+  <h2 class="font-heading text-2xl font-extrabold tracking-tight mb-4">{heading}</h2>
+  <p class="text-[15px] leading-relaxed text-muted mb-5">
+    {isEn
+      ? 'The price depends on the film, the glass, how easy the windows are to reach and how many there are. We measure on site and give you a written quote before any work, at no charge.'
+      : "Le prix dépend de la pellicule, du vitrage, de l'accès aux fenêtres et de leur nombre. Nous mesurons sur place et vous remettons un devis écrit avant tout travail, sans frais."}
+  </p>
+  <Placeholder label={`fourchettes de prix en dollars (${examples})`} />
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-[14px] border border-border">
+      <caption class="text-left font-bold text-[15px] mb-2">{isEn ? 'What changes the price' : 'Ce qui fait varier le prix'}</caption>
+      <tbody>
+        {factors.map(([name, text]) => (
+          <tr class="border-t border-border align-top">
+            <th scope="row" class="p-3 font-bold">{name}</th>
+            <td class="p-3 leading-relaxed text-muted">{text}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {compact && <p class="mt-4 text-sm font-bold"><a class="text-accent" href={guide}>{isEn ? 'Read the full cost guide →' : 'Lire le guide complet sur les coûts →'}</a></p>}
+</section>

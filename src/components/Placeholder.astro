@@ -1,0 +1,15 @@
+---
+/**
+ * Something Francisco still has to supply. Visible while developing, never in the
+ * published site. To see them in a build: PUBLIC_SHOW_PLACEHOLDERS=1 npm run build
+ * Find them all with: grep -rn "placeholder" src/data src/components
+ */
+interface Props { label: string }
+const { label } = Astro.props;
+const show = import.meta.env.DEV || Boolean(import.meta.env.PUBLIC_SHOW_PLACEHOLDERS);
+---
+{show && (
+  <div data-placeholder data-pagefind-ignore class="border-2 border-dashed border-amber-500 bg-amber-50 rounded-lg p-4 my-4 text-sm font-bold text-amber-900">
+    [À REMPLIR PAR FRANCISCO : {label}]
+  </div>
+)}

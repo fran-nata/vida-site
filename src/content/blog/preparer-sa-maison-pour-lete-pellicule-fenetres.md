@@ -34,3 +34,5 @@ Quand la chaleur arrive, la demande augmente et les délais s'allongent. Une év
 ## À savoir
 
 Une pellicule réduit la chaleur qui entre par le verre ; elle ne règle pas une maison mal ventilée ou mal isolée. Une évaluation honnête vous dira ce qu'une pellicule peut et ne peut pas faire chez vous.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

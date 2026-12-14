@@ -41,3 +41,5 @@ Planifier avant la canicule ou avant l'hiver évite les délais et permet de cho
 ## Comment les éviter ?
 
 Une évaluation sur place règle presque toutes ces erreurs d'un coup : vitrage identifié, orientation relevée, échantillons sur vos fenêtres. Elle est gratuite chez Vida Vitres.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

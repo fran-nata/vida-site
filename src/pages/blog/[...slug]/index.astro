@@ -1,4 +1,6 @@
 ---
+import PriceSection from '../../../components/PriceSection.astro';
+import { businessRef } from '../../../lib/schema';
 import { titleWithBrand } from '../../../lib/seo';
 import { blogSeoTitles } from '../../../data/seoTitles';
 import { getCollection, render } from 'astro:content';
@@ -25,6 +27,18 @@ const { Content } = await render(post);
 const linkedHtml = post.rendered?.html ? linkGlossaryTerms(post.rendered.html, 'fr') : null;
 const formattedDate = new Date(post.data.date).toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const alternatePath = post.data.enSlug ? `/en/blog/${post.data.enSlug}/` : '/en/blog/';
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date,
+  inLanguage: 'fr-CA',
+  mainEntityOfPage: `${site.domain}/blog/${post.id}/`,
+  ...(post.data.image ? { image: `${site.domain}${post.data.image}` } : {}),
+  author: businessRef,
+  publisher: businessRef,
+};
 ---
 <Layout
   title={titleWithBrand(blogSeoTitles[post.id] ?? post.data.title)}
@@ -34,6 +48,7 @@ const alternatePath = post.data.enSlug ? `/en/blog/${post.data.enSlug}/` : '/en/
 >
   <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Blogue', href: '/blog/' }, { label: post.data.title }]} />
 
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
   <article class="max-w-[760px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-16 sm:pb-20">
     <p class="text-[13px] font-bold tracking-wide uppercase text-accent my-3">{post.data.category} · {formattedDate}</p>
     <h1 class="font-heading text-[26px] sm:text-[38px] font-extrabold tracking-tight leading-snug mb-7">{post.data.title}</h1>
@@ -49,6 +64,8 @@ const alternatePath = post.data.enSlug ? `/en/blog/${post.data.enSlug}/` : '/en/
       {linkedHtml ? <Fragment set:html={linkedHtml} /> : <Content />}
     </div>
   </article>
+
+  {post.id === 'cout-installation-pellicule-solaire-quebec' && <PriceSection />}
 
   <RelatedContent tags={post.data.tags as TagKey[]} exclude={`/blog/${post.id}/`} />
   <ContactCta />

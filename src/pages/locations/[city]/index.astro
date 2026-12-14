@@ -68,8 +68,8 @@ const localFaqs = [
 ];
 ---
 <Layout
-  title={`Pellicule pour fenêtres à ${city.name} | ${site.name}`}
-  description={`Installation de pellicule solaire, d'intimité et de sécurité pour fenêtres à ${city.name}. Estimation gratuite. Résidentiel et commercial.`}
+  title={city.slug === 'montreal' ? "Pellicule pour fenêtres à Montréal : chaleur et intimité" : `Pellicule pour fenêtres à ${city.name} | ${site.name}`}
+  description={city.slug === 'montreal' ? "Pose de pellicule à Montréal pour condos, plex, maisons et commerces : moins de chaleur, plus d'intimité, verre renforcé. Estimation gratuite." : `Installation de pellicule solaire, d'intimité et de sécurité pour fenêtres à ${city.name}. Estimation gratuite. Résidentiel et commercial.`}
   canonicalPath={`/locations/${city.slug}/`}
   alternatePath={`/en/locations/${city.slug}/`}
 >

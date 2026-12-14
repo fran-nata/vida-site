@@ -1,4 +1,6 @@
 ---
+import PriceSection from '../../../../components/PriceSection.astro';
+import { businessRef, areaServed } from '../../../../lib/schema';
 import { fitTitle, serviceSeo } from '../../../../lib/seo';
 import Layout from '../../../../components/Layout.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
@@ -37,8 +39,8 @@ const serviceLd = {
   serviceType: service.name,
   name: `${service.name} | ${site.name}`,
   description: service.heroDescription,
-  areaServed: 'Greater Montreal',
-  provider: { '@type': 'LocalBusiness', name: site.name },
+  areaServed,
+  provider: businessRef,
 };
 ---
 <Layout
@@ -107,5 +109,9 @@ const serviceLd = {
   <FaqAccordion faqs={service.faqs} title="Frequently asked questions" />
 
   <RelatedContent tags={relatedTags[service.slug] ?? []} lang="en" exclude={`/en/services/${service.slug}/`} />
+  <PriceSection compact lang="en" service={service.name} />
+
+  <p class="max-w-[900px] mx-auto px-5 sm:px-8 pb-10 text-center text-sm text-muted">Films carry a manufacturer warranty. <a href="/en/warranty/" class="text-accent font-bold">See the warranty →</a></p>
+
   <ContactCta title="Get your free estimate today" description={`Free, no-obligation estimate for ${service.name.toLowerCase()}.`} lang="en" />
 </Layout>

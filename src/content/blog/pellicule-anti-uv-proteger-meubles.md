@@ -25,3 +25,5 @@ Nos pellicules bloquent jusqu'à 99% des rayons UV tout en restant transparentes
 - Vérandas et solariums fortement exposés
 
 Protégez vos investissements intérieurs avec une [pellicule solaire anti-UV](/services/pellicule-solaire/) installée par nos techniciens.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

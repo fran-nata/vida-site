@@ -1,4 +1,6 @@
 ---
+import PriceSection from '../../../components/PriceSection.astro';
+import { businessRef, areaServed } from '../../../lib/schema';
 import { fitTitle, serviceSeo } from '../../../lib/seo';
 import Layout from '../../../components/Layout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
@@ -36,8 +38,8 @@ const serviceLd = {
   serviceType: service.name,
   name: `${service.name} | ${site.name}`,
   description: service.heroDescription,
-  areaServed: 'Grand Montréal',
-  provider: { '@type': 'LocalBusiness', name: site.name },
+  areaServed,
+  provider: businessRef,
 };
 ---
 <Layout
@@ -99,6 +101,9 @@ const serviceLd = {
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 reveal reveal-d2">
       {featuredCities.map((c) => <LocationCard city={c} href={`/services/${service.slug}/${c.slug}/`} />)}
     </div>
+    {(service.slug === 'pellicule-securite' || service.slug === 'pellicule-decorative') && (
+      <p class="mt-5 text-sm text-muted">Dans le secteur nord : <a href={`/services/${service.slug}/laval/`} class="text-accent font-semibold">{service.name.toLowerCase()} à Laval</a>.</p>
+    )}
     <a href="/locations/" class="inline-block mt-5 text-sm font-bold text-accent transition-transform duration-200 hover:translate-x-1">Voir toutes les régions desservies →</a>
   </section>
 
@@ -117,5 +122,9 @@ const serviceLd = {
   <FaqAccordion faqs={service.faqs} />
 
   <RelatedContent tags={relatedTags[service.slug] ?? []} exclude={`/services/${service.slug}/`} />
+  <PriceSection compact service={service.name} />
+
+  <p class="max-w-[900px] mx-auto px-5 sm:px-8 pb-10 text-center text-sm text-muted">Films couverts par une garantie du fabricant. <a href="/garantie/" class="text-accent font-bold">Voir la garantie →</a></p>
+
   <ContactCta title="Réduisez la chaleur dès aujourd'hui" description={`Obtenez votre estimation gratuite pour la ${service.name.toLowerCase()}.`} />
 </Layout>

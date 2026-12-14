@@ -57,9 +57,9 @@ export const services: Service[] = [
     useCasesIntro:
       "On le voit sur presque chaque appel : une pièce orientée sud ou ouest que la famille a fini par abandonner l'après-midi, ou un bureau où personne ne veut s'asseoir près de la fenêtre. La pellicule s'applique sur la plupart des vitrages, simples ou doubles, et redonne l'usage de ces espaces — souvent le jour même de l'installation.",
     faqs: [
-      { question: 'La pellicule solaire assombrit-elle la pièce ?', answer: 'Non — la plupart de nos pellicules solaires laissent passer 60 à 70% de la lumière visible tout en bloquant la chaleur et les UV.' },
-      { question: "Combien coûte l'installation de pellicule solaire ?", answer: 'Le coût dépend de la surface vitrée et du type de pellicule choisi. Obtenez une estimation gratuite et personnalisée en quelques minutes.' },
-      { question: 'Quelle est la durée de vie de la pellicule solaire ?', answer: 'Nos pellicules Tekton Performance Films sont garanties pour durer de nombreuses années sans jaunir ni se décoller.' },
+      { question: 'La pellicule solaire assombrit-elle la pièce ?', answer: 'Non, pas dans la plupart des cas. Nos pellicules solaires courantes laissent passer une bonne part de la lumière visible, souvent 60 à 70 %, tout en réduisant la chaleur et les UV. Les films plus foncés ou réfléchissants en coupent davantage. Nous comparons des échantillons sur votre fenêtre avant votre choix.' },
+      { question: "Combien coûte l'installation de pellicule solaire ?", answer: "Le coût dépend surtout de la surface vitrée, du film choisi, de l'accès aux fenêtres et de leur nombre. Nous mesurons sur place et vous remettons un devis écrit, gratuit et sans engagement. Ainsi, vous connaissez le prix exact de votre projet avant de prendre la moindre décision." },
+      { question: 'Quelle est la durée de vie de la pellicule solaire ?', answer: "Nos pellicules Tekton Performance Films sont conçues pour durer de nombreuses années sans jaunir ni se décoller. La durée réelle dépend du produit, de l'exposition au soleil, du type de vitrage et de l'entretien. La garantie du fabricant applicable à votre film est précisée avec votre devis." },
     ],
   },
   {
@@ -89,9 +89,9 @@ export const services: Service[] = [
     ],
     tags: 'Salles de bain · Portes d\'entrée · Bureaux à domicile',
     faqs: [
-      { question: 'La pellicule d\'intimité bloque-t-elle toute la lumière ?', answer: 'Non, elle diffuse la lumière naturelle tout en empêchant la vue directe.' },
-      { question: 'Peut-on voir à travers le soir, lumière allumée ?', answer: 'Nos pellicules givrées réduisent fortement ce risque comparé au verre clair.' },
-      { question: "S'installe-t-elle sur les portes vitrées ?", answer: "Oui, c'est une application très courante pour portes d'entrée et vitres latérales." },
+      { question: 'La pellicule d\'intimité bloque-t-elle toute la lumière ?', answer: "Non. Un film givré diffuse la lumière naturelle tout en empêchant la vue directe, et un film réfléchissant limite la vue le jour en gardant votre vue vers l'extérieur. La pièce reste claire dans les deux cas, avec une légère différence selon le produit choisi, que nous montrons sur place." },
+      { question: 'Peut-on voir à travers le soir, lumière allumée ?', answer: "Avec un film givré, non : on devine au plus une silhouette floue. Avec un film réfléchissant, oui : le soir, lumière allumée, l'effet miroir s'inverse et l'intérieur devient visible. Pour une salle de bain ou une chambre, choisissez le givré, ou ajoutez un store ou un rideau pour la soirée." },
+      { question: "S'installe-t-elle sur les portes vitrées ?", answer: "Oui, c'est une application très courante sur les portes d'entrée, les vitres latérales, les portes-patio et les portes intérieures. La pellicule est coupée à la dimension de chaque panneau et posée sur la face intérieure. Un verre lisse est nécessaire; certains carreaux très texturés ne permettent pas une bonne adhérence." },
     ],
   },
   {
@@ -121,9 +121,9 @@ export const services: Service[] = [
     ],
     tags: 'Maisons · Commerces · Immeubles',
     faqs: [
-      { question: 'La pellicule de sécurité remplace-t-elle le verre trempé ?', answer: 'Non, mais elle renforce significativement la résistance du verre existant à moindre coût.' },
-      { question: 'Est-ce visible une fois installée ?', answer: 'Très discrète, elle est quasi invisible sur du verre clair.' },
-      { question: 'Convient-elle aux commerces ?', answer: 'Oui, très utilisée pour vitrines, portes et cloisons commerciales.' },
+      { question: 'La pellicule de sécurité remplace-t-elle le verre trempé ?', answer: "Non. Elle ne remplace pas le verre trempé ou feuilleté là où le code l'exige. Elle renforce le verre existant en retenant les fragments lors d'un impact, ce qui limite les éclats et ralentit une intrusion, à moindre coût qu'un remplacement complet du vitrage. Nous vérifions le verre en place avant la pose." },
+      { question: 'Est-ce visible une fois installée ?', answer: "Très peu. Une pellicule de sécurité transparente est presque invisible sur du verre clair une fois le séchage terminé. On peut remarquer son bord de près, près du cadre. Il existe aussi des versions teintées qui ajoutent un contrôle solaire, mais celles-ci changent l'apparence de la vitre." },
+      { question: 'Convient-elle aux commerces ?', answer: "Oui, elle est très utilisée sur les vitrines, les portes d'entrée et les cloisons commerciales. Elle retient le verre après un choc, ce qui protège clients et employés des éclats et évite une ouverture immédiate. Elle complète les systèmes d'alarme et les serrures, sans les remplacer ni rendre la vitre incassable." },
     ],
   },
   {
@@ -153,9 +153,9 @@ export const services: Service[] = [
     ],
     tags: 'Bureaux · Cliniques · Commerces · Salles de conf.',
     faqs: [
-      { question: 'Peut-on ajouter un logo personnalisé ?', answer: 'Oui, nous découpons les motifs et logos sur mesure.' },
-      { question: 'Cette pellicule convient-elle aux résidences ?', answer: "Oui, très populaire pour salles de bain et portes d'entrée au look moderne." },
-      { question: 'Est-elle facile à entretenir ?', answer: "Oui, un nettoyage doux au savon et à l'eau suffit." },
+      { question: 'Peut-on ajouter un logo personnalisé ?', answer: 'Oui. Votre logo, des bandes ou un motif sont découpés sur mesure dans une pellicule givrée, puis posés sur la porte, la vitrine ou la cloison. Envoyez-nous le fichier du logo et les dimensions approximatives : nous confirmons la faisabilité et la taille avec vous avant la découpe.' },
+      { question: 'Cette pellicule convient-elle aux résidences ?', answer: "Oui, elle est très populaire à la maison : salle de bain, porte d'entrée, vitres latérales, fenêtres de sous-sol et portes françaises. Elle donne un aspect de verre givré sans remplacer la vitre, laisse entrer la lumière et peut être retirée plus tard si votre décor change." },
+      { question: 'Est-elle facile à entretenir ?', answer: "Oui. Un chiffon doux, de l'eau et un savon doux suffisent. Évitez les grattoirs, les poudres abrasives et les éponges rugueuses, qui peuvent rayer le film. Attendez la fin du séchage avant le premier nettoyage; nous vous indiquons le délai après la pose, car il varie selon la saison." },
     ],
   },
 ];

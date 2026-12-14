@@ -35,3 +35,5 @@ Peu de soleil direct : la chaleur et la décoloration sont rarement un problème
 ## Par où commencer ?
 
 En général par les fenêtres ouest et sud des pièces où l'on passe du temps. Lors de l'évaluation, nous regardons chaque fenêtre et vous disons honnêtement lesquelles valent l'investissement.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

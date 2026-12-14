@@ -2,7 +2,7 @@ import { site } from './site';
 
 export const BRAND = site.name;
 export const TITLE_MAX = 60;
-export const DESC_MAX = 158;
+export const DESC_MAX = 155;
 
 /** First candidate that fits `max`; otherwise the last one cut at a word boundary. */
 export function fitTitle(candidates: string[], max = TITLE_MAX): string {

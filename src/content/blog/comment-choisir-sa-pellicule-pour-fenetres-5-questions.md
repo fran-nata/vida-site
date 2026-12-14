@@ -33,3 +33,9 @@ Double vitrage, Low-E, grande vitre : certains films ne conviennent pas à tous 
 ## Et ensuite ?
 
 Avec ces cinq réponses, la plupart des choix se précisent. Les derniers détails (teinte, épaisseur, fini) se règlent avec un échantillon sur votre fenêtre, lors de l'estimation gratuite.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).
+
+Vous êtes sur la Rive-Nord ? Voyez la [pellicule de sécurité à Laval](/services/pellicule-securite/laval/).
+
+Vous êtes sur la Rive-Nord ? Voyez la [pellicule décorative à Laval](/services/pellicule-decorative/laval/).

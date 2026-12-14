@@ -23,3 +23,5 @@ Nous sommes partenaires officiels de Tekton Performance Films pour leur rapport 
 Au-delà de la marque, la qualité de l'installation reste le facteur le plus déterminant pour la durabilité d'une pellicule. Une pose mal exécutée peut réduire la durée de vie de n'importe quel produit, peu importe la marque.
 
 Découvrez nos gammes de [pellicule solaire Tekton](/services/pellicule-solaire/).
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

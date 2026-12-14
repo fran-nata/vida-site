@@ -25,3 +25,5 @@ La pellicule est une couche polymère résistante appliquée sur la face intéri
 Une fois installée, la pellicule de sécurité est quasi invisible sur du verre clair — vos fenêtres gardent leur apparence habituelle.
 
 Renforcez votre propriété avec la [pellicule de sécurité Vida Vitres](/services/pellicule-securite/).
+
+Vous êtes sur la Rive-Nord ? Voyez la [pellicule de sécurité à Laval](/services/pellicule-securite/laval/).

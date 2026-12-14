@@ -1,4 +1,6 @@
 ---
+import { cityDetails } from '../../../../../data/cityDetails';
+import { businessRef, cityLd } from '../../../../../lib/schema';
 import { fitTitle, fitDescription, serviceSeo } from '../../../../../lib/seo';
 import Layout from '../../../../../components/Layout.astro';
 import Breadcrumb from '../../../../../components/Breadcrumb.astro';
@@ -56,8 +58,14 @@ const serviceLd = {
   serviceType: service.name,
   name: `${service.name} in ${city.name} | ${site.name}`,
   description: `${service.cardDescription} Available in ${city.name}.`,
-  areaServed: city.name,
-  provider: { '@type': 'LocalBusiness', name: site.name },
+  areaServed: cityLd(city.name),
+  provider: businessRef,
+};
+const local = cityDetails[city.slug]?.[({ 'heat-control-window-film': 'pellicule-solaire', 'privacy-window-film': 'pellicule-intimite', 'security-window-film': 'pellicule-securite', 'decorative-window-film': 'pellicule-decorative' } as Record<string, string>)[service.slug]]?.en;
+const localFaqLd = local && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [{ '@type': 'Question', name: local[2], acceptedAnswer: { '@type': 'Answer', text: local[3] } }],
 };
 ---
 <Layout
@@ -118,6 +126,20 @@ const serviceLd = {
       )}
     </div>
   </section>
+
+  {local && (
+    <section class="max-w-[900px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <h2 class="font-heading text-2xl font-extrabold tracking-tight mb-4">{service.name} in {city.name}: the local picture</h2>
+      <p class="text-[15px] leading-relaxed text-muted mb-4">{local[0]}</p>
+      <h3 class="text-base font-bold mb-2">Buildings in the area</h3>
+      <p class="text-[15px] leading-relaxed text-muted mb-6">{local[1]}</p>
+      <h3 class="text-base font-bold mb-2">{local[2]}</h3>
+      <p class="text-[15px] leading-relaxed text-muted">{local[3]}</p>
+      <script type="application/ld+json" set:html={JSON.stringify(localFaqLd)} />
+    </section>
+  )}
+
+  <p class="max-w-[900px] mx-auto px-5 sm:px-8 pb-10 text-center text-sm text-muted">Films carry a manufacturer warranty. <a href="/en/warranty/" class="text-accent font-bold">See the warranty →</a></p>
 
   <ContactCta lang="en" />
 </Layout>

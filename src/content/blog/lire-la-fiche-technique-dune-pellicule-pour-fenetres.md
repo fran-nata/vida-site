@@ -39,3 +39,5 @@ Pour les films de sécurité, l'[épaisseur](/lexique/epaisseur-pellicule-mils/)
 ## Besoin d'aide ?
 
 Montrez-nous la fiche d'un film qu'on vous a proposé : nous vous aidons à la lire, sans engagement.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

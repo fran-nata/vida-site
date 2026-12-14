@@ -30,3 +30,5 @@ Deux soumissions pour « la pellicule » peuvent cacher des produits très diff�
 ## Notre réponse
 
 Chez Vida Vitres, ces huit points font partie de l'évaluation gratuite. Nous installons les films Tekton Performance Films (voir [la gamme](/produits/)), et nous vous remettons le nom et la fiche du film recommandé.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

@@ -25,3 +25,5 @@ Les rideaux et stores bloquent la chaleur uniquement lorsqu'ils sont fermés —
 De nombreux clients de Vida Vitres combinent pellicule solaire et rideaux légers pour un contrôle optimal, mais la pellicule seule règle déjà 80% du problème de chaleur — jour et nuit, été comme hiver.
 
 Vous voulez comparer les options pour votre maison ? [Découvrez la pellicule solaire](/services/pellicule-solaire/) ou obtenez une estimation gratuite.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

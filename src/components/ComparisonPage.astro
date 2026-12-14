@@ -1,4 +1,5 @@
 ---
+import { businessRef } from '../lib/schema';
 import { titleWithBrand, fitDescription } from '../lib/seo';
 import { comparisonSeoTitles } from '../data/seoTitles';
 import Layout from './Layout.astro';
@@ -33,8 +34,8 @@ const ld = {
   description: c.short,
   inLanguage: isEn ? 'en-CA' : 'fr-CA',
   mainEntityOfPage: `${site.domain}${href}`,
-  author: { '@type': 'Organization', name: site.name, url: site.domain },
-  publisher: { '@type': 'Organization', name: site.name, url: site.domain },
+  author: businessRef,
+  publisher: businessRef,
 };
 ---
 <Layout

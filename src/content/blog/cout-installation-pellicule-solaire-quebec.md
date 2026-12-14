@@ -26,3 +26,5 @@ Deux maisons avec le même nombre de fenêtres peuvent avoir des coûts différe
 Répondez à quelques questions sur votre projet, puis planifiez une évaluation gratuite sur place. Vous recevez un devis clair avant tout engagement.
 
 [Obtenez votre estimation gratuite](/#contact) dès aujourd'hui.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

@@ -1,4 +1,5 @@
 ---
+import { businessRef, cityLd } from '../../../lib/schema';
 import { fitTitle } from '../../../lib/seo';
 import Layout from '../../../components/Layout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
@@ -56,8 +57,8 @@ const serviceLd = {
   serviceType: 'Vitres teintées résidentielles',
   name: `Vitres teintées résidentielles à ${city.name} | ${site.name}`,
   description: `Installation de vitres teintées (pellicule solaire) pour maisons et fenêtres résidentielles à ${city.name}.`,
-  areaServed: city.name,
-  provider: { '@type': 'LocalBusiness', name: site.name },
+  areaServed: cityLd(city.name),
+  provider: businessRef,
 };
 const faqLd = {
   '@context': 'https://schema.org',

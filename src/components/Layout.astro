@@ -8,6 +8,7 @@ import Analytics from './Analytics.astro';
 import ScrollAnimations from './ScrollAnimations.astro';
 import { site } from '../lib/site';
 import { ogLocale } from '../lib/seo';
+import { businessLd } from '../lib/schema';
 import '../styles/global.css';
 
 interface Props {
@@ -30,15 +31,10 @@ const canonical = `${site.domain}${canonicalPath}`;
 const frUrl = lang === 'fr' ? canonical : alternatePath ? `${site.domain}${alternatePath}` : undefined;
 const enUrl = lang === 'en' ? canonical : alternatePath ? `${site.domain}${alternatePath}` : undefined;
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: site.name,
-  telephone: site.phoneHref.replace('tel:', ''),
-  email: site.email,
-  url: site.domain,
-  areaServed: 'Grand Montréal',
-};
+// The two homepages have no visible breadcrumb, so their BreadcrumbList is added here.
+const homeCrumbLd = canonicalPath === '/' || canonicalPath === '/en/'
+  ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Accueil', item: canonical }] }
+  : null;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -85,7 +81,8 @@ const localBusinessLd = {
     {frUrl && <link rel="alternate" hreflang="fr" href={frUrl} />}
     {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
     {frUrl && <link rel="alternate" hreflang="x-default" href={frUrl} />}
-    <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(businessLd)} />
+    {homeCrumbLd && <script type="application/ld+json" set:html={JSON.stringify(homeCrumbLd)} />}
     <Analytics />
   </head>
   <body>

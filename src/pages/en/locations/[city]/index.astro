@@ -67,8 +67,8 @@ const localFaqs = [
 ];
 ---
 <Layout
-  title={`Window Film in ${city.name} | ${site.name}`}
-  description={`Heat control, privacy, and security window film installation in ${city.name}. Free estimate. Residential and commercial.`}
+  title={city.slug === 'montreal' ? "Window Film Installation Montreal | Heat, Privacy & Security" : `Window Film in ${city.name} | ${site.name}`}
+  description={city.slug === 'montreal' ? "Window film installed in Montreal for condos, plexes, homes and businesses: cut heat, gain privacy, reinforce glass. Free on-site estimate." : `Heat control, privacy, and security window film installation in ${city.name}. Free estimate. Residential and commercial.`}
   canonicalPath={`/en/locations/${city.slug}/`}
   lang="en"
   alternatePath={`/locations/${city.slug}/`}

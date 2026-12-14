@@ -18,20 +18,25 @@ const popularCities = cities.slice(0, 3);
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
         <div>
           <Logo variant="dark" class="mb-3" href="/en/" />
-          <p class="text-sm leading-relaxed max-w-[280px] mt-4">Architectural window film specialist for flat glass. Montreal &amp; surrounding areas.</p>
+          <p class="text-sm leading-relaxed max-w-[280px] mt-4">Architectural window film specialist for flat glass. Based in Pierrefonds. Serving the West Island, Montreal and surrounding areas.</p>
         </div>
         <div>
           <div class="text-[13px] font-bold text-white mb-3.5">Services</div>
           <div class="flex flex-col gap-2.5 text-sm">
             {servicesEn.map((s) => <a href={`/en/services/${s.slug}/`}>{s.name}</a>)}
             <a href="/en/house-window-tint/">House Window Tint</a>
+            <a href="/en/services/commercial-window-film/">Commercial Window Film</a>
             <a href="/en/products/">Our Tekton Products</a>
+            <a href="/en/products/solarscreen/">Solarscreen Films</a>
+            <a href="/en/products/coverstyl/">Coverstyl Films</a>
             <a href="/en/projects/">Our Work</a>
           </div>
         </div>
         <div>
           <div class="text-[13px] font-bold text-white mb-3.5">Popular Areas</div>
           <div class="flex flex-col gap-2.5 text-sm">
+            <a href="/en/locations/pierrefonds/">Pierrefonds-Roxboro</a>
+            <a href="/en/locations/west-island/">West Island</a>
             {popularCities.map((c) => <a href={`/en/locations/${c.slug}/`}>{c.name}</a>)}
             <a href="/en/locations/">All areas →</a>
           </div>
@@ -39,9 +44,11 @@ const popularCities = cities.slice(0, 3);
         <div>
           <div class="text-[13px] font-bold text-white mb-3.5">Contact</div>
           <div class="flex flex-col gap-2.5 text-sm">
-            <span class="flex items-center gap-2"><span aria-hidden="true">📍</span> Montreal &amp; surrounding areas, Quebec</span>
+            <span class="flex items-center gap-2"><span aria-hidden="true">📍</span> Pierrefonds-Roxboro, West Island &amp; Greater Montreal</span>
             <a href={site.phoneHref} class="flex items-center gap-2"><span aria-hidden="true">📞</span> {site.phone}</a>
             <a href={site.emailHref} class="flex items-center gap-2"><span aria-hidden="true">✉️</span> {site.email}</a>
+            <a href="/en/about/">About</a>
+            <a href="/en/warranty/">Warranty</a>
             <a href="/en/blog/">Blog</a>
             <a href="/en/guides/">Guides</a>
             <a href="/en/applications/">By space</a>
@@ -56,20 +63,25 @@ const popularCities = cities.slice(0, 3);
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
         <div>
           <Logo variant="dark" class="mb-3" />
-          <p class="text-sm leading-relaxed max-w-[280px] mt-4">Spécialiste en pellicules architecturales pour fenêtres plates. Montréal &amp; environs.</p>
+          <p class="text-sm leading-relaxed max-w-[280px] mt-4">Spécialiste en pellicules architecturales pour fenêtres plates. Établie à Pierrefonds. Au service de l'Ouest-de-l'Île, de Montréal et des environs.</p>
         </div>
         <div>
           <div class="text-[13px] font-bold text-white mb-3.5">Services</div>
           <div class="flex flex-col gap-2.5 text-sm">
             {services.map((s) => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
             <a href="/vitres-teintees/">Vitres teintées résidentielles</a>
+            <a href="/services/pellicule-commerciale/">Pellicule commerciale</a>
             <a href="/produits/">Nos produits Tekton</a>
+            <a href="/produits/solarscreen/">Pellicules Solarscreen</a>
+            <a href="/produits/coverstyl/">Pellicules Coverstyl</a>
             <a href="/projets/">Réalisations</a>
           </div>
         </div>
         <div>
           <div class="text-[13px] font-bold text-white mb-3.5">Régions populaires</div>
           <div class="flex flex-col gap-2.5 text-sm">
+            <a href="/locations/pierrefonds/">Pierrefonds-Roxboro</a>
+            <a href="/locations/ouest-de-lile/">Ouest-de-l'Île</a>
             {popularCities.map((c) => <a href={`/locations/${c.slug}/`}>{c.name}</a>)}
             <a href="/locations/">Toutes les régions →</a>
           </div>
@@ -77,9 +89,11 @@ const popularCities = cities.slice(0, 3);
         <div>
           <div class="text-[13px] font-bold text-white mb-3.5">Contact</div>
           <div class="flex flex-col gap-2.5 text-sm">
-            <span class="flex items-center gap-2"><span aria-hidden="true">📍</span> Montréal &amp; environs, Québec</span>
+            <span class="flex items-center gap-2"><span aria-hidden="true">📍</span> Pierrefonds-Roxboro, Ouest-de-l'Île et Grand Montréal</span>
             <a href={site.phoneHref} class="flex items-center gap-2"><span aria-hidden="true">📞</span> {site.phone}</a>
             <a href={site.emailHref} class="flex items-center gap-2"><span aria-hidden="true">✉️</span> {site.email}</a>
+            <a href="/a-propos/">À propos</a>
+            <a href="/garantie/">Garantie</a>
             <a href="/blog/">Blogue</a>
             <a href="/guides/">Guides pratiques</a>
             <a href="/applications/">Par espace</a>

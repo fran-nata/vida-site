@@ -10,7 +10,7 @@ export const guideSeoTitles: Record<string, Pair> = {
   'chambre-surchauffe': { fr: "Chambre trop chaude l'après-midi : solutions", en: 'Bedroom too hot in the afternoon: what to do' },
   'salon-sud': { fr: 'Salon orienté sud trop chaud : que faire ?', en: 'South-facing living room too hot: solutions' },
   'condo-vitre': { fr: 'Condo vitré trop chaud : réduire la chaleur', en: 'Glass-walled condo too hot: reduce the heat' },
-  solarium: { fr: 'Solarium ou véranda trop chaud : solutions', en: 'Sunroom too hot in summer: can it be fixed?' },
+  solarium: { fr: "Solarium trop chaud l'été ? La bonne pellicule solaire", en: 'Sunroom Too Hot in Summer? Best Solar Window Film Fix' },
   'bureau-domicile': { fr: 'Bureau à domicile trop chaud ou éblouissant', en: 'Home office too hot and glary: solutions' },
   'puits-de-lumiere': { fr: 'Puits de lumière trop chaud : pellicule ?', en: 'Skylight too hot: can window film help?' },
   'reflets-ecran': { fr: 'Reflets sur écran et télé : pellicule solaire', en: 'Sun glare on TV or screen: how to fix it' },
@@ -87,7 +87,7 @@ export const blogSeoTitles: Record<string, string> = {
   'pellicule-anti-uv-proteger-meubles': 'Pellicule anti-UV : protéger vos planchers',
   'pellicule-decorative-givree-bureau': 'Pellicule décorative givrée pour bureau',
   'pellicule-fenetres-climatisation-ce-quil-faut-savoir': 'Pellicule de fenêtre et climatisation',
-  'pellicule-intimite-salle-de-bain-guide': "Pellicule d'intimité pour salle de bain",
+  'pellicule-intimite-salle-de-bain-guide': "Pellicule intimité salle de bain : givrée ou miroir ?",
   'pellicule-pour-fenetres-et-hiver-quebecois': 'Pellicule pour fenêtres et hiver québécois',
   'pellicule-securite-renforcer-fenetres': 'Pellicule de sécurité : renforcer ses fenêtres',
   'pellicule-solaire-vs-rideaux': 'Pellicule solaire ou rideaux : contre la chaleur',
@@ -96,7 +96,7 @@ export const blogSeoTitles: Record<string, string> = {
   'preparer-son-estimation-pellicule-fenetres': 'Préparer son estimation de pellicule',
   // English
   '3m-vs-tekton-window-film-differences': '3M vs Tekton window film: differences',
-  'bathroom-privacy-window-film-guide': 'Bathroom privacy window film: full guide',
+  'bathroom-privacy-window-film-guide': 'Bathroom Privacy Window Film: Frosted vs. One-Way Guide',
   'checklist-before-applying-window-film': 'Window film checklist: 10 things to check',
   'frosted-decorative-film-modernize-office': 'Frosted decorative film for your office',
   'house-window-tint-vs-curtains': 'House window tint vs curtains for heat',
@@ -109,4 +109,12 @@ export const blogSeoTitles: Record<string, string> = {
   'security-window-film-reinforce-windows': 'Security window film: reinforce your windows',
   'uv-window-film-protect-furniture': 'UV window film: protect furniture and floors',
   'window-orientation-north-south-east-west-and-film': 'Window orientation and window film',
+};
+
+/** Hand-written meta descriptions for guides that need one. Others use the guide's summary. */
+export const guideSeoDescriptions: Record<string, Pair> = {
+  solarium: {
+    fr: "Solarium étouffant l'été ? Quelle pellicule solaire convient à une pièce vitrée, ses limites et ce que nous vérifions d'abord. Estimation gratuite.",
+    en: 'Sunroom unbearable in summer? Which solar window film suits a glass room, what it can and cannot do, and what we check first. Free estimate.',
+  },
 };

@@ -21,3 +21,5 @@ La plupart des gens qui nous appellent ne se disent pas « j'ai besoin de pellic
 Contrairement à un changement de fenêtres, la pellicule solaire s'installe en une journée, sans dégât ni interruption majeure de votre quotidien.
 
 Reconnaissez ces signes chez vous ? [Obtenez une estimation gratuite](/#contact).
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

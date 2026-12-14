@@ -33,3 +33,5 @@ Elle ne remplace pas l'isolation : pour limiter les pertes de chaleur, l'état e
 ## L'installation en hiver
 
 Elle est possible toute l'année. Le séchage est simplement plus long l'hiver et sur les fenêtres peu ensoleillées : voir [le temps de séchage](/lexique/temps-de-sechage/).
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

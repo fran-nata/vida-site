@@ -1,4 +1,6 @@
 ---
+import { cityDetails } from '../../../../data/cityDetails';
+import { businessRef, cityLd } from '../../../../lib/schema';
 import { fitTitle, fitDescription, serviceSeo } from '../../../../lib/seo';
 import Layout from '../../../../components/Layout.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
@@ -58,8 +60,14 @@ const serviceLd = {
   serviceType: service.name,
   name: `${service.name} à ${city.name} | ${site.name}`,
   description: `${service.cardDescription} Disponible à ${city.name}.`,
-  areaServed: city.name,
-  provider: { '@type': 'LocalBusiness', name: site.name },
+  areaServed: cityLd(city.name),
+  provider: businessRef,
+};
+const local = cityDetails[city.slug]?.[service.slug]?.fr;
+const localFaqLd = local && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [{ '@type': 'Question', name: local[2], acceptedAnswer: { '@type': 'Answer', text: local[3] } }],
 };
 ---
 <Layout
@@ -119,6 +127,20 @@ const serviceLd = {
       )}
     </div>
   </section>
+
+  {local && (
+    <section class="max-w-[900px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <h2 class="font-heading text-2xl font-extrabold tracking-tight mb-4">{service.name} à {city.name} : le contexte local</h2>
+      <p class="text-[15px] leading-relaxed text-muted mb-4">{local[0]}</p>
+      <h3 class="text-base font-bold mb-2">Les bâtiments du secteur</h3>
+      <p class="text-[15px] leading-relaxed text-muted mb-6">{local[1]}</p>
+      <h3 class="text-base font-bold mb-2">{local[2]}</h3>
+      <p class="text-[15px] leading-relaxed text-muted">{local[3]}</p>
+      <script type="application/ld+json" set:html={JSON.stringify(localFaqLd)} />
+    </section>
+  )}
+
+  <p class="max-w-[900px] mx-auto px-5 sm:px-8 pb-10 text-center text-sm text-muted">Films couverts par une garantie du fabricant. <a href="/garantie/" class="text-accent font-bold">Voir la garantie →</a></p>
 
   <ContactCta />
 </Layout>

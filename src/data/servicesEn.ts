@@ -31,10 +31,10 @@ export const servicesEn: Service[] = [
     useCasesIntro:
       "It's the same call almost every time: a south- or west-facing room the family stopped using in the afternoon, or an office where nobody wants to sit near the window. The film applies to most glass, single or double-pane, and gives that space back — often the same day it's installed.",
     faqs: [
-      { question: 'Does heat control window film make the room darker?', answer: 'Not much — most of our residential heat control films let 50-70% of visible light through while still blocking heat and UV.' },
-      { question: 'How much does heat control window film cost?', answer: "It depends on your glass area and the film you choose. There's no reliable generic price online — we measure your windows on site and give you a free, no-obligation estimate." },
-      { question: 'How long does heat control window film last?', answer: 'Our Tekton Performance Films are warrantied to last for years without yellowing or peeling.' },
-      { question: 'Are there reviews or a track record I can check?', answer: "We're happy to share references from past residential installs in your area — ask when you book your free estimate, and we'll walk you through examples close to your neighborhood." },
+      { question: 'Does heat control window film make the room darker?', answer: 'Usually not much. Most of our residential heat control films let a good share of visible light through, often 50 to 70 percent, while reducing heat and UV. Darker or more reflective films remove more. We compare samples on your own window so you can judge before choosing.' },
+      { question: 'How much does heat control window film cost?', answer: 'It depends mainly on your glass area, the film you choose, how easy the windows are to reach and how many there are. We measure on site and give you a free written quote with no obligation, so you know the exact price of your project before deciding anything.' },
+      { question: 'How long does heat control window film last?', answer: 'Our Tekton Performance Films are designed to last for years without yellowing or peeling. Actual life depends on the product, sun exposure, the type of glazing and how it is cleaned. The manufacturer warranty that applies to your film is set out with your quote.' },
+      { question: 'Are there reviews or a track record I can check?', answer: 'Yes. We are happy to share references from past residential installations in your area. Ask when you book your free estimate and we will walk you through examples close to your neighbourhood. You can also see documented projects, with photos before and after, on our projects page.' },
     ],
   },
   {
@@ -67,10 +67,10 @@ export const servicesEn: Service[] = [
     useCasesIntro:
       "One-way, mirror, reflective, or simply frosted — the right finish depends on how much light you want to keep and how strong the privacy effect needs to be during the day versus at night. Our technicians walk you through the options for your specific windows during the free on-site estimate.",
     faqs: [
-      { question: 'Does privacy window film block all light?', answer: 'No — it diffuses natural light while preventing a direct view through the glass.' },
-      { question: 'Can people still see in at night with the lights on?', answer: 'Our frosted and one-way films significantly reduce that risk compared to clear glass, though no film fully replaces a curtain after dark with bright interior lighting.' },
-      { question: 'Is one-way / mirror window film only for commercial buildings?', answer: "No — it's one of the most common requests we get for homes, especially street-facing living rooms and front doors." },
-      { question: 'Does it work on glass front doors?', answer: 'Yes, it\'s a very common application for front entry doors and sidelight windows.' },
+      { question: 'Does privacy window film block all light?', answer: 'No. Frosted film diffuses daylight while preventing a direct view, and reflective film limits the view in by day while keeping your view out. The room stays bright either way, with a slight difference depending on the product, which we show you on site before you choose.' },
+      { question: 'Can people still see in at night with the lights on?', answer: 'With frosted film, no: at most a blurred silhouette. With reflective film, yes: at night with lights on, the mirror effect reverses and the inside can be seen. For a bathroom or bedroom choose frosted, or add a blind or curtain for the evening.' },
+      { question: 'Is one-way / mirror window film only for commercial buildings?', answer: 'No, it is very common in homes, especially on street-facing living rooms and front doors. It gives daytime privacy while keeping your view out, and it helps with heat. Remember that the effect depends on light: in the evening, with lamps on, you will need a blind or curtain.' },
+      { question: 'Does it work on glass front doors?', answer: 'Yes, it is a very common application on entry doors, sidelights, patio doors and interior doors. The film is cut to the size of each panel and applied on the inside face. The glass needs to be smooth; heavily textured panes may not allow good adhesion.' },
     ],
   },
   {
@@ -100,9 +100,9 @@ export const servicesEn: Service[] = [
     ],
     tags: 'Homes · Businesses · Buildings',
     faqs: [
-      { question: 'Does security window film replace tempered glass?', answer: "No, but it significantly strengthens your existing glass at a much lower cost." },
-      { question: 'Is it visible once installed?', answer: 'Very discreet — almost invisible on clear glass.' },
-      { question: 'Is it suitable for businesses too?', answer: 'Yes, very common for storefronts, doors, and commercial partitions.' },
+      { question: 'Does security window film replace tempered glass?', answer: 'No. It does not replace tempered or laminated glass where the building code requires it. It reinforces existing glass by holding fragments together on impact, which limits flying shards and slows an intrusion, at a lower cost than replacing the glazing. We check the glass in place before installing.' },
+      { question: 'Is it visible once installed?', answer: 'Barely. A clear security film is almost invisible on clear glass once it has cured, although you may notice its edge up close near the frame. Tinted versions that add solar control also exist, but they do change the appearance of the window, so we show samples first.' },
+      { question: 'Is it suitable for businesses too?', answer: 'Yes, it is widely used on storefronts, entrance doors and commercial partitions. It holds glass together after a blow, protecting customers and staff from shards and avoiding an immediate opening. It complements alarms and locks without replacing them, and it does not make a window unbreakable.' },
     ],
   },
   {
@@ -132,9 +132,9 @@ export const servicesEn: Service[] = [
     ],
     tags: 'Offices · Clinics · Businesses · Conference rooms',
     faqs: [
-      { question: 'Can you add a custom logo?', answer: 'Yes, we cut custom patterns and logos to order.' },
-      { question: 'Is this film suitable for homes?', answer: 'Yes, very popular for bathrooms and front doors with a modern look.' },
-      { question: 'Is it easy to maintain?', answer: 'Yes, a gentle soap-and-water clean is all it needs.' },
+      { question: 'Can you add a custom logo?', answer: 'Yes. Your logo, bands or a pattern are cut to size from frosted film and applied to a door, storefront or partition. Send us the logo file and approximate dimensions, and we confirm feasibility and size with you before anything is cut or scheduled for installation.' },
+      { question: 'Is this film suitable for homes?', answer: 'Yes, it is very popular at home: bathrooms, front doors, sidelights, basement windows and French doors. It gives the look of frosted glass without replacing the pane, lets daylight in and can be removed later if you change your decor. Patterns and bands are available too.' },
+      { question: 'Is it easy to maintain?', answer: 'Yes. A soft cloth, water and mild soap are all it needs. Avoid scrapers, abrasive powders and rough sponges, which can scratch the film. Wait until it has cured before the first cleaning; we tell you how long after installation, since it varies with the season.' },
     ],
   },
 ];

@@ -37,3 +37,5 @@ Une pellicule ne remplace ni l'isolation ni une bonne ventilation. C'est un outi
 ## Comment savoir si c'est utile chez vous ?
 
 Une évaluation gratuite : nous regardons les fenêtres qui reçoivent le plus de soleil et vous disons honnêtement si une pellicule vaut la peine pour votre situation.
+
+Pour l’installation chez vous, voyez notre service de [pellicule solaire](/services/pellicule-solaire/).

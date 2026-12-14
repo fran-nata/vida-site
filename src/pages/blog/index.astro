@@ -11,7 +11,7 @@ const posts = (await getCollection('blog')).sort(
 ---
 <Layout
   title="Blogue : conseils sur la pellicule de fenêtre | Vida Vitres"
-  description="Guides et conseils sur la pellicule solaire, d'intimité, de sécurité et décorative pour fenêtres résidentielles et commerciales."
+  description="Articles, guides et conseils d'installateur sur les pellicules pour fenêtres : chaleur, intimité, sécurité, décor, entretien et prix."
   canonicalPath="/blog/"
   alternatePath="/en/blog/"
 >
@@ -19,7 +19,7 @@ const posts = (await getCollection('blog')).sort(
 
   <section class="max-w-[1240px] mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-14 sm:pb-22">
     <h1 class="font-heading text-[30px] sm:text-[42px] font-extrabold tracking-tight mt-4 mb-5">Blogue</h1>
-    <p class="text-[17px] leading-relaxed text-muted mb-11 max-w-[680px]">Conseils, comparatifs et guides sur la pellicule solaire, d'intimité, de sécurité et décorative pour fenêtres.</p>
+    <p class="text-[17px] leading-relaxed text-muted mb-11 max-w-[680px]">Conseils, comparatifs et guides sur la pellicule solaire, d'intimité, de sécurité et décorative pour fenêtres. Pour le service d'installation, voyez notre page <a href="/services/pellicule-solaire/" class="text-accent font-semibold">pellicule solaire</a>.</p>
     <h2 class="sr-only">Tous nos articles de blogue</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {posts.map((post) => (

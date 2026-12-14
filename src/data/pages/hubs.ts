@@ -119,6 +119,11 @@ export const westIslandFr: InfoContent = {
       "<strong>Est :</strong> surtout l'éblouissement du matin, dans une cuisine ou un bureau à domicile.",
       "<strong>Nord :</strong> la chaleur directe est faible; on y pose plutôt un film d'intimité, de sécurité ou décoratif.",
     ] },
+    { heading: 'Condos, sous-sols et solariums', paragraphs: [
+      "En <strong>copropriété</strong>, l'apparence du bâtiment est souvent encadrée. Avant de choisir un film réfléchissant, vérifiez la déclaration de copropriété ou demandez l'accord du syndicat. Un film clair posé à l'intérieur change peu la façade et peut faciliter cette approbation; nous pouvons fournir des échantillons à présenter.",
+      "Les <strong>sous-sols aménagés</strong> servent de salle familiale, de bureau ou de chambre. Les fenêtres au ras du terrain gagnent à être givrées pour l'intimité, ou renforcées pour la sécurité, sans sacrifier la clarté. Si la pièce sert de chambre, la fenêtre doit demeurer facile à ouvrir en cas d'urgence : la pellicule ne doit jamais gêner son mécanisme.",
+      "Les <strong>solariums</strong> demandent plus de prudence. Ils sont vitrés sur plusieurs côtés et parfois au plafond, avec des verres qui ne supportent pas tous un film absorbant. Nous identifions chaque vitrage avant de proposer une solution, et nous vous disons clairement si la pellicule seule ne suffira pas à rendre la pièce confortable.",
+    ] },
     { heading: "Nos villes dans l'Ouest-de-l'Île", paragraphs: [
       "Choisissez votre ville : <a href=\"/locations/pierrefonds/\">Pierrefonds-Roxboro</a>, <a href=\"/locations/pointe-claire/\">Pointe-Claire</a>, <a href=\"/locations/kirkland/\">Kirkland</a>, <a href=\"/locations/dollard-des-ormeaux/\">Dollard-Des Ormeaux</a> et <a href=\"/locations/beaconsfield/\">Beaconsfield</a>. Nous nous déplaçons aussi à Dorval et dans les environs.",
       "La visite est gratuite. Nous mesurons, nous identifions le vitrage, nous comparons des échantillons sur vos fenêtres et nous vous remettons un devis écrit. La pose se fait généralement de l'intérieur, sans travaux.",
@@ -159,6 +164,11 @@ export const westIslandEn: InfoContent = {
       '<strong>South:</strong> worthwhile if the room overheats or floors are fading. In winter, solar film also removes part of the free heat gain, which is worth weighing.',
       '<strong>East:</strong> mostly morning glare in a kitchen or home office.',
       '<strong>North:</strong> little direct heat; this is where privacy, security or decorative film makes more sense.',
+    ] },
+    { heading: 'Condos, basements and sunrooms', paragraphs: [
+      'In a <strong>condo</strong>, the look of the building is often regulated. Before choosing a reflective film, check the declaration of co-ownership or ask your syndicate. A clear film applied indoors changes the facade very little and can make that approval easier; we can provide samples to present.',
+      '<strong>Finished basements</strong> serve as family room, office or bedroom. Windows at ground level benefit from frosting for privacy, or reinforcement for security, without giving up brightness. If the room is a bedroom, the window must stay easy to open in an emergency: film should never interfere with its mechanism.',
+      '<strong>Sunrooms</strong> call for more care. They are glazed on several sides and sometimes overhead, with glass that does not always tolerate an absorbing film. We identify each pane before proposing a solution, and we tell you plainly if film alone will not make the room comfortable.',
     ] },
     { heading: 'Our West Island cities', paragraphs: [
       'Pick your city: <a href="/en/locations/pierrefonds/">Pierrefonds-Roxboro</a>, <a href="/en/locations/pointe-claire/">Pointe-Claire</a>, <a href="/en/locations/kirkland/">Kirkland</a>, <a href="/en/locations/dollard-des-ormeaux/">Dollard-Des Ormeaux</a> and <a href="/en/locations/beaconsfield/">Beaconsfield</a>. We also travel to Dorval and the surrounding area.',

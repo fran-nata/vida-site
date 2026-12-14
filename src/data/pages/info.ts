@@ -18,7 +18,7 @@ export const warrantyFr: InfoContent = {
       '<strong>La couverture du verre</strong> : certaines garanties traitent aussi le bris par stress thermique, d’autres non.',
     ] },
     { heading: 'Et la garantie de vos fenêtres ?', paragraphs: [
-      "Certains fabricants de fenêtres posent des conditions à l'ajout d'une pellicule, surtout sur les unités scellées. Avant la pose, vérifiez votre contrat ou appelez le fabricant. De notre côté, nous identifions le vitrage lors de la visite et nous écartons les films qui ne lui conviennent pas. Voir aussi notre article <a href=\"/idees-recues/pellicule-annule-garantie-fenetre/\">la pellicule annule-t-elle la garantie des fenêtres ?</a>",
+      "Certains fabricants de fenêtres posent des conditions à l'ajout d'une pellicule, surtout sur les unités scellées. Avant la pose, vérifiez votre contrat ou appelez le fabricant. De notre côté, nous identifions le vitrage lors de la visite et nous écartons les films qui ne lui conviennent pas. Voir aussi notre article <a href=\"/idees-recues/une-pellicule-annule-la-garantie-des-fenetres/\">la pellicule annule-t-elle la garantie des fenêtres ?</a>",
     ] },
     { heading: 'Prolonger la vie de votre pellicule', paragraphs: [
       'Attendez la fin du séchage avant le premier nettoyage, utilisez un chiffon doux et un savon doux, et évitez les grattoirs et les abrasifs. Les détails sont dans notre <a href="/blog/nettoyer-ses-vitres-avec-pellicule-guide-pratique/">guide d’entretien</a>.',
@@ -47,7 +47,7 @@ export const warrantyEn: InfoContent = {
       '<strong>Glass coverage</strong>: some warranties also address thermal stress breakage, others do not.',
     ] },
     { heading: 'What about your window warranty?', paragraphs: [
-      'Some window manufacturers set conditions on adding film, especially on sealed units. Before installation, check your contract or call the manufacturer. For our part, we identify the glazing during the visit and rule out films that do not suit it. See also <a href="/en/myths/does-window-film-void-window-warranty/">does window film void your window warranty?</a>',
+      'Some window manufacturers set conditions on adding film, especially on sealed units. Before installation, check your contract or call the manufacturer. For our part, we identify the glazing during the visit and rule out films that do not suit it. See also <a href="/en/myths/window-film-voids-window-warranty/">does window film void your window warranty?</a>',
     ] },
     { heading: 'Making your film last', paragraphs: [
       'Wait until the film has cured before the first cleaning, use a soft cloth and mild soap, and avoid scrapers and abrasives.',

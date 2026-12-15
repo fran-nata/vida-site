@@ -24,6 +24,13 @@ export const cities: City[] = [
   { slug: 'pincourt', name: 'Pincourt', region: 'Vaudreuil-Soulanges' },
 ];
 
+/**
+ * Cities that have service-city pages. Pierrefonds is listed only here: its area page is
+ * hand-written (/locations/pierrefonds/) and it has no "vitres teintées" variant.
+ */
+export const pierrefonds: City = { slug: 'pierrefonds', name: 'Pierrefonds', region: "l'Ouest-de-l'Île de Montréal" };
+export const serviceCities: City[] = [...cities, pierrefonds];
+
 export const regionOrder = [
   "l'Île de Montréal",
   'Laval',

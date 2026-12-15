@@ -6,6 +6,64 @@
 export type CityDetail = { fr: [string, string, string, string]; en: [string, string, string, string] };
 
 export const cityDetails: Record<string, Record<string, CityDetail>> = {
+  pierrefonds: {
+    'pellicule-solaire': {
+      fr: [
+        "À Pierrefonds, la plainte revient souvent au sujet des pièces arrière : une cuisine ou une salle à manger avec de grandes portes-patio qui devient trop chaude dès que le soleil tourne de ce côté. Chez un de nos clients, la pièce venait d’être rénovée et la chaleur empêchait de l’utiliser.",
+        "Des bungalows, des maisons à paliers et des cottages avec cour, des agrandissements vitrés à l’arrière, ainsi que des maisons en rangée et des condos près des grands boulevards.",
+        "Quelle pellicule solaire pour une porte-patio à Pierrefonds ?",
+        "Cela dépend de l’orientation et de la lumière que vous voulez garder. Une pellicule claire change peu l’apparence; une pellicule réfléchissante rejette plus de chaleur. Chez un client de Pierrefonds, nous avons posé la Tekton Visio 25, qui ajoute aussi de l’intimité le jour. Comparez des échantillons sur votre vitre avant de choisir.",
+      ],
+      en: [
+        "In Pierrefonds, the complaint often concerns rooms at the back: a kitchen or dining room with large patio doors that gets too hot once the sun comes around. For one of our clients, the room had just been renovated and the heat kept them from using it.",
+        "Bungalows, split-levels and two-storey homes with yards, glazed rear extensions, and townhouses and condos near the main boulevards.",
+        "Which solar film suits a patio door in Pierrefonds?",
+        "It depends on the orientation and how much light you want to keep. A clear film changes the look very little; a reflective film rejects more heat. For one Pierrefonds client we installed Tekton Visio 25, which also adds daytime privacy. Compare samples on your own glass before choosing.",
+      ],
+    },
+    'pellicule-intimite': {
+      fr: [
+        "Le cas typique à Pierrefonds : de grandes fenêtres ou des portes-patio à l’arrière, et les voisins juste en face. Les stores règlent le problème, mais ils cachent aussi la cour et coupent la lumière.",
+        "Des maisons unifamiliales aux cours voisines, des jumelés dont les fenêtres latérales donnent sur la maison d’à côté, et des salles de bain ou des chambres au rez-de-chaussée.",
+        "Verrez-vous encore dehors avec une pellicule d’intimité ?",
+        "Oui avec une pellicule réfléchissante : le jour, on voit dehors et il est difficile de voir dedans. Le soir, lumière allumée, l’effet s’inverse et un rideau reste utile. Pour une intimité constante, comme dans une salle de bain, un film givré est plus indiqué, mais il cache aussi la vue.",
+      ],
+      en: [
+        "The typical case in Pierrefonds: large windows or patio doors at the back, with the neighbours right across. Blinds solve it, but they also hide the yard and cut the light.",
+        "Detached homes with neighbouring yards, semi-detached homes whose side windows face the house next door, and ground-floor bathrooms or bedrooms.",
+        "Will you still see out through privacy film?",
+        "Yes with a reflective film: during the day you see out and it is hard to see in. In the evening, with lights on, the effect reverses and a curtain is still useful. For constant privacy, as in a bathroom, a frosted film is a better fit, but it hides the view too.",
+      ],
+    },
+    'pellicule-securite': {
+      fr: [
+        "À Pierrefonds, les demandes de sécurité visent surtout les portes-patio qui donnent sur la cour, les fenêtres basses du sous-sol et les vitres près de la serrure de la porte d’entrée.",
+        "Des bungalows et des maisons à paliers avec fenêtres de sous-sol près du sol, des portes-patio coulissantes et des entrées avec panneaux vitrés.",
+        "La pellicule de sécurité empêche-t-elle une effraction ?",
+        "Non, et personne ne devrait le promettre. Elle retient les morceaux de verre ensemble, ce qui rend l’entrée par la vitre plus longue et plus bruyante, et réduit les éclats en cas de bris accidentel. Elle complète les serrures et un système d’alarme, sans les remplacer.",
+      ],
+      en: [
+        "In Pierrefonds, security requests mostly concern patio doors onto the yard, low basement windows and the panes near the front-door lock.",
+        "Bungalows and split-levels with basement windows close to the ground, sliding patio doors and entrances with glass side panels.",
+        "Does security film stop a break-in?",
+        "No, and nobody should promise that. It holds the broken glass together, which makes getting in through the window slower and noisier, and limits flying shards in an accidental break. It adds to locks and an alarm system; it does not replace them.",
+      ],
+    },
+    'pellicule-decorative': {
+      fr: [
+        "À Pierrefonds, la pellicule décorative sert souvent à préserver l’intimité sans perdre la lumière : panneaux à côté de la porte d’entrée, fenêtre de salle de bain, porte vitrée d’un bureau à la maison.",
+        "Des maisons avec entrée vitrée, des salles de bain avec fenêtre, des sous-sols aménagés avec portes ou divisions en verre, et des commerces de proximité sur les grands boulevards.",
+        "Peut-on retirer la pellicule décorative plus tard ?",
+        "Oui. Elle se retire sans remplacer le verre, ce qui permet de changer de motif ou de revenir au verre clair. C’est un avantage par rapport au verre givré d’usine, qui est définitif. Le retrait doit être fait avec soin pour ne pas rayer la vitre.",
+      ],
+      en: [
+        "In Pierrefonds, decorative film is often used to keep privacy without losing light: side panels by the front door, a bathroom window, the glass door of a home office.",
+        "Homes with glazed entrances, bathrooms with windows, finished basements with glass doors or dividers, and local shops along the main boulevards.",
+        "Can decorative film be removed later?",
+        "Yes. It comes off without replacing the glass, so you can change the pattern or go back to clear. That is an advantage over factory frosted glass, which is permanent. Removal needs care so the pane is not scratched.",
+      ],
+    },
+  },
   laval: {
     'pellicule-solaire': {
       fr: [

@@ -3,6 +3,7 @@
 // fixed closer (varying only by city name) makes paragraph 2. Adapted from
 // the French facts, not machine-translated line for line.
 export const cityFlavorEn: Record<string, string> = {
+  pierrefonds: 'Many Pierrefonds homes open onto the yard through large patio doors at the back, with neighbours close by.',
   montreal: "Between the Plateau's single-pane triplexes and downtown's heat-trapping condo towers, Montreal covers nearly every building type we install on.",
   laval: 'Many homes in Laval have large panoramic windows at the back, often west-facing toward the yard.',
   longueuil: 'Longueuil mixes condo towers near the metro with older bungalow neighborhoods, each with very different sun exposure.',

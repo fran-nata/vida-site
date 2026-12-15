@@ -2,6 +2,10 @@
 // Hyperlocal intro copy for each service+city combo page: [paragraph1 (unique), paragraph2 (standard closer)]
 export const comboIntros: Record<string, Record<string, [string, string]>> = {
   "pellicule-solaire": {
+    "pierrefonds": [
+      "Pierrefonds compte beaucoup de maisons dont les pièces arrière ouvrent sur la cour par de grandes portes-patio. Quand le soleil les frappe, la chaleur s’installe vite dans la cuisine, la salle à manger ou le salon.",
+      "Nos techniciens se déplacent directement chez vous à Pierrefonds pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et honnête."
+    ],
     "montreal": [
       "Entre les triplex du Plateau à fenêtres simple vitrage et les tours à condos du centre-ville, Montréal réunit presque tous les profils de bâtiment qu'on installe. C'est exactement le genre d'exposition où la pellicule solaire fait une vraie différence : jusqu'à 80% de rejet de chaleur et 99% des UV bloqués, sans assombrir la pièce ni changer une fenêtre.",
       "Nos techniciens se déplacent directement chez vous à Montréal pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
@@ -72,6 +76,10 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
     ]
   },
   "pellicule-intimite": {
+    "pierrefonds": [
+      "Dans les rues résidentielles de Pierrefonds, les cours se touchent et les fenêtres arrière font face aux voisins. Une pellicule d’intimité garde la lumière sans garder les stores fermés toute la journée.",
+      "Nos techniciens se déplacent directement chez vous à Pierrefonds pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et honnête."
+    ],
     "montreal": [
       "Entre les triplex du Plateau à fenêtres simple vitrage et les tours à condos du centre-ville, Montréal réunit presque tous les profils de bâtiment qu'on installe. Sur ce type de façade, l'intimité est souvent le premier irritant — la pellicule givrée règle ça en gardant la lumière naturelle, sans avoir à fermer les rideaux à longueur de journée.",
       "Nos techniciens se déplacent directement chez vous à Montréal pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
@@ -142,6 +150,10 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
     ]
   },
   "pellicule-securite": {
+    "pierrefonds": [
+      "À Pierrefonds, les portes-patio, les fenêtres de sous-sol et les vitres à côté de la porte d’entrée sont les surfaces vitrées les plus exposées. Une pellicule de sécurité retient les éclats si le verre casse.",
+      "Nos techniciens se déplacent directement chez vous à Pierrefonds pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et honnête."
+    ],
     "montreal": [
       "Entre les triplex du Plateau à fenêtres simple vitrage et les tours à condos du centre-ville, Montréal réunit presque tous les profils de bâtiment qu'on installe. Sur ce genre de vitrage, renforcer le verre existant avec une pellicule de sécurité coûte une fraction du prix d'un remplacement, et ralentit sérieusement un bris ou une tentative d'entrée.",
       "Nos techniciens se déplacent directement chez vous à Montréal pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
@@ -212,6 +224,10 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
     ]
   },
   "pellicule-decorative": {
+    "pierrefonds": [
+      "Vitres de porte d’entrée, fenêtres de salle de bain, divisions au sous-sol : à Pierrefonds, la pellicule décorative ajoute de l’intimité là où l’on veut garder la lumière, sans remplacer le verre.",
+      "Nos techniciens se déplacent directement chez vous à Pierrefonds pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et honnête."
+    ],
     "montreal": [
       "Entre les triplex du Plateau à fenêtres simple vitrage et les tours à condos du centre-ville, Montréal réunit presque tous les profils de bâtiment qu'on installe. Un fini givré personnalisé change la perception de ces surfaces vitrées en une seule visite — populaire ici autant pour les résidences que pour les commerces et bureaux.",
       "Nos techniciens se déplacent directement chez vous à Montréal pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."

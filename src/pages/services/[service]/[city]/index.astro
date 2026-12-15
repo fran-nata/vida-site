@@ -8,14 +8,14 @@ import LocationCard from '../../../../components/LocationCard.astro';
 import ContactCta from '../../../../components/ContactCta.astro';
 import ImagePlaceholder from '../../../../components/ImagePlaceholder.astro';
 import { services } from '../../../../data/services';
-import { cities, nearbyCities } from '../../../../data/cities';
+import { cities, serviceCities, nearbyCities } from '../../../../data/cities';
 import { comboIntros } from '../../../../data/comboIntros';
 import { site } from '../../../../lib/site';
 
 export function getStaticPaths() {
   const paths: { params: { service: string; city: string }; props: { service: (typeof services)[number]; city: (typeof cities)[number] } }[] = [];
   for (const service of services) {
-    for (const city of cities) {
+    for (const city of serviceCities) {
       paths.push({ params: { service: service.slug, city: city.slug }, props: { service, city } });
     }
   }
@@ -120,7 +120,7 @@ const localFaqLd = local && {
         {otherServices.map((s) => <LocationCard city={{ slug: s.slug, name: s.name, region: '' }} href={`/services/${s.slug}/${city.slug}/`} />)}
       </div>
       <a href={`/locations/${city.slug}/`} class="text-sm font-bold text-accent">Voir tous nos services à {city.name} →</a>
-      {service.slug === 'pellicule-solaire' && (
+      {service.slug === 'pellicule-solaire' && city.slug !== 'pierrefonds' && (
         <p class="text-sm text-muted mt-4">
           On vous a parlé de « vitres teintées » ? <a href={`/vitres-teintees/${city.slug}/`} class="text-accent font-semibold">C'est ce service, sous un autre nom →</a>
         </p>

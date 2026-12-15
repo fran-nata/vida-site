@@ -35,6 +35,12 @@ export const pierrefondsFr: InfoContent = {
     "Pierrefonds-Roxboro est surtout résidentiel. L'arrondissement longe la rivière des Prairies et mêle des rues de maisons unifamiliales, des duplex et des immeubles en copropriété. Les demandes concernent souvent les mêmes endroits : la grande fenêtre du salon, la porte-patio, la salle de bain et les fenêtres du sous-sol.",
   ],
   sections: [
+    { heading: 'Nos services à Pierrefonds', bullets: [
+      '<a href="/services/pellicule-solaire/pierrefonds/">Pellicule solaire à Pierrefonds</a>',
+      '<a href="/services/pellicule-intimite/pierrefonds/">Pellicule d’intimité à Pierrefonds</a>',
+      '<a href="/services/pellicule-securite/pierrefonds/">Pellicule de sécurité à Pierrefonds</a>',
+      '<a href="/services/pellicule-decorative/pierrefonds/">Pellicule décorative à Pierrefonds</a>',
+    ] },
     { heading: 'Les habitations du secteur et leurs fenêtres', paragraphs: [
       "Le <strong>split-level</strong> (maison à paliers) est très présent dans les quartiers bâtis dans la deuxième moitié du 20e siècle. Ses paliers décalés donnent souvent un salon surélevé avec une large fenêtre en façade, et une salle familiale à demi enterrée dont les fenêtres sont à la hauteur du trottoir ou du terrain.",
       "Le <strong>bungalow</strong> réunit les pièces principales au même niveau. Les chambres et la salle de bain donnent directement sur la rue ou sur la cour du voisin, et le sous-sol aménagé dépend de petites fenêtres basses pour sa lumière.",
@@ -80,6 +86,12 @@ export const pierrefondsEn: InfoContent = {
     'Pierrefonds-Roxboro is mostly residential. The borough runs along the Rivière des Prairies and mixes streets of single-family homes with duplexes and condo buildings. Requests tend to come back to the same spots: the big living room window, the patio door, the bathroom and the basement windows.',
   ],
   sections: [
+    { heading: 'Our services in Pierrefonds', bullets: [
+      '<a href="/en/services/heat-control-window-film/pierrefonds/">Heat control film in Pierrefonds</a>',
+      '<a href="/en/services/privacy-window-film/pierrefonds/">Privacy film in Pierrefonds</a>',
+      '<a href="/en/services/security-window-film/pierrefonds/">Security film in Pierrefonds</a>',
+      '<a href="/en/services/decorative-window-film/pierrefonds/">Decorative film in Pierrefonds</a>',
+    ] },
     { heading: 'Homes in the area and their windows', paragraphs: [
       'The <strong>split-level</strong> is common in neighbourhoods built in the second half of the 20th century. Its staggered floors often give a raised living room with a wide front window, and a half-buried family room whose windows sit at sidewalk or ground height.',
       "The <strong>bungalow</strong> keeps the main rooms on one floor. Bedrooms and the bathroom look straight onto the street or a neighbour's yard, and a finished basement relies on small, low windows for daylight.",

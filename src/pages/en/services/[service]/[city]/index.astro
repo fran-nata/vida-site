@@ -8,7 +8,7 @@ import LocationCard from '../../../../../components/LocationCard.astro';
 import ContactCta from '../../../../../components/ContactCta.astro';
 import ImagePlaceholder from '../../../../../components/ImagePlaceholder.astro';
 import { servicesEn } from '../../../../../data/servicesEn';
-import { cities } from '../../../../../data/cities';
+import { cities, serviceCities } from '../../../../../data/cities';
 import { cityFlavorEn, serviceSentenceEn, closerEn } from '../../../../../data/comboIntrosEn';
 import { site } from '../../../../../lib/site';
 
@@ -22,7 +22,7 @@ const frSlugMap: Record<string, string> = {
 export function getStaticPaths() {
   const paths: { params: { service: string; city: string }; props: { service: (typeof servicesEn)[number]; city: (typeof cities)[number] } }[] = [];
   for (const service of servicesEn) {
-    for (const city of cities) {
+    for (const city of serviceCities) {
       paths.push({ params: { service: service.slug, city: city.slug }, props: { service, city } });
     }
   }

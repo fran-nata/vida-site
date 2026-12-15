@@ -35,7 +35,7 @@ Placeholders show in the development preview and are hidden on the published sit
 
 ## Please check
 
-- Pierrefonds dining room case study (Tekton Visio 25): confirm the tall side window got the same film. The client agreed to be shown.
+- Pierrefonds dining room case study (Tekton Visio 25 on both patio doors and the tall window, confirmed). The client agreed to be shown.
 - The Visio product page lists 8% light transmission; the project used Visio 25.
 - The About page names Francisco Vidal as the person running the company.
 - Schema address is town only (Pierrefonds, QC). The business email was removed from the schema.

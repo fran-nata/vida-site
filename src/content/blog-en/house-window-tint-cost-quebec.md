@@ -17,9 +17,9 @@ frSlug: "cout-installation-pellicule-solaire-quebec"
 - Window accessibility (height, obstacles)
 - Residential or commercial
 
-## Why to skip generic prices online
+## Price range
 
-Two homes with the same number of windows can end up with different costs depending on their orientation, glazing, and the recommended product. That's why Vida Vitres offers a free estimate based on your actual property.
+At Vida Vitres, projects generally range from $350 to $4,500+, depending on the project. Two homes with the same number of windows can end up with different costs depending on their orientation, glazing and the recommended product: the free on-site estimate gives your exact price.
 
 ## Our estimate process
 

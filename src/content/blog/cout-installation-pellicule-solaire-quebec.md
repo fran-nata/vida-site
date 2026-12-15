@@ -17,9 +17,9 @@ enSlug: "house-window-tint-cost-quebec"
 - Accessibilité des fenêtres (hauteur, obstacles)
 - Résidentiel ou commercial
 
-## Pourquoi éviter les prix génériques en ligne
+## Fourchette de prix
 
-Deux maisons avec le même nombre de fenêtres peuvent avoir des coûts différents selon leur orientation, leur vitrage et le produit recommandé. C'est pourquoi Vida Vitres offre une estimation gratuite basée sur votre propriété réelle.
+Chez Vida Vitres, les projets vont généralement de 350 $ à plus de 4 500 $, selon le projet. Deux maisons avec le même nombre de fenêtres peuvent avoir des coûts différents selon leur orientation, leur vitrage et le produit recommandé : c'est l'évaluation gratuite sur place qui donne votre prix exact.
 
 ## Notre processus d'estimation
 

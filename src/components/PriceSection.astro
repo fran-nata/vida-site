@@ -1,5 +1,4 @@
 ---
-import Placeholder from './Placeholder.astro';
 interface Props {
   lang?: 'fr' | 'en';
   /** Short version used on the service pages: links to the full cost guide. */
@@ -22,7 +21,6 @@ const factors = isEn
       ['Accès', "Les fenêtres au rez-de-chaussée sont rapides à atteindre. Une cage d'escalier, des fenêtres en hauteur, un puits de lumière ou une pose extérieure peuvent exiger une échelle ou une nacelle."],
       ['Nombre de fenêtres', 'Le déplacement et la préparation sont répartis sur le projet : le coût par fenêtre baisse habituellement quand plusieurs sont faites en une visite.'],
     ];
-const examples = isEn ? 'one standard window, one patio door, a full main floor' : 'une fenêtre standard, une porte-patio, tout un rez-de-chaussée';
 const heading = isEn
   ? (service ? `How much does ${service.toLowerCase()} cost?` : 'Price ranges')
   : (service ? `Combien coûte la ${service.toLowerCase()} ?` : 'Fourchettes de prix');
@@ -34,7 +32,9 @@ const heading = isEn
       ? 'The price depends on the film, the glass, how easy the windows are to reach and how many there are. We measure on site and give you a written quote before any work, at no charge.'
       : "Le prix dépend de la pellicule, du vitrage, de l'accès aux fenêtres et de leur nombre. Nous mesurons sur place et vous remettons un devis écrit avant tout travail, sans frais."}
   </p>
-  <Placeholder label={`fourchettes de prix en dollars (${examples})`} />
+  <p class="text-[17px] leading-relaxed font-bold text-navy mb-5">
+    {isEn ? 'Projects generally range from $350 to $4,500+, depending on the project.' : 'Les projets vont généralement de 350 $ à plus de 4 500 $, selon le projet.'}
+  </p>
   <div class="overflow-x-auto">
     <table class="w-full text-left text-[14px] border border-border">
       <caption class="text-left font-bold text-[15px] mb-2">{isEn ? 'What changes the price' : 'Ce qui fait varier le prix'}</caption>

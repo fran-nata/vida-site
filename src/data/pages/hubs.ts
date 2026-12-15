@@ -1,5 +1,26 @@
 import type { InfoContent } from './types';
 
+const photo = (name: string, alt: string, width = 1600, height = 901) => ({ src: `/images/projet-pierrefonds-${name}.webp`, alt, width, height });
+
+const projectFr = {
+  heading: 'Un de nos projets à Pierrefonds',
+  text: 'Des photos prises lors d’un projet à Pierrefonds : deux portes-patio à l’arrière de la maison et une fenêtre haute sur le côté.',
+  photos: [
+    photo('portes-patio-exterieur', 'Arrière d’une maison à Pierrefonds avec deux portes-patio à cadres noirs, vu de l’extérieur'),
+    photo('portes-patio-interieur', 'Vue sur la cour à travers les deux portes-patio, depuis l’intérieur de la maison'),
+    photo('fenetre-haute', 'Fenêtre haute dont le verre reflète le ciel et la cour, vue de l’extérieur', 900, 1036),
+  ],
+};
+const projectEn = {
+  heading: 'One of our projects in Pierrefonds',
+  text: 'Photos from a project in Pierrefonds: two patio doors at the back of the house and a tall window on the side.',
+  photos: [
+    photo('portes-patio-exterieur', 'Back of a house in Pierrefonds with two black-framed patio doors, seen from outside'),
+    photo('portes-patio-interieur', 'View of the yard through the two patio doors, from inside the house'),
+    photo('fenetre-haute', 'Tall window whose glass reflects the sky and the yard, seen from outside', 900, 1036),
+  ],
+};
+
 export const pierrefondsFr: InfoContent = {
   lang: 'fr', path: '/locations/pierrefonds/', alternatePath: '/en/locations/pierrefonds/',
   title: 'Pellicule pour fenêtres à Pierrefonds-Roxboro',
@@ -11,7 +32,6 @@ export const pierrefondsFr: InfoContent = {
     "Vida Vitres est établie à Pierrefonds. Quand vous nous appelez d'ici, nous venons en voisins : nous regardons vos fenêtres sur place, nous les mesurons et nous vous disons franchement ce qu'une pellicule peut régler, et ce qu'elle ne réglera pas.",
     "Pierrefonds-Roxboro est surtout résidentiel. L'arrondissement longe la rivière des Prairies et mêle des rues de maisons unifamiliales, des duplex et des immeubles en copropriété. Les demandes concernent souvent les mêmes endroits : la grande fenêtre du salon, la porte-patio, la salle de bain et les fenêtres du sous-sol.",
   ],
-  placeholders: ['photos de projets à Pierrefonds-Roxboro', 'un exemple de projet local réel (type de maison, problème, pellicule posée, résultat)'],
   sections: [
     { heading: 'Les habitations du secteur et leurs fenêtres', paragraphs: [
       "Le <strong>split-level</strong> (maison à paliers) est très présent dans les quartiers bâtis dans la deuxième moitié du 20e siècle. Ses paliers décalés donnent souvent un salon surélevé avec une large fenêtre en façade, et une salle familiale à demi enterrée dont les fenêtres sont à la hauteur du trottoir ou du terrain.",
@@ -38,6 +58,7 @@ export const pierrefondsFr: InfoContent = {
       "Nous installons aussi dans les villes voisines : <a href=\"/locations/pointe-claire/\">Pointe-Claire</a>, <a href=\"/locations/kirkland/\">Kirkland</a>, <a href=\"/locations/dollard-des-ormeaux/\">Dollard-Des Ormeaux</a> et <a href=\"/locations/beaconsfield/\">Beaconsfield</a>, ainsi qu'à Dorval. Voyez aussi notre page <a href=\"/locations/ouest-de-lile/\">Ouest-de-l'Île</a>.",
     ] },
   ],
+  project: projectFr,
   faqs: [
     { question: 'Vous déplacez-vous gratuitement à Pierrefonds-Roxboro ?', answer: "Oui. L'évaluation à domicile est gratuite et sans engagement. Nous mesurons vos fenêtres, vérifions le type de vitrage et discutons de ce qui vous dérange : chaleur, regards, décoloration ou sécurité. Vous recevez ensuite un devis écrit avant toute installation, et vous décidez à votre rythme si vous voulez aller de l'avant." },
     { question: 'La pellicule va-t-elle assombrir mon salon ?', answer: "Pas nécessairement. Il existe des pellicules solaires très claires et d'autres plus teintées ou réfléchissantes. Plus le film est foncé ou miroir, plus il coupe la lumière et souvent l'éblouissement. Nous comparons des échantillons sur votre propre fenêtre pour que vous jugiez la différence avant de choisir." },
@@ -56,7 +77,6 @@ export const pierrefondsEn: InfoContent = {
     'Vida Vitres is based in Pierrefonds. When you call from here, you are calling neighbours: we look at your windows in person, measure them, and tell you plainly what film can fix and what it cannot.',
     'Pierrefonds-Roxboro is mostly residential. The borough runs along the Rivière des Prairies and mixes streets of single-family homes with duplexes and condo buildings. Requests tend to come back to the same spots: the big living room window, the patio door, the bathroom and the basement windows.',
   ],
-  placeholders: ['photos de projets à Pierrefonds-Roxboro', 'un exemple de projet local réel (type de maison, problème, pellicule posée, résultat)'],
   sections: [
     { heading: 'Homes in the area and their windows', paragraphs: [
       'The <strong>split-level</strong> is common in neighbourhoods built in the second half of the 20th century. Its staggered floors often give a raised living room with a wide front window, and a half-buried family room whose windows sit at sidewalk or ground height.',
@@ -83,6 +103,7 @@ export const pierrefondsEn: InfoContent = {
       'We also install in the neighbouring cities: <a href="/en/locations/pointe-claire/">Pointe-Claire</a>, <a href="/en/locations/kirkland/">Kirkland</a>, <a href="/en/locations/dollard-des-ormeaux/">Dollard-Des Ormeaux</a> and <a href="/en/locations/beaconsfield/">Beaconsfield</a>, as well as Dorval. See also our <a href="/en/locations/west-island/">West Island</a> page.',
     ] },
   ],
+  project: projectEn,
   faqs: [
     { question: 'Do you come to Pierrefonds-Roxboro for free?', answer: 'Yes. The in-home assessment is free and comes with no obligation. We measure your windows, check the type of glass and talk through what bothers you, whether it is heat, people looking in, fading or security. You then receive a written quote before any installation and decide in your own time whether to go ahead.' },
     { question: 'Will the film make my living room darker?', answer: 'Not necessarily. Some solar films are very clear and others are more tinted or reflective. The darker or more mirrored the film, the more light it removes, and often the more glare. We compare samples on your own window so you can judge the difference with your eyes before choosing anything.' },
@@ -129,6 +150,7 @@ export const westIslandFr: InfoContent = {
       "La visite est gratuite. Nous mesurons, nous identifions le vitrage, nous comparons des échantillons sur vos fenêtres et nous vous remettons un devis écrit. La pose se fait généralement de l'intérieur, sans travaux.",
     ] },
   ],
+  project: projectFr,
   faqs: [
     { question: "Quelles villes de l'Ouest-de-l'Île desservez-vous ?", answer: "Nous desservons notamment Pierrefonds-Roxboro, Pointe-Claire, Kirkland, Dollard-Des Ormeaux, Beaconsfield et Dorval. Si votre adresse se trouve ailleurs dans l'Ouest-de-l'Île, communiquez avec nous : nous confirmons rapidement si nous pouvons nous déplacer. L'évaluation à domicile et le devis écrit sont gratuits et sans engagement." },
     { question: 'La pellicule est-elle utile en hiver ?', answer: "Elle sert surtout l'été, mais elle agit toute l'année sur les rayons UV, l'intimité et la tenue du verre en cas de bris. Un film solaire réduit aussi une partie de la chaleur que le soleil d'hiver apporte. Sur une façade sud très ensoleillée, nous comparons les deux effets avec vous avant de recommander." },
@@ -175,6 +197,7 @@ export const westIslandEn: InfoContent = {
       'The visit is free. We measure, identify the glazing, compare samples on your own windows and give you a written quote. Installation is usually done from inside, with no construction.',
     ] },
   ],
+  project: projectEn,
   faqs: [
     { question: 'Which West Island cities do you serve?', answer: 'We serve Pierrefonds-Roxboro, Pointe-Claire, Kirkland, Dollard-Des Ormeaux, Beaconsfield and Dorval, among others. If your address is elsewhere on the West Island, get in touch and we will quickly confirm whether we can come. The in-home assessment and the written quote are free and carry no obligation.' },
     { question: 'Is window film useful in winter?', answer: 'It matters most in summer, but it works all year on UV rays, privacy and holding glass together if it breaks. Solar film also reduces some of the warmth that winter sun provides. On a very sunny south wall, we go over both effects with you before making any recommendation.' },

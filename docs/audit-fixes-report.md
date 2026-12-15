@@ -10,12 +10,12 @@ Branch `audit-fixes`, built on `seo-review`. Not pushed, not published.
 | P1 generate_lead | Website side done. Needs one change in the quote tool (`docs/quiz-lead-tracking.md`) |
 | P1 GA4 admin, DebugView | Not done (needs your GA4 account) |
 | P2 schema | Done. Google Rich Results Test and Schema.org validator not run |
-| P2 Instagram / Facebook links | Missing: URLs not found in the project |
+| P2 Instagram / Facebook links | Done |
 | P3 titles, descriptions | Done. 556 pages: no title over 60, no description over 155, no duplicates |
-| P4 four area pages | Done (750 to 834 words). Photos and local example are placeholders |
+| P4 four area pages | Done (750 to 834 words). Pierrefonds project photos added |
 | P5.1, P5.2 internal links | Done |
 | P5.3 city pages | 48 of 136 (Laval, Longueuil, Vaudreuil-Dorion, Terrebonne, Pointe-Claire, Kirkland; 4 services, 2 languages) |
-| P6.1 pricing | Sections and tables done. Dollar figures are placeholders |
+| P6.1 pricing | Done: $350 to $4,500+. The quote tool can show lower figures (from $210) |
 | P6.2 FAQ answers | 40 rewritten (both homepages, 8 service pages). Guides, myths, comparisons, films, applications and location FAQs not rewritten |
 | P6.3 to P6.6 new pages | Done, with placeholders for terms, specs, photos and your background |
 | P7.1 caching, P7.2 lastmod | Done. Images cached one week, not forever, because their names do not change |
@@ -25,9 +25,8 @@ Branch `audit-fixes`, built on `seo-review`. Not pushed, not published.
 
 Placeholders show in the development preview and are hidden on the published site.
 
-- Price ranges (cost guides and service pages)
 - Warranty length and terms (Tekton, Solarscreen, Coverstyl) and labour warranty
-- Project photos and one real local project for the area pages
+- Which film was installed in the Pierrefonds project, and what the client wanted solved
 - Commercial project examples
 - About page: your background and a photo
 
@@ -37,7 +36,7 @@ Placeholders show in the development preview and are hidden on the published sit
 
 ## Please check
 
-- `priceRange` is set to `$$`.
+- The client’s consent to show their house.
 - The About page names Francisco Vidal as the person running the company.
 - Schema address is town only (Pierrefonds, QC). The business email was removed from the schema.
 - City page text was written from general knowledge of each city. Read it for accuracy.

@@ -1,3 +1,6 @@
+import after from './cityDetailsMore/after';
+import moreA from './cityDetailsMore/more-a';
+import moreB from './cityDetailsMore/more-b';
 import visits from './cityDetailsMore/visits';
 import extra1 from './cityDetailsMore/extra-1';
 import extra2 from './cityDetailsMore/extra-2';
@@ -457,5 +460,14 @@ for (const [city, visit] of Object.entries(visits)) {
   for (const detail of Object.values(cityDetails[city])) {
     detail.fr.push(...visit.fr);
     detail.en.push(...visit.en);
+  }
+}
+
+for (const [city, { visit, ...services }] of Object.entries({ ...moreA, ...moreB })) {
+  for (const [service, m] of Object.entries(services)) {
+    for (const lang of ['fr', 'en'] as const) {
+      const [heading, advice, q2, a2, q3, a3] = m[lang];
+      cityDetails[city][service][lang].push(heading, advice, q2, a2, '', '', q3, a3, ...visit[lang], ...after[city as keyof typeof after][lang]);
+    }
   }
 }

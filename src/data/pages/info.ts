@@ -148,7 +148,7 @@ export const aboutFr: InfoContent = {
     { heading: 'Nos fournisseurs', bullets: [
       '<a href="/produits/">Tekton Performance Films</a> : contrôle solaire, intimité, sécurité et décoratif.',
     ] },
-    { heading: 'Voir aussi', paragraphs: ['<a href="/projets/">Nos réalisations</a>, notre <a href="/garantie/">page sur la garantie</a> et les <a href="/locations/">régions desservies</a>.'] },
+    { heading: 'Voir aussi', paragraphs: ['<a href="/projets/">Nos réalisations</a> et les <a href="/locations/">régions desservies</a>.'] },
   ],
 };
 
@@ -174,6 +174,6 @@ export const aboutEn: InfoContent = {
     { heading: 'Our suppliers', bullets: [
       '<a href="/en/products/">Tekton Performance Films</a>: solar control, privacy, security and decorative.',
     ] },
-    { heading: 'See also', paragraphs: ['<a href="/en/projects/">Our work</a>, our <a href="/en/warranty/">warranty page</a> and the <a href="/en/locations/">areas we serve</a>.'] },
+    { heading: 'See also', paragraphs: ['<a href="/en/projects/">Our work</a> and the <a href="/en/locations/">areas we serve</a>.'] },
   ],
 };

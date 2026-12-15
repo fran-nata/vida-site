@@ -67,7 +67,7 @@ export default {
     ],
     en: [
       "A visit in Mirabel",
-      "Mirabel is very spread out, so name the sector and give directions if the property is at the end of a rural road or the entrance is hard to see. For a business, tell us whom to ask for and any areas where protective equipment is required. Put the house and outbuildings, or all the offices, in one request so measurements are taken in a single trip. Photos of each facade and a rough pane count let us prepare a closer estimate and plan the time needed.",
+      "Mirabel is very spread out, so name the sector and give directions if the property is at the end of a rural road or the entrance is hard to see. For a business, tell us whom to ask for and any areas where protective equipment is required. Put the house and outbuildings, or all the offices, in one request so measurements are taken in a single trip. Photos of each facade and a rough pane count let us prepare a closer estimate and plan the time needed. Mention too whether any windows are blocked by equipment or furniture.",
     ],
   },
   "boisbriand": {
@@ -77,7 +77,7 @@ export default {
     ],
     en: [
       "A visit in Boisbriand",
-      "For a condo, tell us how the intercom, visitor parking and lift work, and check the hours when work is allowed in the building. For a business, suggest a quiet time or before opening, and name the person who will approve samples. For a house, clear access to the windows and keep pets in another room. In every case, photos from inside and outside with a rough idea of size help us arrive prepared and answer your questions on the spot.",
+      "For a condo, tell us how the intercom, visitor parking and lift work, and check the hours when work is allowed in the building. For a business, suggest a quiet time or before opening, and name the person who will approve samples. For a house, clear access to the windows and keep pets in another room. In every case, photos from inside and outside with a rough idea of size help us arrive prepared and answer your questions on the spot. If you already know which window bothers you most, say so, and we will start there so your main question is answered first.",
     ],
   },
   "saint-lazare": {
@@ -87,7 +87,7 @@ export default {
     ],
     en: [
       "A visit in Saint-Lazare",
-      "Saint-Lazare addresses are sometimes set back behind a long wooded drive: give a landmark and any instructions about dogs, gates or horses. Flag high windows and any outbuilding windows to include. In winter or during the thaw, say whether the access road is passable. Make a short list of priorities, room by room, so the visit deals first with what bothers you most. Photos taken at different times of day show well how light comes through the trees around the house.",
+      "Saint-Lazare addresses are sometimes set back behind a long wooded drive: give a landmark and any instructions about dogs, gates or horses. Flag high windows and any outbuilding windows to include. In winter or during the thaw, say whether the access road is passable. Make a short list of priorities, room by room, so the visit deals first with what bothers you most. Photos taken at different times of day show well how light comes through the trees around the house. Say as well if some rooms are only used in certain seasons.",
     ],
   },
   "ile-perrot": {
@@ -97,7 +97,7 @@ export default {
     ],
     en: [
       "A visit on L’Île-Perrot",
-      "Tell us whether you are in L’Île-Perrot itself or a neighbouring municipality on the island, and describe access to the house, especially on narrow waterfront streets. As the bridges can slow traffic, a slightly flexible time slot is appreciated. Say which windows face the water and which face the street, since the two sides often call for different products. A few photos of each facade, plus a view from inside looking out, are enough for us to prepare samples to compare when we come.",
+      "Tell us whether you are in L’Île-Perrot itself or a neighbouring municipality on the island, and describe access to the house, especially on narrow waterfront streets. As the bridges can slow traffic, a slightly flexible time slot is appreciated. Say which windows face the water and which face the street, since the two sides often call for different products. A few photos of each facade, plus a view from inside looking out, are enough for us to prepare samples to compare when we come. If you already know which window bothers you most, say so, and we will begin with that one before looking at the rest.",
     ],
   },
   "pincourt": {
@@ -107,7 +107,7 @@ export default {
     ],
     en: [
       "A visit in Pincourt",
-      "For Pincourt families the best time to visit is often late in the day, when the heat or the looks are felt and everyone who uses the room can weigh in. Tell us your availability, the rough number of windows and whether children or pets need to be kept away during installation. Clear objects from the sills if needed. One or two photos per room sent ahead let us prepare a simple recommendation and a clear price, with no needless second visit.",
+      "For Pincourt families the best time to visit is often late in the day, when the heat or the looks are felt and everyone who uses the room can weigh in. Tell us your availability, the rough number of windows and whether children or pets need to be kept away during installation. Clear objects from the sills if needed. One or two photos per room sent ahead let us prepare a simple recommendation and a clear price, with no needless second visit. If one window bothers you more than the others, tell us and we will start there.",
     ],
   },
 };

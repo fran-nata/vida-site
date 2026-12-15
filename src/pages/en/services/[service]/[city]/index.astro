@@ -49,7 +49,9 @@ const singlePhotoByService: Record<string, string> = {
 const cityIndex = cities.findIndex((c) => c.slug === city.slug);
 const photo =
   service.slug === 'heat-control-window-film'
-    ? solairePhotoPool[cityIndex % solairePhotoPool.length]
+    ? city.slug === 'pierrefonds'
+      ? '/images/projet-pierrefonds-portes-patio-exterieur.webp'
+      : solairePhotoPool[cityIndex % solairePhotoPool.length]
     : singlePhotoByService[service.slug];
 
 const serviceLd = {

@@ -9,7 +9,7 @@ export const warrantyFr: InfoContent = {
   intro: [
     "Les pellicules que nous installons sont couvertes par une garantie du fabricant. La durée et les conditions varient selon la gamme, le type de vitrage et l'usage, résidentiel ou commercial. Les conditions applicables à votre projet sont celles de la fiche de garantie de la pellicule choisie : demandez-la avec votre devis.",
   ],
-  placeholders: ['durée et conditions de garantie par gamme (Tekton, Solarscreen, Coverstyl), résidentiel et commercial', 'garantie sur la main-d’œuvre de Vida Vitres (durée et ce qu’elle couvre)'],
+  placeholders: ['durée et conditions de garantie par gamme (Tekton), résidentiel et commercial', 'garantie sur la main-d’œuvre de Vida Vitres (durée et ce qu’elle couvre)'],
   sections: [
     { heading: 'Ce qu’il faut vérifier dans une garantie de pellicule', bullets: [
       '<strong>La durée</strong>, qui peut différer entre une pose intérieure et extérieure.',
@@ -38,7 +38,7 @@ export const warrantyEn: InfoContent = {
   intro: [
     'The films we install carry a manufacturer warranty. The length and terms vary by product line, type of glazing and use, residential or commercial. The terms for your project are those on the warranty sheet of the film you choose: ask for it with your quote.',
   ],
-  placeholders: ['durée et conditions de garantie par gamme (Tekton, Solarscreen, Coverstyl), résidentiel et commercial', 'garantie sur la main-d’œuvre de Vida Vitres (durée et ce qu’elle couvre)'],
+  placeholders: ['durée et conditions de garantie par gamme (Tekton), résidentiel et commercial', 'garantie sur la main-d’œuvre de Vida Vitres (durée et ce qu’elle couvre)'],
   sections: [
     { heading: 'What to check in a film warranty', bullets: [
       '<strong>The length</strong>, which can differ between interior and exterior installation.',
@@ -126,74 +126,6 @@ export const commercialEn: InfoContent = {
   ],
 };
 
-export const coverstylFr: InfoContent = {
-  lang: 'fr', path: '/produits/coverstyl/', alternatePath: '/en/products/coverstyl/',
-  title: 'Pellicules architecturales Coverstyl | Vida Vitres',
-  description: 'Pellicules adhésives Coverstyl pour rénover portes, murs, comptoirs et mobilier sans les remplacer : finis bois, pierre, métal et unis.',
-  crumb: 'Coverstyl', parent: { label: 'Produits', href: '/produits/' },
-  h1: 'Pellicules architecturales Coverstyl',
-  intro: [
-    'Coverstyl propose des pellicules adhésives qui changent le fini d’une surface existante. Elles ne sont pas destinées aux fenêtres : on les pose sur des portes, des murs, des comptoirs, des armoires ou du mobilier, pour les rénover sans les remplacer.',
-  ],
-  sections: [
-    { heading: 'Où les utiliser', bullets: [
-      'Portes et cadres.', 'Murs, colonnes et comptoirs de réception.', 'Armoires et mobilier.', 'Bureaux, commerces, restaurants et habitations.',
-    ], paragraphs: ['Les surfaces doivent être saines, propres et compatibles avec l’adhésif. Nous le vérifions sur place avant de proposer un produit.'] },
-    { heading: 'Et pour le verre ?', paragraphs: [
-      'Pour une vitre ou une cloison de verre, il faut un film conçu pour le vitrage : voyez la <a href="/services/pellicule-decorative/">pellicule décorative</a>.',
-    ] },
-  ],
-};
-
-export const coverstylEn: InfoContent = {
-  lang: 'en', path: '/en/products/coverstyl/', alternatePath: '/produits/coverstyl/',
-  title: 'Coverstyl Architectural Films | Vida Vitres',
-  description: 'Coverstyl adhesive films to refinish doors, walls, counters and furniture without replacing them: wood, stone, metal and solid finishes.',
-  crumb: 'Coverstyl', parent: { label: 'Products', href: '/en/products/' },
-  h1: 'Coverstyl architectural films',
-  intro: [
-    'Coverstyl makes adhesive films that change the finish of an existing surface. They are not window films: they go on doors, walls, counters, cabinets and furniture, to renew them without replacing them.',
-  ],
-  sections: [
-    { heading: 'Where to use them', bullets: [
-      'Doors and frames.', 'Walls, columns and reception desks.', 'Cabinets and furniture.', 'Offices, shops, restaurants and homes.',
-    ], paragraphs: ['Surfaces must be sound, clean and compatible with the adhesive. We check this on site before proposing a product.'] },
-    { heading: 'What about glass?', paragraphs: [
-      'A window or glass partition needs a film made for glazing: see <a href="/en/services/decorative-window-film/">decorative window film</a>.',
-    ] },
-  ],
-};
-
-export const solarscreenFr: InfoContent = {
-  lang: 'fr', path: '/produits/solarscreen/', alternatePath: '/en/products/solarscreen/',
-  title: 'Pellicules Solarscreen : solaire et sécurité | Vida Vitres',
-  description: 'Pellicules Solarscreen de contrôle solaire et de sécurité pour fenêtres, installées dans le Grand Montréal. Évaluation gratuite sur place.',
-  crumb: 'Solarscreen', parent: { label: 'Produits', href: '/produits/' },
-  h1: 'Pellicules solaires et de sécurité Solarscreen',
-  intro: [
-    'Solarscreen est un fabricant luxembourgeois de pellicules adhésives pour vitrage. Nous proposons ses films de contrôle solaire et de sécurité, en complément de la gamme Tekton.',
-  ],
-  sections: [
-    { heading: 'Contrôle solaire', paragraphs: ['Ces films réduisent la chaleur, l’éblouissement et les rayons UV qui traversent le verre. Le bon choix dépend du vitrage, de l’orientation et de la clarté que vous voulez garder. Voir la <a href="/services/pellicule-solaire/">pellicule solaire</a>.'] },
-    { heading: 'Sécurité', paragraphs: ['Les films de sécurité retiennent les fragments quand le verre se brise. Ils ne rendent pas une vitre incassable. Voir la <a href="/services/pellicule-securite/">pellicule de sécurité</a>.'] },
-  ],
-};
-
-export const solarscreenEn: InfoContent = {
-  lang: 'en', path: '/en/products/solarscreen/', alternatePath: '/produits/solarscreen/',
-  title: 'Solarscreen Solar & Security Window Films | Vida Vitres',
-  description: 'Solarscreen solar control and security window films installed in Greater Montreal. Free on-site assessment of your glass and needs.',
-  crumb: 'Solarscreen', parent: { label: 'Products', href: '/en/products/' },
-  h1: 'Solarscreen solar and security films',
-  intro: [
-    'Solarscreen is a Luxembourg maker of adhesive films for glazing. We offer its solar control and security films alongside the Tekton range.',
-  ],
-  sections: [
-    { heading: 'Solar control', paragraphs: ['These films reduce the heat, glare and UV that pass through glass. The right one depends on the glazing, the orientation and how clear you want the window to stay. See <a href="/en/services/heat-control-window-film/">heat control film</a>.'] },
-    { heading: 'Security', paragraphs: ['Security films hold the fragments when glass breaks. They do not make a window unbreakable. See <a href="/en/services/security-window-film/">security window film</a>.'] },
-  ],
-};
-
 export const aboutFr: InfoContent = {
   lang: 'fr', path: '/a-propos/', alternatePath: '/en/about/',
   title: 'À propos de Vida Vitres, à Pierrefonds',
@@ -215,8 +147,6 @@ export const aboutFr: InfoContent = {
     ] },
     { heading: 'Nos fournisseurs', bullets: [
       '<a href="/produits/">Tekton Performance Films</a> : contrôle solaire, intimité, sécurité et décoratif.',
-      '<a href="/produits/solarscreen/">Solarscreen</a> : contrôle solaire et sécurité.',
-      '<a href="/produits/coverstyl/">Coverstyl</a> : pellicules architecturales pour les surfaces autres que le verre.',
     ] },
     { heading: 'Voir aussi', paragraphs: ['<a href="/projets/">Nos réalisations</a>, notre <a href="/garantie/">page sur la garantie</a> et les <a href="/locations/">régions desservies</a>.'] },
   ],
@@ -243,8 +173,6 @@ export const aboutEn: InfoContent = {
     ] },
     { heading: 'Our suppliers', bullets: [
       '<a href="/en/products/">Tekton Performance Films</a>: solar control, privacy, security and decorative.',
-      '<a href="/en/products/solarscreen/">Solarscreen</a>: solar control and security.',
-      '<a href="/en/products/coverstyl/">Coverstyl</a>: architectural films for surfaces other than glass.',
     ] },
     { heading: 'See also', paragraphs: ['<a href="/en/projects/">Our work</a>, our <a href="/en/warranty/">warranty page</a> and the <a href="/en/locations/">areas we serve</a>.'] },
   ],

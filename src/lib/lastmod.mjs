@@ -25,7 +25,7 @@ const data = (re) => [...dates.keys()].filter((f) => f.startsWith(D) && re.test(
 
 // First match wins. Each entry: URL pattern -> data files that feed those pages.
 const SOURCES = [
-  [/\/(a-propos|about|garantie|warranty|pellicule-commerciale|commercial-window-film|coverstyl|solarscreen)\/$/, () => ['src/data/pages/info.ts']],
+  [/\/(a-propos|about|garantie|warranty|pellicule-commerciale|commercial-window-film)\/$/, () => ['src/data/pages/info.ts']],
   [/\/locations\/(pierrefonds|ouest-de-lile|west-island)\/$/, () => ['src/data/pages/hubs.ts']],
   [/\/services\/[^/]+\/[^/]+\/$/, () => data(/^(services|comboIntros|cityDetails)/)],
   [/\/services\//, () => data(/^services/)],

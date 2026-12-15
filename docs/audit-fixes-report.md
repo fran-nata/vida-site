@@ -15,7 +15,7 @@ Branch `audit-fixes`, built on `seo-review`. Not pushed, not published.
 | P4 four area pages | Done (750 to 834 words). Pierrefonds project photos added |
 | P5.1, P5.2 internal links | Done |
 | P5.3 city pages | 48 of 136 (Laval, Longueuil, Vaudreuil-Dorion, Terrebonne, Pointe-Claire, Kirkland; 4 services, 2 languages) |
-| P6.1 pricing | Done: $350 to $4,500+. The quote tool can show lower figures (from $210) |
+| P6.1 pricing | Done: $350 to $4,500+. The lowest price is $350; the quote tool still needs that minimum |
 | P6.2 FAQ answers | 40 rewritten (both homepages, 8 service pages). Guides, myths, comparisons, films, applications and location FAQs not rewritten |
 | P6.3 to P6.6 new pages | Done, with placeholders for terms, specs, photos and your background |
 | P7.1 caching, P7.2 lastmod | Done. Images cached one week, not forever, because their names do not change |
@@ -25,13 +25,13 @@ Branch `audit-fixes`, built on `seo-review`. Not pushed, not published.
 
 Placeholders show in the development preview and are hidden on the published site.
 
-- Warranty length and terms (Tekton, Solarscreen, Coverstyl) and labour warranty
+- Warranty length and terms (Tekton) and labour warranty
 - Commercial project examples
 - About page: your background and a photo
 
 ## Decided
 
-- No Coverstyl or Solarscreen product details (specs, collections) will be added. Their pages stay general.
+- Coverstyl and Solarscreen were removed from the site entirely.
 
 ## Please check
 
@@ -40,9 +40,7 @@ Placeholders show in the development preview and are hidden on the published sit
 - The About page names Francisco Vidal as the person running the company.
 - Schema address is town only (Pierrefonds, QC). The business email was removed from the schema.
 - City page text was written from general knowledge of each city. Read it for accuracy.
-- Coverstyl films are for surfaces (doors, walls, furniture), not windows. The page says so.
 - Dorval is mentioned in text but has no page of its own.
-- The supplier name Visionnaire does not appear on the site.
 - The English site has no online quote form, only phone and email.
 
 ## Files changed (compared with `seo-review`)
@@ -50,8 +48,8 @@ Placeholders show in the development preview and are hidden on the published sit
 New: `docs/quiz-lead-tracking.md`, `docs/audit-fixes-report.md`, `public/_headers`,
 `src/components/{InfoPage,Placeholder,PriceSection}.astro`, `src/data/cityDetails.ts`,
 `src/data/pages/{hubs,info,types}.ts`, `src/lib/{lastmod.mjs,schema.ts}`,
-`src/pages/{a-propos,garantie,produits/coverstyl,produits/solarscreen,services/pellicule-commerciale,locations/pierrefonds,locations/ouest-de-lile}/index.astro`,
-`src/pages/en/{about,warranty,products/coverstyl,products/solarscreen,services/commercial-window-film,locations/pierrefonds,locations/west-island}/index.astro`
+`src/pages/{a-propos,garantie,services/pellicule-commerciale,locations/pierrefonds,locations/ouest-de-lile}/index.astro`,
+`src/pages/en/{about,warranty,services/commercial-window-film,locations/pierrefonds,locations/west-island}/index.astro`
 
 Changed:
 - `astro.config.mjs`

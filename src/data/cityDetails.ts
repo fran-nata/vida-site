@@ -1,3 +1,8 @@
+import visits from './cityDetailsMore/visits';
+import extra1 from './cityDetailsMore/extra-1';
+import extra2 from './cityDetailsMore/extra-2';
+import extra3 from './cityDetailsMore/extra-3';
+import extra4 from './cityDetailsMore/extra-4';
 import montreal from './cityDetailsMore/montreal';
 import repentigny from './cityDetailsMore/repentigny';
 import saintEustache from './cityDetailsMore/saint-eustache';
@@ -13,9 +18,10 @@ import pincourt from './cityDetailsMore/pincourt';
  * Local content for the service-city pages: intro, local building types and one local question.
  * Keys: city slug, then the French service slug. Cities not listed here keep the standard page.
  * Each entry is [intro, buildings, question, answer], optionally followed by
- * [advice heading, advice, second question, second answer]. Longer entries live in cityDetailsMore/.
+ * [advice heading, advice, second question, second answer, heading, text, third question, third answer].
+ * Longer entries live in cityDetailsMore/; their last four strings are in cityDetailsMore/extra-*.ts.
  */
-type Entry = [string, string, string, string, string?, string?, string?, string?];
+type Entry = string[];
 export type CityDetail = { fr: Entry; en: Entry };
 
 export const cityDetails: Record<string, Record<string, CityDetail>> = {
@@ -437,3 +443,19 @@ export const cityDetails: Record<string, Record<string, CityDetail>> = {
     },
   },
 };
+
+for (const extra of [extra1, extra2, extra3, extra4]) {
+  for (const [city, services] of Object.entries(extra)) {
+    for (const [service, more] of Object.entries(services)) {
+      cityDetails[city][service].fr.push(...more.fr);
+      cityDetails[city][service].en.push(...more.en);
+    }
+  }
+}
+
+for (const [city, visit] of Object.entries(visits)) {
+  for (const detail of Object.values(cityDetails[city])) {
+    detail.fr.push(...visit.fr);
+    detail.en.push(...visit.en);
+  }
+}

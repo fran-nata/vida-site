@@ -4,7 +4,7 @@ const photo = (name: string, alt: string, width = 1600, height = 901) => ({ src:
 
 const projectFr = {
   heading: 'Un de nos projets à Pierrefonds',
-  text: 'La salle à manger rénovée de ce client était trop chaude pour être utilisée et faisait face aux voisins. Nous avons posé la pellicule Tekton Visio 25.',
+  text: 'La cuisine et salle à manger rénovée de ce client était trop chaude pour être utilisée et faisait face aux voisins. Nous avons posé la pellicule Tekton Visio 25.',
   link: { href: '/projets/salle-a-manger-pierrefonds/', label: 'Voir le projet complet' },
   photos: [
     photo('portes-patio-exterieur', 'Arrière d’une maison à Pierrefonds avec deux portes-patio à cadres noirs, vu de l’extérieur'),
@@ -14,7 +14,7 @@ const projectFr = {
 };
 const projectEn = {
   heading: 'One of our projects in Pierrefonds',
-  text: 'This client’s renovated dining room was too hot to use and faced the neighbours. We installed Tekton Visio 25 film.',
+  text: 'This client’s renovated kitchen and dining room was too hot to use and faced the neighbours. We installed Tekton Visio 25 film.',
   link: { href: '/en/projects/pierrefonds-dining-room/', label: 'See the full project' },
   photos: [
     photo('portes-patio-exterieur', 'Back of a house in Pierrefonds with two black-framed patio doors, seen from outside'),

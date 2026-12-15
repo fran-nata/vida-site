@@ -672,8 +672,8 @@ export const projects: Project[] = [
         inside: {
           file: 'interieur.jpg',
           alt: {
-            fr: 'Vue sur la cour et les voisins à travers les deux portes-patio, depuis la salle à manger',
-            en: 'View of the yard and neighbouring homes through the two patio doors, from the dining room',
+            fr: 'Vue sur la cour et les voisins à travers les deux portes-patio, depuis la cuisine et la salle à manger',
+            en: 'View of the yard and neighbouring homes through the two patio doors, from the kitchen and dining area',
           },
           caption: { fr: 'De l’intérieur : la vue sur la cour demeure', en: 'From inside: the view of the yard stays' },
         },
@@ -699,23 +699,23 @@ export const projects: Project[] = [
     },
     fr: {
       slug: 'salle-a-manger-pierrefonds',
-      title: 'Pierrefonds : une salle à manger rénovée que la chaleur rendait inutilisable',
+      title: 'Pierrefonds : une cuisine et salle à manger rénovée que la chaleur rendait inutilisable',
       intro:
-        'Une salle à manger fraîchement rénovée, mais trop chaude pour être utilisée, et des voisins à l’arrière. Nous avons posé la pellicule Tekton Visio 25.',
+        'Une cuisine et salle à manger fraîchement rénovée, mais trop chaude pour être utilisée, et des voisins à l’arrière. Nous avons posé la pellicule Tekton Visio 25.',
       cardSummary:
-        'La nouvelle salle à manger était trop chaude pour être utilisée et donnait sur les voisins à l’arrière. Nous y avons posé la pellicule Tekton Visio 25, pour la chaleur et l’intimité de jour.',
-      metaTitle: 'Salle à manger à Pierrefonds : chaleur et intimité',
+        'La nouvelle cuisine et salle à manger était trop chaude pour être utilisée et donnait sur les voisins à l’arrière. Nous y avons posé la pellicule Tekton Visio 25, pour la chaleur et l’intimité de jour.',
+      metaTitle: 'Cuisine et salle à manger à Pierrefonds : la chaleur',
       metaDescription:
-        'Projet à Pierrefonds : pellicule Tekton Visio 25 sur les portes-patio d’une salle à manger rénovée, contre la chaleur et pour l’intimité de jour.',
+        'Projet à Pierrefonds : pellicule Tekton Visio 25 sur les portes-patio d’une cuisine et salle à manger rénovée, contre la chaleur et pour l’intimité de jour.',
       overview: [
         { label: 'Type de projet', value: 'Résidentiel' },
-        { label: 'Secteur', value: 'Salle à manger' },
+        { label: 'Secteur', value: 'Cuisine et salle à manger' },
         { label: 'Lieu', value: 'Pierrefonds' },
         { label: 'Solution', value: 'Pellicule Tekton Visio 25' },
       ],
       challenge: {
         title: 'Une pièce toute neuve, trop chaude pour s’en servir',
-        intro: 'La salle à manger venait d’être rénovée, avec deux grandes portes-patio donnant sur la cour.',
+        intro: 'La cuisine et salle à manger venait d’être rénovée, avec deux grandes portes-patio donnant sur la cour.',
         points: [
           { title: 'La chaleur', text: 'La pièce chauffait au point que les propriétaires ne pouvaient pas l’utiliser.' },
           { title: 'Les voisins à l’arrière', text: 'Les portes-patio font face aux voisins : il fallait de l’intimité pendant le jour.' },
@@ -735,7 +735,7 @@ export const projects: Project[] = [
         intro: 'Voici ce que la pellicule est conçue pour faire dans cette pièce. Il ne s’agit pas de mesures prises avec des instruments.',
         points: [
           { title: 'Moins de chaleur solaire', text: 'La pellicule renvoie une partie du soleil avant qu’il ne réchauffe la pièce.' },
-          { title: 'L’intimité le jour', text: 'De l’extérieur, le verre reflète la cour et le ciel plutôt que de montrer la salle à manger.' },
+          { title: 'L’intimité le jour', text: 'De l’extérieur, le verre reflète la cour et le ciel plutôt que de montrer l’intérieur.' },
           { title: 'La vue reste', text: 'De la table, on voit toujours la cour.' },
         ],
         privacyTitle: 'À savoir sur l’intimité',
@@ -753,22 +753,22 @@ export const projects: Project[] = [
     },
     en: {
       slug: 'pierrefonds-dining-room',
-      title: 'Pierrefonds: a renovated dining room too hot to use',
-      intro: 'A newly renovated dining room that was too hot to use, with neighbours at the back. We installed Tekton Visio 25 film.',
+      title: 'Pierrefonds: a renovated kitchen and dining room too hot to use',
+      intro: 'A newly renovated kitchen and dining room that was too hot to use, with neighbours at the back. We installed Tekton Visio 25 film.',
       cardSummary:
-        'The new dining room was too hot to use and faced the neighbours at the back. We installed Tekton Visio 25 film for heat and daytime privacy.',
-      metaTitle: 'Pierrefonds Dining Room: Heat and Privacy Window Film',
+        'The new kitchen and dining room was too hot to use and faced the neighbours at the back. We installed Tekton Visio 25 film for heat and daytime privacy.',
+      metaTitle: 'Pierrefonds Kitchen & Dining Room: Heat and Privacy Film',
       metaDescription:
-        'Pierrefonds project: Tekton Visio 25 film on the patio doors of a renovated dining room, against heat and for daytime privacy.',
+        'Pierrefonds project: Tekton Visio 25 film on the patio doors of a renovated kitchen and dining room, against heat and for daytime privacy.',
       overview: [
         { label: 'Project type', value: 'Residential' },
-        { label: 'Sector', value: 'Dining room' },
+        { label: 'Sector', value: 'Kitchen and dining room' },
         { label: 'Location', value: 'Pierrefonds' },
         { label: 'Solution', value: 'Tekton Visio 25 film' },
       ],
       challenge: {
         title: 'A brand-new room, too hot to enjoy',
-        intro: 'The dining room had just been renovated, with two large patio doors onto the yard.',
+        intro: 'The kitchen and dining room had just been renovated, with two large patio doors onto the yard.',
         points: [
           { title: 'Heat', text: 'The room got so warm that the owners could not use it.' },
           { title: 'Neighbours at the back', text: 'The patio doors face the neighbours: they needed privacy during the day.' },
@@ -788,7 +788,7 @@ export const projects: Project[] = [
         intro: 'This is what the film is designed to do in this room. These are not instrument measurements.',
         points: [
           { title: 'Less solar heat', text: 'The film reflects part of the sun before it warms the room.' },
-          { title: 'Daytime privacy', text: 'From outside, the glass reflects the yard and sky instead of showing the dining room.' },
+          { title: 'Daytime privacy', text: 'From outside, the glass reflects the yard and sky instead of showing the inside.' },
           { title: 'The view stays', text: 'From the table, you still see the yard.' },
         ],
         privacyTitle: 'Good to know about privacy',

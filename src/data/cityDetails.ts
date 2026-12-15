@@ -1,11 +1,35 @@
+import montreal from './cityDetailsMore/montreal';
+import repentigny from './cityDetailsMore/repentigny';
+import saintEustache from './cityDetailsMore/saint-eustache';
+import blainville from './cityDetailsMore/blainville';
+import mirabel from './cityDetailsMore/mirabel';
+import boisbriand from './cityDetailsMore/boisbriand';
+import beaconsfield from './cityDetailsMore/beaconsfield';
+import dollardDesOrmeaux from './cityDetailsMore/dollard-des-ormeaux';
+import saintLazare from './cityDetailsMore/saint-lazare';
+import ilePerrot from './cityDetailsMore/ile-perrot';
+import pincourt from './cityDetailsMore/pincourt';
 /**
  * Local content for the service-city pages: intro, local building types and one local question.
  * Keys: city slug, then the French service slug. Cities not listed here keep the standard page.
- * Each entry is [intro, buildings, question, answer].
+ * Each entry is [intro, buildings, question, answer], optionally followed by
+ * [advice heading, advice, second question, second answer]. Longer entries live in cityDetailsMore/.
  */
-export type CityDetail = { fr: [string, string, string, string]; en: [string, string, string, string] };
+type Entry = [string, string, string, string, string?, string?, string?, string?];
+export type CityDetail = { fr: Entry; en: Entry };
 
 export const cityDetails: Record<string, Record<string, CityDetail>> = {
+  'montreal': montreal,
+  'repentigny': repentigny,
+  'saint-eustache': saintEustache,
+  'blainville': blainville,
+  'mirabel': mirabel,
+  'boisbriand': boisbriand,
+  'beaconsfield': beaconsfield,
+  'dollard-des-ormeaux': dollardDesOrmeaux,
+  'saint-lazare': saintLazare,
+  'ile-perrot': ilePerrot,
+  'pincourt': pincourt,
   pierrefonds: {
     'pellicule-solaire': {
       fr: [

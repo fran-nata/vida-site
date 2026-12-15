@@ -69,7 +69,9 @@ const local = cityDetails[city.slug]?.[service.slug]?.fr;
 const localFaqLd = local && {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [{ '@type': 'Question', name: local[2], acceptedAnswer: { '@type': 'Answer', text: local[3] } }],
+  mainEntity: [[local[2], local[3]], [local[6], local[7]]]
+    .filter(([q]) => q)
+    .map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
 <Layout
@@ -136,8 +138,12 @@ const localFaqLd = local && {
       <p class="text-[15px] leading-relaxed text-muted mb-4">{local[0]}</p>
       <h3 class="text-base font-bold mb-2">Les bâtiments du secteur</h3>
       <p class="text-[15px] leading-relaxed text-muted mb-6">{local[1]}</p>
+      {local[4] && <h3 class="text-base font-bold mb-2">{local[4]}</h3>}
+      {local[5] && <p class="text-[15px] leading-relaxed text-muted mb-6">{local[5]}</p>}
       <h3 class="text-base font-bold mb-2">{local[2]}</h3>
       <p class="text-[15px] leading-relaxed text-muted">{local[3]}</p>
+      {local[6] && <h3 class="text-base font-bold mt-6 mb-2">{local[6]}</h3>}
+      {local[7] && <p class="text-[15px] leading-relaxed text-muted">{local[7]}</p>}
       <script type="application/ld+json" set:html={JSON.stringify(localFaqLd)} />
     </section>
   )}

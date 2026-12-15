@@ -39,7 +39,7 @@ export interface ProjectCopy {
   overview: { label: string; value: string }[];
   challenge: { title: string; intro: string; points: Point[] };
   intervention: { title: string; intro: string; points: string[]; howItWorksTitle: string; howItWorks: string };
-  results: { title: string; intro: string; points: Point[]; privacyTitle: string; privacyNote: string };
+  results: { eyebrow?: string; title: string; intro: string; points: Point[]; privacyTitle: string; privacyNote: string };
   /** Matched before/after pairs shown side by side. */
   pairs?: { title: string; intro: string; beforeTag: string; afterTag: string };
   /** One featured window: before/after plus an optional exterior view. */
@@ -651,6 +651,157 @@ export const projects: Project[] = [
         text: 'Let’s talk about your project.',
         button: 'Request an estimate',
       },
+    },
+  },
+  {
+    id: 'salle-a-manger-pierrefonds',
+    mediaDir: '/projets/salle-a-manger-pierrefonds',
+    type: 'residential',
+    published: true,
+    tags: ['chaleur', 'intimite', 'residentiel'],
+    media: {
+      hero: {
+        file: 'hero.jpg',
+        alt: {
+          fr: 'Arrière d’une maison à Pierrefonds avec deux portes-patio à cadres noirs, vu de l’extérieur après la pose',
+          en: 'Back of a house in Pierrefonds with two black-framed patio doors, seen from outside after installation',
+        },
+        caption: { fr: 'Les deux portes-patio, après la pose', en: 'The two patio doors, after installation' },
+      },
+      insideOut: {
+        inside: {
+          file: 'interieur.jpg',
+          alt: {
+            fr: 'Vue sur la cour et les voisins à travers les deux portes-patio, depuis la salle à manger',
+            en: 'View of the yard and neighbouring homes through the two patio doors, from the dining room',
+          },
+          caption: { fr: 'De l’intérieur : la vue sur la cour demeure', en: 'From inside: the view of the yard stays' },
+        },
+        outside: {
+          file: 'exterieur.jpg',
+          alt: {
+            fr: 'Les portes-patio vues de côté : les vitres reflètent le ciel et les arbres',
+            en: 'The patio doors seen at an angle: the glass reflects the sky and trees',
+          },
+          caption: { fr: 'De l’extérieur : le verre reflète le ciel et les arbres', en: 'From outside: the glass reflects sky and trees' },
+        },
+      },
+      sideBySide: [
+        {
+          file: 'fenetre-haute.jpg',
+          alt: {
+            fr: 'Fenêtre haute sur le côté de la maison, dont le verre reflète la cour et le ciel',
+            en: 'Tall window on the side of the house, its glass reflecting the yard and sky',
+          },
+          caption: { fr: 'La fenêtre haute, vue de l’extérieur', en: 'The tall window, seen from outside' },
+        },
+      ],
+    },
+    fr: {
+      slug: 'salle-a-manger-pierrefonds',
+      title: 'Pierrefonds : une salle à manger rénovée que la chaleur rendait inutilisable',
+      intro:
+        'Une salle à manger fraîchement rénovée, mais trop chaude pour être utilisée, et des voisins à l’arrière. Nous avons posé la pellicule Tekton Visio 25.',
+      cardSummary:
+        'La nouvelle salle à manger était trop chaude pour être utilisée et donnait sur les voisins à l’arrière. Nous y avons posé la pellicule Tekton Visio 25, pour la chaleur et l’intimité de jour.',
+      metaTitle: 'Salle à manger à Pierrefonds : chaleur et intimité',
+      metaDescription:
+        'Projet à Pierrefonds : pellicule Tekton Visio 25 sur les portes-patio d’une salle à manger rénovée, contre la chaleur et pour l’intimité de jour.',
+      overview: [
+        { label: 'Type de projet', value: 'Résidentiel' },
+        { label: 'Secteur', value: 'Salle à manger' },
+        { label: 'Lieu', value: 'Pierrefonds' },
+        { label: 'Solution', value: 'Pellicule Tekton Visio 25' },
+      ],
+      challenge: {
+        title: 'Une pièce toute neuve, trop chaude pour s’en servir',
+        intro: 'La salle à manger venait d’être rénovée, avec deux grandes portes-patio donnant sur la cour.',
+        points: [
+          { title: 'La chaleur', text: 'La pièce chauffait au point que les propriétaires ne pouvaient pas l’utiliser.' },
+          { title: 'Les voisins à l’arrière', text: 'Les portes-patio font face aux voisins : il fallait de l’intimité pendant le jour.' },
+        ],
+      },
+      intervention: {
+        title: 'La pellicule Tekton Visio 25',
+        intro: 'Nous avons posé la pellicule sur le vitrage existant, sans remplacer les portes ni les fenêtres.',
+        points: ['Deux portes-patio à l’arrière', 'Une fenêtre haute sur le côté', 'Une pellicule choisie pour la chaleur et l’intimité de jour'],
+        howItWorksTitle: 'En termes simples',
+        howItWorks:
+          'La Visio est une pellicule à double réflexion. Le jour, son côté extérieur renvoie la lumière et limite la vue vers l’intérieur. Son côté intérieur est moins miroitant, pour que l’on continue de voir dehors.',
+      },
+      results: {
+        eyebrow: 'Ce que ça change',
+        title: 'Moins de soleil qui entre, plus d’intimité le jour',
+        intro: 'Voici ce que la pellicule est conçue pour faire dans cette pièce. Il ne s’agit pas de mesures prises avec des instruments.',
+        points: [
+          { title: 'Moins de chaleur solaire', text: 'La pellicule renvoie une partie du soleil avant qu’il ne réchauffe la pièce.' },
+          { title: 'L’intimité le jour', text: 'De l’extérieur, le verre reflète la cour et le ciel plutôt que de montrer la salle à manger.' },
+          { title: 'La vue reste', text: 'De la table, on voit toujours la cour.' },
+        ],
+        privacyTitle: 'À savoir sur l’intimité',
+        privacyNote:
+          'L’effet dépend de l’éclairage. Le soir, avec la lumière allumée à l’intérieur, on peut voir dans la pièce : un store ou un rideau reste utile.',
+      },
+      insideOut: {
+        title: 'Vue de l’intérieur et de l’extérieur',
+        intro: 'Deux photos prises après la pose, de part et d’autre du verre.',
+        insideTag: 'Intérieur',
+        outsideTag: 'Extérieur',
+      },
+      sideBySide: { title: 'La fenêtre sur le côté', intro: 'La fenêtre haute fait aussi partie du projet.', tag: 'Après' },
+      cta: { title: 'Une pièce que la chaleur vous empêche d’utiliser ?', text: 'Parlons de votre projet.', button: 'Demander une estimation' },
+    },
+    en: {
+      slug: 'pierrefonds-dining-room',
+      title: 'Pierrefonds: a renovated dining room too hot to use',
+      intro: 'A newly renovated dining room that was too hot to use, with neighbours at the back. We installed Tekton Visio 25 film.',
+      cardSummary:
+        'The new dining room was too hot to use and faced the neighbours at the back. We installed Tekton Visio 25 film for heat and daytime privacy.',
+      metaTitle: 'Pierrefonds Dining Room: Heat and Privacy Window Film',
+      metaDescription:
+        'Pierrefonds project: Tekton Visio 25 film on the patio doors of a renovated dining room, against heat and for daytime privacy.',
+      overview: [
+        { label: 'Project type', value: 'Residential' },
+        { label: 'Sector', value: 'Dining room' },
+        { label: 'Location', value: 'Pierrefonds' },
+        { label: 'Solution', value: 'Tekton Visio 25 film' },
+      ],
+      challenge: {
+        title: 'A brand-new room, too hot to enjoy',
+        intro: 'The dining room had just been renovated, with two large patio doors onto the yard.',
+        points: [
+          { title: 'Heat', text: 'The room got so warm that the owners could not use it.' },
+          { title: 'Neighbours at the back', text: 'The patio doors face the neighbours: they needed privacy during the day.' },
+        ],
+      },
+      intervention: {
+        title: 'Tekton Visio 25 film',
+        intro: 'We applied the film to the existing glass, with no doors or windows replaced.',
+        points: ['Two patio doors at the back', 'One tall window on the side', 'A film chosen for heat and daytime privacy'],
+        howItWorksTitle: 'In simple terms',
+        howItWorks:
+          'Visio is a dual-reflective film. During the day its outer side reflects light and limits the view in. Its inner side is less mirrored, so you can still see out.',
+      },
+      results: {
+        eyebrow: 'What it changes',
+        title: 'Less sun coming in, more privacy by day',
+        intro: 'This is what the film is designed to do in this room. These are not instrument measurements.',
+        points: [
+          { title: 'Less solar heat', text: 'The film reflects part of the sun before it warms the room.' },
+          { title: 'Daytime privacy', text: 'From outside, the glass reflects the yard and sky instead of showing the dining room.' },
+          { title: 'The view stays', text: 'From the table, you still see the yard.' },
+        ],
+        privacyTitle: 'Good to know about privacy',
+        privacyNote: 'The effect depends on lighting. In the evening, with lights on inside, the room can be seen: a blind or curtain is still useful.',
+      },
+      insideOut: {
+        title: 'From inside and from outside',
+        intro: 'Two photos taken after installation, on either side of the glass.',
+        insideTag: 'Inside',
+        outsideTag: 'Outside',
+      },
+      sideBySide: { title: 'The side window', intro: 'The tall window is part of the project too.', tag: 'After' },
+      cta: { title: 'A room that heat keeps you out of?', text: 'Let’s talk about your project.', button: 'Request an estimate' },
     },
   },
 ];

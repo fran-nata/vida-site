@@ -38,7 +38,7 @@ const serviceLd = c.serviceType
     {c.project && (
       <section>
         <h2>{c.project.heading}</h2>
-        <p>{c.project.text}</p>
+        <p>{c.project.text} <a href={c.project.link.href}>{c.project.link.label} →</a></p>
         <div class="grid gap-3 sm:grid-cols-2">
           {c.project.photos.map((p, i) => (
             <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" class:list={['w-full h-auto rounded-lg', i === 0 && 'sm:col-span-2', p.height > p.width && 'sm:col-span-2 sm:max-w-[420px] sm:mx-auto']} />

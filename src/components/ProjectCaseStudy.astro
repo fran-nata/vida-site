@@ -88,7 +88,7 @@ if (import.meta.env.PROD) videos.filter((v) => !v.exists).forEach((v) => console
 <!-- Results -->
 <section class="bg-navy px-5 sm:px-8 py-12 sm:py-16">
   <div class="max-w-[1100px] mx-auto">
-    <p class="text-[13px] font-bold tracking-wide uppercase text-accent-light mb-3 reveal">{isEn ? 'Reported results' : 'Les résultats constatés'}</p>
+    <p class="text-[13px] font-bold tracking-wide uppercase text-accent-light mb-3 reveal">{copy.results.eyebrow ?? (isEn ? 'Reported results' : 'Les résultats constatés')}</p>
     <h2 class="font-heading text-[24px] sm:text-[32px] font-bold text-white tracking-tight mb-4 max-w-[760px] reveal reveal-d1">{copy.results.title}</h2>
     <p class="text-base leading-relaxed text-footer-muted mb-8 max-w-[720px] reveal reveal-d2">{copy.results.intro}</p>
     <div class={`grid grid-cols-1 gap-5 mb-8 ${copy.results.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>

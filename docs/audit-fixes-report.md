@@ -26,7 +26,6 @@ Branch `audit-fixes`, built on `seo-review`. Not pushed, not published.
 Placeholders show in the development preview and are hidden on the published site.
 
 - Warranty length and terms (Tekton, Solarscreen, Coverstyl) and labour warranty
-- Which film was installed in the Pierrefonds project, and what the client wanted solved
 - Commercial project examples
 - About page: your background and a photo
 
@@ -36,7 +35,8 @@ Placeholders show in the development preview and are hidden on the published sit
 
 ## Please check
 
-- The client’s consent to show their house.
+- Pierrefonds dining room case study (Tekton Visio 25): confirm the tall side window got the same film. The client agreed to be shown.
+- The Visio product page lists 8% light transmission; the project used Visio 25.
 - The About page names Francisco Vidal as the person running the company.
 - Schema address is town only (Pierrefonds, QC). The business email was removed from the schema.
 - City page text was written from general knowledge of each city. Read it for accuracy.

@@ -4,11 +4,14 @@ interface Props {
   title?: string;
   description?: string;
   lang?: 'fr' | 'en';
+  /** Adds a link to the Google reviews under the buttons. */
+  reviews?: boolean;
 }
 const {
   title,
   description,
   lang = 'fr',
+  reviews = false,
 } = Astro.props;
 const isEn = lang === 'en';
 const resolvedTitle = title ?? (isEn ? 'Get your free estimate' : 'Obtenez votre estimation gratuite');
@@ -24,5 +27,10 @@ const estimateAnchor = isEn ? '/en/#estimate' : '/#estimateur';
       <a href={estimateAnchor} class="btn-glow w-full sm:w-auto inline-block bg-accent text-white px-7 py-3.5 rounded-[10px] text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">{isEn ? 'Get my estimate & book →' : 'Obtenir mon estimation & réserver →'}</a>
       <a href={site.phoneHref} class="font-heading w-full sm:w-auto inline-block border-2 border-white text-white px-7 py-3.5 rounded-[10px] text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-navy active:translate-y-0">{isEn ? `Call ${site.phone}` : `Appeler ${site.phone}`}</a>
     </div>
+    {reviews && (
+      <p class="mt-6 text-sm">
+        <a href={site.googleProfile} target="_blank" rel="noopener" class="text-accent-light font-bold underline">{isEn ? 'Read our Google reviews' : 'Lire nos avis Google'}</a>
+      </p>
+    )}
   </div>
 </section>

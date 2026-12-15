@@ -5,4 +5,5 @@ export const site = {
   phoneHref: 'tel:+14387019800',
   email: 'info@vidavitres.com',
   emailHref: 'mailto:info@vidavitres.com',
+  googleProfile: 'https://share.google/BTdQlTKFoTukEgKV4',
 };

@@ -3,7 +3,7 @@ import type { CityDetail } from '../cityDetails';
 const dollardDesOrmeaux: Record<string, CityDetail> = {
   'pellicule-solaire': {
     fr: [
-      "Dollard-Des Ormeaux s’est bâtie en bonne partie dans les années 1960 et 1970. Le modèle typique, bungalow ou maison à paliers, met la grande fenêtre du salon en façade. Selon le côté de la rue, cette fenêtre reçoit le soleil du matin ou celui de la fin de journée. Deux voisins d’en face peuvent donc vivre des étés très différents avec la même maison.",
+      "Dollard-des-Ormeaux s’est bâtie en bonne partie dans les années 1960 et 1970. Le modèle typique, bungalow ou maison à paliers, met la grande fenêtre du salon en façade. Selon le côté de la rue, cette fenêtre reçoit le soleil du matin ou celui de la fin de journée. Deux voisins d’en face peuvent donc vivre des étés très différents avec la même maison.",
       "Les fenêtres de salon larges à plusieurs sections sont courantes, tout comme les sous-sols à demi enterrés des maisons à paliers et les portes-patio ajoutées à l’arrière. Plusieurs propriétaires ont aussi remplacé les fenêtres d’origine, ce qui change le type de verre à traiter.",
       "La pellicule solaire protège-t-elle le plancher de mon salon ?",
       "Elle aide. Les films bloquent la presque totalité des rayons UV, une des causes de la décoloration des bois et des tissus. La lumière visible et la chaleur y contribuent aussi, donc la décoloration est ralentie et non arrêtée. Déplacer un tapis de temps en temps reste une bonne habitude.",
@@ -13,7 +13,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
       "Attendez environ un mois avant de nettoyer le côté traité. Au début, de petites poches d’eau ou un léger voile sont normaux et disparaissent en séchant, plus lentement par temps froid. Ensuite, un linge doux et un nettoyant sans abrasif suffisent. Évitez les grattoirs et les lames.",
     ],
     en: [
-      'Much of Dollard-Des Ormeaux was built in the 1960s and 1970s. The typical model, a bungalow or split-level, puts the big living-room window at the front. Depending on which side of the street you are on, that window takes either the morning sun or the late-day sun. Two neighbours facing each other can have very different summers in the same house.',
+      'Much of Dollard-des-Ormeaux was built in the 1960s and 1970s. The typical model, a bungalow or split-level, puts the big living-room window at the front. Depending on which side of the street you are on, that window takes either the morning sun or the late-day sun. Two neighbours facing each other can have very different summers in the same house.',
       'Wide living-room windows in several sections are common, as are the half-buried basements of split-levels and patio doors added at the back. Many owners have also replaced the original windows, which changes the kind of glass to treat.',
       'Will solar film protect my living-room floor?',
       'It helps. The films block almost all UV rays, one cause of fading in wood and fabric. Visible light and heat contribute too, so fading is slowed rather than stopped. Moving a rug now and then is still a good habit.',
@@ -25,7 +25,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
   },
   'pellicule-intimite': {
     fr: [
-      "Avec des maisons en retrait mais alignées le long de rues tranquilles, l’intimité à Dollard-Des Ormeaux se joue surtout sur deux fronts : la grande fenêtre du salon, vue du trottoir, et les fenêtres latérales qui font face à la maison voisine à quelques mètres. Les portes d’entrée avec panneaux vitrés sont un troisième point souvent oublié.",
+      "Avec des maisons en retrait mais alignées le long de rues tranquilles, l’intimité à Dollard-des-Ormeaux se joue surtout sur deux fronts : la grande fenêtre du salon, vue du trottoir, et les fenêtres latérales qui font face à la maison voisine à quelques mètres. Les portes d’entrée avec panneaux vitrés sont un troisième point souvent oublié.",
       "Les maisons à paliers placent parfois le salon à mi-hauteur, ce qui change l’angle de vue depuis la rue. Les fenêtres de cuisine latérales et les salles de bain à l’étage complètent le portrait, avec les commerces des grands boulevards pour les besoins professionnels.",
       "Quelle option pour les panneaux à côté de la porte d’entrée ?",
       "Un film givré uni est le choix le plus courant : on sait que quelqu’un est là sans voir le visage ni l’intérieur. Des motifs sablés ou lignés donnent un fini plus décoratif. Comme ces panneaux sont étroits, le travail est rapide et le résultat change beaucoup l’entrée.",
@@ -35,7 +35,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
       "Plus le film est réfléchissant, plus il réduit la lumière qui entre. Dans un salon orienté au nord, la différence peut être désagréable. Comparez un échantillon clair et un échantillon plus foncé directement sur la vitre, puis regardez-les de l’intérieur et de la rue avant de décider.",
     ],
     en: [
-      'With homes set back but lined up along quiet streets, privacy in Dollard-Des Ormeaux comes down mostly to two fronts: the big living-room window, seen from the sidewalk, and side windows facing the house next door a few metres away. Front doors with glass panels are a third, often forgotten one.',
+      'With homes set back but lined up along quiet streets, privacy in Dollard-des-Ormeaux comes down mostly to two fronts: the big living-room window, seen from the sidewalk, and side windows facing the house next door a few metres away. Front doors with glass panels are a third, often forgotten one.',
       'Split-levels sometimes place the living room half a level up, which changes the angle of view from the street. Side kitchen windows and upstairs bathrooms complete the picture, along with shops on the main boulevards for business needs.',
       'What works for the panels beside the front door?',
       'A plain frosted film is the most common choice: you can tell someone is there without seeing a face or the inside. Sandblast-look or lined patterns give a more decorative finish. The panels are narrow, so the work is quick and the entrance looks quite different.',
@@ -47,7 +47,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
   },
   'pellicule-securite': {
     fr: [
-      "Dans un secteur résidentiel comme Dollard-Des Ormeaux, les préoccupations de sécurité touchent surtout l’arrière des maisons, moins visible de la rue : portes-patio coulissantes, fenêtres de sous-sol et vitres près d’une porte secondaire. La présence d’enfants ajoute une autre question, celle des éclats en cas de bris accidentel.",
+      "Dans un secteur résidentiel comme Dollard-des-Ormeaux, les préoccupations de sécurité touchent surtout l’arrière des maisons, moins visible de la rue : portes-patio coulissantes, fenêtres de sous-sol et vitres près d’une porte secondaire. La présence d’enfants ajoute une autre question, celle des éclats en cas de bris accidentel.",
       "Les maisons construites il y a plusieurs décennies peuvent encore avoir des vitres qui ne sont pas trempées dans des portes ou des panneaux bas. Les sous-sols des maisons à paliers ont des fenêtres près du sol, et les garages ou les portes latérales comportent parfois de petites vitres près de la poignée.",
       "Comment savoir si ma porte-patio est déjà en verre trempé ?",
       "Cherchez un petit marquage gravé dans un coin de la vitre, qui indique généralement un verre trempé ou de sécurité. S’il n’y en a pas, on peut le vérifier lors de la visite. Le verre trempé se brise en petits morceaux; le film les garde collés ensemble, ce qui laisse une barrière au lieu d’une ouverture.",
@@ -57,7 +57,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
       "Les règles varient d’un contrat à l’autre et une pellicule ne donne pas automatiquement droit à un rabais. Posez la question à votre assureur avant les travaux si cela compte pour vous, et conservez la facture ainsi que la description du produit installé.",
     ],
     en: [
-      'In a residential area like Dollard-Des Ormeaux, security concerns are mostly at the back of the house, less visible from the street: sliding patio doors, basement windows and panes near a side door. Children add another question, flying shards if something breaks by accident.',
+      'In a residential area like Dollard-des-Ormeaux, security concerns are mostly at the back of the house, less visible from the street: sliding patio doors, basement windows and panes near a side door. Children add another question, flying shards if something breaks by accident.',
       'Homes built several decades ago may still have glass that is not tempered in doors or low panels. Split-level basements have windows close to the ground, and garage or side doors sometimes have small panes near the handle.',
       'How can I tell if my patio door is already tempered?',
       'Look for a small etched marking in a corner of the pane, which usually indicates tempered or safety glass. If there is none, we can check during the visit. Tempered glass breaks into small pieces; film keeps them stuck together, leaving a barrier instead of an opening.',
@@ -69,7 +69,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
   },
   'pellicule-decorative': {
     fr: [
-      "Beaucoup de maisons de Dollard-Des Ormeaux ont été rénovées pièce par pièce. La pellicule décorative est une façon peu envahissante d’actualiser un détail vitré qui trahit son âge ou de régler un petit problème d’intimité, sans commander une nouvelle fenêtre ni ouvrir un mur.",
+      "Beaucoup de maisons de Dollard-des-Ormeaux ont été rénovées pièce par pièce. La pellicule décorative est une façon peu envahissante d’actualiser un détail vitré qui trahit son âge ou de régler un petit problème d’intimité, sans commander une nouvelle fenêtre ni ouvrir un mur.",
       "Panneaux vitrés d’entrée, portes de garde-manger, portes de douche exclues du traitement habituel, portes intérieures entre la cuisine et le sous-sol, vitrines des commerces de quartier : les occasions sont petites mais nombreuses.",
       "Peut-on poser un film décoratif sur une porte de douche ?",
       "Cela dépend du produit et de l’endroit. Un film exposé à l’eau doit être conçu pour ça et posé du côté sec de préférence, avec des bords qui ne trempent pas constamment. Dites-nous comment la porte est utilisée et nous vous dirons honnêtement si un film est une bonne idée.",
@@ -79,7 +79,7 @@ const dollardDesOrmeaux: Record<string, CityDetail> = {
       "De loin, la ressemblance est très bonne. De près, on peut apercevoir le bord du film autour de la vitre, à un ou deux millimètres du cadre. L’avantage est le coût et la réversibilité : on évite de remplacer la vitre et on peut revenir en arrière plus tard.",
     ],
     en: [
-      'Many Dollard-Des Ormeaux homes have been renovated one room at a time. Decorative film is a low-impact way to update a glazed detail that shows its age, or to fix a small privacy problem, without ordering a new window or opening a wall.',
+      'Many Dollard-des-Ormeaux homes have been renovated one room at a time. Decorative film is a low-impact way to update a glazed detail that shows its age, or to fix a small privacy problem, without ordering a new window or opening a wall.',
       'Glass entry panels, pantry doors, interior doors between the kitchen and basement, neighbourhood shop windows: the opportunities are small but many.',
       'Can decorative film go on a shower door?',
       'It depends on the product and the spot. Film exposed to water has to be designed for it and is best put on the dry side, with edges that are not constantly soaking. Tell us how the door is used and we will say honestly whether film is a good idea.',

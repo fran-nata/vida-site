@@ -87,9 +87,9 @@ export const houseWindowTintIntros: Record<string, HouseWindowTintIntro> = {
   },
   'dollard-des-ormeaux': {
     paragraph1:
-      "Dollard-Des Ormeaux's 1960s-70s bungalows and split-levels typically have large front windows facing directly onto the street. House window tint solves two problems at once here: afternoon heat and the view straight in from neighbors across the street.",
+      "Dollard-des-Ormeaux's 1960s-70s bungalows and split-levels typically have large front windows facing directly onto the street. House window tint solves two problems at once here: afternoon heat and the view straight in from neighbors across the street.",
     paragraph2:
-      "Our technicians come directly to you in Dollard-Des Ormeaux to assess your windows and recommend the right tint for your exposure — free estimate, no pressure.",
+      "Our technicians come directly to you in Dollard-des-Ormeaux to assess your windows and recommend the right tint for your exposure — free estimate, no pressure.",
     windowType: 'street-facing bungalow front windows',
   },
   kirkland: {

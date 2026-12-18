@@ -63,7 +63,7 @@ export const pierrefondsFr: InfoContent = {
     ] },
     { heading: 'Comment se passe une visite', paragraphs: [
       "Nous commençons par regarder le vitrage : simple, double, scellé, avec ou sans enduit à faible émissivité. Cette vérification compte, car certaines pellicules foncées ne conviennent pas à certains vitrages. Nous notons l'orientation, les heures où la pièce pose problème et ce que vous voulez préserver, puis nous vous remettons un devis écrit. La pose se fait généralement de l'intérieur, sans travaux de construction.",
-      "Nous installons aussi dans les villes voisines : <a href=\"/locations/pointe-claire/\">Pointe-Claire</a>, <a href=\"/locations/kirkland/\">Kirkland</a>, <a href=\"/locations/dollard-des-ormeaux/\">Dollard-Des Ormeaux</a> et <a href=\"/locations/beaconsfield/\">Beaconsfield</a>, ainsi qu'à Dorval. Voyez aussi notre page <a href=\"/locations/ouest-de-lile/\">Ouest-de-l'Île</a>.",
+      "Nous installons aussi dans les villes voisines : <a href=\"/locations/pointe-claire/\">Pointe-Claire</a>, <a href=\"/locations/kirkland/\">Kirkland</a>, <a href=\"/locations/dollard-des-ormeaux/\">Dollard-des-Ormeaux</a> et <a href=\"/locations/beaconsfield/\">Beaconsfield</a>, ainsi qu'à Dorval. Voyez aussi notre page <a href=\"/locations/ouest-de-lile/\">Ouest-de-l'Île</a>.",
     ] },
   ],
   project: projectFr,
@@ -114,7 +114,7 @@ export const pierrefondsEn: InfoContent = {
     ] },
     { heading: 'What happens during a visit', paragraphs: [
       'We start with the glass: single, double, sealed unit, with or without a low-emissivity coating. This check matters, because some darker films do not suit some glazing. We note which way the window faces, when the room becomes a problem and what you want to keep, then give you a written quote. Installation is usually done from inside, with no construction work.',
-      'We also install in the neighbouring cities: <a href="/en/locations/pointe-claire/">Pointe-Claire</a>, <a href="/en/locations/kirkland/">Kirkland</a>, <a href="/en/locations/dollard-des-ormeaux/">Dollard-Des Ormeaux</a> and <a href="/en/locations/beaconsfield/">Beaconsfield</a>, as well as Dorval. See also our <a href="/en/locations/west-island/">West Island</a> page.',
+      'We also install in the neighbouring cities: <a href="/en/locations/pointe-claire/">Pointe-Claire</a>, <a href="/en/locations/kirkland/">Kirkland</a>, <a href="/en/locations/dollard-des-ormeaux/">Dollard-des-Ormeaux</a> and <a href="/en/locations/beaconsfield/">Beaconsfield</a>, as well as Dorval. See also our <a href="/en/locations/west-island/">West Island</a> page.',
     ] },
   ],
   project: projectEn,
@@ -160,13 +160,13 @@ export const westIslandFr: InfoContent = {
       "Les <strong>solariums</strong> demandent plus de prudence. Ils sont vitrés sur plusieurs côtés et parfois au plafond, avec des verres qui ne supportent pas tous un film absorbant. Nous identifions chaque vitrage avant de proposer une solution, et nous vous disons clairement si la pellicule seule ne suffira pas à rendre la pièce confortable.",
     ] },
     { heading: "Nos villes dans l'Ouest-de-l'Île", paragraphs: [
-      "Choisissez votre ville : <a href=\"/locations/pierrefonds/\">Pierrefonds-Roxboro</a>, <a href=\"/locations/pointe-claire/\">Pointe-Claire</a>, <a href=\"/locations/kirkland/\">Kirkland</a>, <a href=\"/locations/dollard-des-ormeaux/\">Dollard-Des Ormeaux</a> et <a href=\"/locations/beaconsfield/\">Beaconsfield</a>. Nous nous déplaçons aussi à Dorval et dans les environs.",
+      "Choisissez votre ville : <a href=\"/locations/pierrefonds/\">Pierrefonds-Roxboro</a>, <a href=\"/locations/pointe-claire/\">Pointe-Claire</a>, <a href=\"/locations/kirkland/\">Kirkland</a>, <a href=\"/locations/dollard-des-ormeaux/\">Dollard-des-Ormeaux</a> et <a href=\"/locations/beaconsfield/\">Beaconsfield</a>. Nous nous déplaçons aussi à Dorval et dans les environs.",
       "La visite est gratuite. Nous mesurons, nous identifions le vitrage, nous comparons des échantillons sur vos fenêtres et nous vous remettons un devis écrit. La pose se fait généralement de l'intérieur, sans travaux.",
     ] },
   ],
   project: projectFr,
   faqs: [
-    { question: "Quelles villes de l'Ouest-de-l'Île desservez-vous ?", answer: "Nous desservons notamment Pierrefonds-Roxboro, Pointe-Claire, Kirkland, Dollard-Des Ormeaux, Beaconsfield et Dorval. Si votre adresse se trouve ailleurs dans l'Ouest-de-l'Île, communiquez avec nous : nous confirmons rapidement si nous pouvons nous déplacer. L'évaluation à domicile et le devis écrit sont gratuits et sans engagement." },
+    { question: "Quelles villes de l'Ouest-de-l'Île desservez-vous ?", answer: "Nous desservons notamment Pierrefonds-Roxboro, Pointe-Claire, Kirkland, Dollard-des-Ormeaux, Beaconsfield et Dorval. Si votre adresse se trouve ailleurs dans l'Ouest-de-l'Île, communiquez avec nous : nous confirmons rapidement si nous pouvons nous déplacer. L'évaluation à domicile et le devis écrit sont gratuits et sans engagement." },
     { question: 'La pellicule est-elle utile en hiver ?', answer: "Elle sert surtout l'été, mais elle agit toute l'année sur les rayons UV, l'intimité et la tenue du verre en cas de bris. Un film solaire réduit aussi une partie de la chaleur que le soleil d'hiver apporte. Sur une façade sud très ensoleillée, nous comparons les deux effets avec vous avant de recommander." },
     { question: "Combien de temps prend l'installation ?", answer: "La plupart des projets résidentiels se font en une seule journée, parfois en quelques heures pour deux ou trois fenêtres. La durée dépend du nombre de vitres, de leur taille et de l'accès. La pellicule demande ensuite un temps de séchage pendant lequel de légères traces ou de petites poches d'eau peuvent rester visibles." },
   ],
@@ -207,13 +207,13 @@ export const westIslandEn: InfoContent = {
       '<strong>Sunrooms</strong> call for more care. They are glazed on several sides and sometimes overhead, with glass that does not always tolerate an absorbing film. We identify each pane before proposing a solution, and we tell you plainly if film alone will not make the room comfortable.',
     ] },
     { heading: 'Our West Island cities', paragraphs: [
-      'Pick your city: <a href="/en/locations/pierrefonds/">Pierrefonds-Roxboro</a>, <a href="/en/locations/pointe-claire/">Pointe-Claire</a>, <a href="/en/locations/kirkland/">Kirkland</a>, <a href="/en/locations/dollard-des-ormeaux/">Dollard-Des Ormeaux</a> and <a href="/en/locations/beaconsfield/">Beaconsfield</a>. We also travel to Dorval and the surrounding area.',
+      'Pick your city: <a href="/en/locations/pierrefonds/">Pierrefonds-Roxboro</a>, <a href="/en/locations/pointe-claire/">Pointe-Claire</a>, <a href="/en/locations/kirkland/">Kirkland</a>, <a href="/en/locations/dollard-des-ormeaux/">Dollard-des-Ormeaux</a> and <a href="/en/locations/beaconsfield/">Beaconsfield</a>. We also travel to Dorval and the surrounding area.',
       'The visit is free. We measure, identify the glazing, compare samples on your own windows and give you a written quote. Installation is usually done from inside, with no construction.',
     ] },
   ],
   project: projectEn,
   faqs: [
-    { question: 'Which West Island cities do you serve?', answer: 'We serve Pierrefonds-Roxboro, Pointe-Claire, Kirkland, Dollard-Des Ormeaux, Beaconsfield and Dorval, among others. If your address is elsewhere on the West Island, get in touch and we will quickly confirm whether we can come. The in-home assessment and the written quote are free and carry no obligation.' },
+    { question: 'Which West Island cities do you serve?', answer: 'We serve Pierrefonds-Roxboro, Pointe-Claire, Kirkland, Dollard-des-Ormeaux, Beaconsfield and Dorval, among others. If your address is elsewhere on the West Island, get in touch and we will quickly confirm whether we can come. The in-home assessment and the written quote are free and carry no obligation.' },
     { question: 'Is window film useful in winter?', answer: 'It matters most in summer, but it works all year on UV rays, privacy and holding glass together if it breaks. Solar film also reduces some of the warmth that winter sun provides. On a very sunny south wall, we go over both effects with you before making any recommendation.' },
     { question: 'How long does installation take?', answer: 'Most residential projects are completed in a single day, sometimes in a few hours for two or three windows. It depends on the number of panes, their size and access. The film then needs drying time, during which slight haze or small water pockets can remain visible before they disappear.' },
   ],

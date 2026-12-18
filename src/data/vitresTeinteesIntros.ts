@@ -88,9 +88,9 @@ export const vitresTeinteesIntros: Record<string, VitresTeinteesIntro> = {
   },
   'dollard-des-ormeaux': {
     paragraph1:
-      "Les bungalows et split-level des années 60-70 de Dollard-Des Ormeaux ont typiquement de grandes fenêtres avant donnant directement sur la rue. Des vitres teintées y règlent deux problèmes à la fois : la chaleur en après-midi et le vis-à-vis avec les voisins d'en face.",
+      "Les bungalows et split-level des années 60-70 de Dollard-des-Ormeaux ont typiquement de grandes fenêtres avant donnant directement sur la rue. Des vitres teintées y règlent deux problèmes à la fois : la chaleur en après-midi et le vis-à-vis avec les voisins d'en face.",
     paragraph2:
-      "Nos techniciens se déplacent directement chez vous à Dollard-Des Ormeaux pour évaluer vos fenêtres et vous proposer la bonne teinte selon votre exposition — estimation gratuite, sans pression.",
+      "Nos techniciens se déplacent directement chez vous à Dollard-des-Ormeaux pour évaluer vos fenêtres et vous proposer la bonne teinte selon votre exposition — estimation gratuite, sans pression.",
     windowType: 'fenêtres avant de bungalows donnant sur rue',
   },
   kirkland: {

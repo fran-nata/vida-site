@@ -15,7 +15,7 @@ export const cityFlavorEn: Record<string, string> = {
   boisbriand: 'Boisbriand, near the Rivière des Mille Îles, is a family-oriented area with many single-family homes and large rear windows.',
   beaconsfield: 'Beaconsfield is one of the most established parts of the West Island, with large treed properties near the water.',
   'pointe-claire': 'Between the old village on Lac Saint-Louis and the Saint-Jean Boulevard commercial strip, Pointe-Claire mixes homes with large-window storefronts.',
-  'dollard-des-ormeaux': 'Dollard-Des Ormeaux is mostly 1960s-70s bungalows and split-levels, with large front windows facing the street.',
+  'dollard-des-ormeaux': 'Dollard-des-Ormeaux is mostly 1960s-70s bungalows and split-levels, with large front windows facing the street.',
   kirkland: 'Kirkland shares the quiet residential feel of the rest of the West Island — tree-lined streets, bungalows with big windows.',
   'vaudreuil-dorion': 'Vaudreuil-Dorion, where the Ottawa River meets the St. Lawrence, is in strong residential and commercial growth.',
   'saint-lazare': 'Saint-Lazare is more semi-rural, with large wooded lots, generous glazing, and direct sun exposure for much of the day.',

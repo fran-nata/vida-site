@@ -51,8 +51,8 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
       "Nos techniciens se déplacent directement chez vous à Pointe-Claire pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "dollard-des-ormeaux": [
-      "Dollard-Des Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. C'est exactement le genre d'exposition où la pellicule solaire fait une vraie différence : jusqu'à 80% de rejet de chaleur et 99% des UV bloqués, sans assombrir la pièce ni changer une fenêtre.",
-      "Nos techniciens se déplacent directement chez vous à Dollard-Des Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
+      "Dollard-des-Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. C'est exactement le genre d'exposition où la pellicule solaire fait une vraie différence : jusqu'à 80% de rejet de chaleur et 99% des UV bloqués, sans assombrir la pièce ni changer une fenêtre.",
+      "Nos techniciens se déplacent directement chez vous à Dollard-des-Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "kirkland": [
       "Kirkland partage le profil résidentiel calme de l'Ouest-de-l'Île — rues bordées d'arbres, bungalows à grandes fenêtres. C'est exactement le genre d'exposition où la pellicule solaire fait une vraie différence : jusqu'à 80% de rejet de chaleur et 99% des UV bloqués, sans assombrir la pièce ni changer une fenêtre.",
@@ -125,8 +125,8 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
       "Nos techniciens se déplacent directement chez vous à Pointe-Claire pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "dollard-des-ormeaux": [
-      "Dollard-Des Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. Sur ce type de façade, l'intimité est souvent le premier irritant — la pellicule givrée règle ça en gardant la lumière naturelle, sans avoir à fermer les rideaux à longueur de journée.",
-      "Nos techniciens se déplacent directement chez vous à Dollard-Des Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
+      "Dollard-des-Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. Sur ce type de façade, l'intimité est souvent le premier irritant — la pellicule givrée règle ça en gardant la lumière naturelle, sans avoir à fermer les rideaux à longueur de journée.",
+      "Nos techniciens se déplacent directement chez vous à Dollard-des-Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "kirkland": [
       "Kirkland partage le profil résidentiel calme de l'Ouest-de-l'Île — rues bordées d'arbres, bungalows à grandes fenêtres. Sur ce type de façade, l'intimité est souvent le premier irritant — la pellicule givrée règle ça en gardant la lumière naturelle, sans avoir à fermer les rideaux à longueur de journée.",
@@ -199,8 +199,8 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
       "Nos techniciens se déplacent directement chez vous à Pointe-Claire pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "dollard-des-ormeaux": [
-      "Dollard-Des Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. Sur ce genre de vitrage, renforcer le verre existant avec une pellicule de sécurité coûte une fraction du prix d'un remplacement, et ralentit sérieusement un bris ou une tentative d'entrée.",
-      "Nos techniciens se déplacent directement chez vous à Dollard-Des Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
+      "Dollard-des-Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. Sur ce genre de vitrage, renforcer le verre existant avec une pellicule de sécurité coûte une fraction du prix d'un remplacement, et ralentit sérieusement un bris ou une tentative d'entrée.",
+      "Nos techniciens se déplacent directement chez vous à Dollard-des-Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "kirkland": [
       "Kirkland partage le profil résidentiel calme de l'Ouest-de-l'Île — rues bordées d'arbres, bungalows à grandes fenêtres. Sur ce genre de vitrage, renforcer le verre existant avec une pellicule de sécurité coûte une fraction du prix d'un remplacement, et ralentit sérieusement un bris ou une tentative d'entrée.",
@@ -273,8 +273,8 @@ export const comboIntros: Record<string, Record<string, [string, string]>> = {
       "Nos techniciens se déplacent directement chez vous à Pointe-Claire pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "dollard-des-ormeaux": [
-      "Dollard-Des Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. Un fini givré personnalisé change la perception de ces surfaces vitrées en une seule visite — populaire ici autant pour les résidences que pour les commerces et bureaux.",
-      "Nos techniciens se déplacent directement chez vous à Dollard-Des Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
+      "Dollard-des-Ormeaux compte surtout des bungalows et split-level des années 60-70, avec de grandes fenêtres à l'avant donnant sur la rue. Un fini givré personnalisé change la perception de ces surfaces vitrées en une seule visite — populaire ici autant pour les résidences que pour les commerces et bureaux.",
+      "Nos techniciens se déplacent directement chez vous à Dollard-des-Ormeaux pour évaluer vos fenêtres et proposer la bonne solution — pas de pression, pas de vente à rabais, juste une estimation gratuite et un avis honnête."
     ],
     "kirkland": [
       "Kirkland partage le profil résidentiel calme de l'Ouest-de-l'Île — rues bordées d'arbres, bungalows à grandes fenêtres. Un fini givré personnalisé change la perception de ces surfaces vitrées en une seule visite — populaire ici autant pour les résidences que pour les commerces et bureaux.",

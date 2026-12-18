@@ -46,8 +46,8 @@ export const locationIntros: Record<string, [string, string]> = {
     "Nos techniciens installent la pellicule solaire, d'intimité, de sécurité et décorative à Pointe-Claire et dans les environs — sans vous vendre plus que ce qu'il vous faut, et avec une estimation gratuite avant même de sortir l'outil."
   ],
   "dollard-des-ormeaux": [
-    "Dollard-Des Ormeaux compte surtout des bungalows et split-level construits dans les années 60 et 70, avec de grandes fenêtres à l'avant qui donnent directement sur la rue. C'est le profil parfait pour la pellicule d'intimité — beaucoup de nos clients ici nous appellent d'abord pour ça, puis ajoutent la pellicule solaire ensuite.",
-    "Nos techniciens installent la pellicule solaire, d'intimité, de sécurité et décorative à Dollard-Des Ormeaux et dans les environs — sans vous vendre plus que ce qu'il vous faut, et avec une estimation gratuite avant même de sortir l'outil."
+    "Dollard-des-Ormeaux compte surtout des bungalows et split-level construits dans les années 60 et 70, avec de grandes fenêtres à l'avant qui donnent directement sur la rue. C'est le profil parfait pour la pellicule d'intimité — beaucoup de nos clients ici nous appellent d'abord pour ça, puis ajoutent la pellicule solaire ensuite.",
+    "Nos techniciens installent la pellicule solaire, d'intimité, de sécurité et décorative à Dollard-des-Ormeaux et dans les environs — sans vous vendre plus que ce qu'il vous faut, et avec une estimation gratuite avant même de sortir l'outil."
   ],
   "kirkland": [
     "Kirkland partage le profil résidentiel calme du reste de l'Ouest-de-l'Île — rues bordées d'arbres, bungalows et maisons à un étage avec de grandes fenêtres. Beaucoup de propriétaires ici nous contactent pour la pellicule de sécurité sur les portes-fenêtres arrière, en plus du confort thermique.",

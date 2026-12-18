@@ -39,7 +39,7 @@ const SOURCES = [
   [/\/applications\//, () => data(/^application/)],
   [/\/(projets|projects)\//, () => data(/^projects/)],
   [/\/(produits|products)\//, () => data(/^products/)],
-  [/\/(sujets|topics)\//, () => data(/^taxonomy/)],
+  [/\/(sujets|topics)\//, () => data(/^(taxonomy|projects)/)],
 ];
 
 /** The page template that renders a URL path. */
@@ -57,13 +57,39 @@ function template(path) {
   return `${dir}/index.astro`;
 }
 
+// Parts shared by many pages: a change there is not a change to any one page's own content.
+// (Pages that do show them, like the project pages, list their data in SOURCES below.)
+const CHROME = new RegExp(
+  '^src/(' +
+    'components/(Layout|Header|Footer|Analytics|Breadcrumb|CookieBanner|Search|ContactCta|FeaturedProject|RelatedContent|LocationCard|ImagePlaceholder)[^/]*\\.' +
+    '|lib/(site|schema|seo|media)\\.' +
+    '|data/(projects|services|servicesEn|cities|taxonomy|seoTitles)\\.' +
+  ')',
+);
+
+/** A file plus everything it imports from src/ (components, data, helpers), except the chrome. */
+function closure(file, seen = new Set()) {
+  if (!file || seen.has(file) || CHROME.test(file) || !fs.existsSync(file)) return seen;
+  seen.add(file);
+  if (!/\.(astro|ts|mjs|js)$/.test(file)) return seen;
+  const src = fs.readFileSync(file, 'utf8');
+  for (const m of src.matchAll(/(?:import|export)\s[^'"]*?from\s+['"](\.[^'"]+)['"]|import\s+['"](\.[^'"]+)['"]/g)) {
+    const base = new URL((m[1] ?? m[2]), 'file:///' + file).pathname.slice(1);
+    const hit = ['', '.ts', '.mjs', '.js', '.astro', '/index.ts', '/index.mjs'].map((e) => base + e).find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
+    if (hit) closure(hit, seen);
+  }
+  return seen;
+}
+
 export function lastmodFor(url) {
   const path = new URL(url).pathname;
   const files = [];
   const post = path.match(/^\/(en\/)?blog\/([^/]+)\/$/);
-  if (post) files.push(`src/content/${post[1] ? 'blog-en' : 'blog'}/${post[2]}.md`);
-  else {
-    files.push(template(path));
+  if (post) {
+    files.push(`src/content/${post[1] ? 'blog-en' : 'blog'}/${post[2]}.md`);
+    files.push(...closure(template(path)));
+  } else {
+    files.push(...closure(template(path)));
     files.push(...(SOURCES.find(([re]) => re.test(path))?.[1]() ?? []));
     const blogIndex = path.match(/^\/(en\/)?blog\/$/);
     if (blogIndex) {

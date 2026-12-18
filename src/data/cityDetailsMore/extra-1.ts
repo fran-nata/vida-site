@@ -1,4 +1,4 @@
-/** Third section and question: Montréal, Dollard-Des Ormeaux, Beaconsfield. */
+/** Third section and question: Montréal, Dollard-des-Ormeaux, Beaconsfield. */
 export default {
   montreal: {
     'pellicule-solaire': {

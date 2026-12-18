@@ -16,7 +16,7 @@ export const cities: City[] = [
   { slug: 'boisbriand', name: 'Boisbriand', region: 'les Laurentides' },
   { slug: 'beaconsfield', name: 'Beaconsfield', region: "l'Ouest-de-l'Île de Montréal" },
   { slug: 'pointe-claire', name: 'Pointe-Claire', region: "l'Ouest-de-l'Île de Montréal" },
-  { slug: 'dollard-des-ormeaux', name: 'Dollard-Des Ormeaux', region: "l'Ouest-de-l'Île de Montréal" },
+  { slug: 'dollard-des-ormeaux', name: 'Dollard-des-Ormeaux', region: "l'Ouest-de-l'Île de Montréal" },
   { slug: 'kirkland', name: 'Kirkland', region: "l'Ouest-de-l'Île de Montréal" },
   { slug: 'vaudreuil-dorion', name: 'Vaudreuil-Dorion', region: 'Vaudreuil-Soulanges' },
   { slug: 'saint-lazare', name: 'Saint-Lazare', region: 'Vaudreuil-Soulanges' },

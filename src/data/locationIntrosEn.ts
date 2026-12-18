@@ -46,8 +46,8 @@ export const locationIntrosEn: Record<string, [string, string]> = {
     "Our technicians install heat control, privacy, security, and decorative window film in Pointe-Claire and nearby — never selling you more than you need, with a free estimate before we even take out a tool.",
   ],
   'dollard-des-ormeaux': [
-    "Dollard-Des Ormeaux is mostly 1960s-70s bungalows and split-levels, with large front windows facing directly onto the street. It's the perfect profile for privacy film — many of our clients here call first for that, then add heat control film afterward.",
-    "Our technicians install heat control, privacy, security, and decorative window film in Dollard-Des Ormeaux and nearby — never selling you more than you need, with a free estimate before we even take out a tool.",
+    "Dollard-des-Ormeaux is mostly 1960s-70s bungalows and split-levels, with large front windows facing directly onto the street. It's the perfect profile for privacy film — many of our clients here call first for that, then add heat control film afterward.",
+    "Our technicians install heat control, privacy, security, and decorative window film in Dollard-des-Ormeaux and nearby — never selling you more than you need, with a free estimate before we even take out a tool.",
   ],
   kirkland: [
     "Kirkland shares the quiet residential character of the rest of the West Island — tree-lined streets, bungalows and single-story homes with large windows. Many homeowners here reach out for security film on rear patio doors, in addition to thermal comfort.",

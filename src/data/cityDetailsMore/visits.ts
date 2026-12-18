@@ -12,12 +12,12 @@ export default {
   },
   "dollard-des-ormeaux": {
     fr: [
-      "Une visite à Dollard-Des Ormeaux",
-      "La plupart des maisons de Dollard-Des Ormeaux ont une entrée privée et un stationnement, ce qui simplifie la visite. Avant qu’on arrive, faites le tour des pièces et notez les fenêtres qui vous dérangent, avec l’heure de la journée. Dans une maison à paliers, indiquez celles qui sont situées au-dessus d’un escalier ou d’un vide, pour que l’équipement soit adapté. Si une partie des fenêtres a été remplacée, essayez de retrouver l’année et le fabricant : ces renseignements figurent souvent sur une étiquette ou sur la facture. Des photos prises de l’intérieur et de la rue nous donnent une bonne première idée.",
+      "Une visite à Dollard-des-Ormeaux",
+      "La plupart des maisons de Dollard-des-Ormeaux ont une entrée privée et un stationnement, ce qui simplifie la visite. Avant qu’on arrive, faites le tour des pièces et notez les fenêtres qui vous dérangent, avec l’heure de la journée. Dans une maison à paliers, indiquez celles qui sont situées au-dessus d’un escalier ou d’un vide, pour que l’équipement soit adapté. Si une partie des fenêtres a été remplacée, essayez de retrouver l’année et le fabricant : ces renseignements figurent souvent sur une étiquette ou sur la facture. Des photos prises de l’intérieur et de la rue nous donnent une bonne première idée.",
     ],
     en: [
-      "A visit in Dollard-Des Ormeaux",
-      "Most Dollard-Des Ormeaux homes have a private entrance and driveway, which makes a visit simple. Before we arrive, walk through the rooms and note which windows bother you and at what time of day. In a split-level, point out those above a staircase or open space so the equipment suits. If some windows have been replaced, try to find the year and maker, often shown on a label or the invoice. Photos taken from inside and from the street give us a good first idea.",
+      "A visit in Dollard-des-Ormeaux",
+      "Most Dollard-des-Ormeaux homes have a private entrance and driveway, which makes a visit simple. Before we arrive, walk through the rooms and note which windows bother you and at what time of day. In a split-level, point out those above a staircase or open space so the equipment suits. If some windows have been replaced, try to find the year and maker, often shown on a label or the invoice. Photos taken from inside and from the street give us a good first idea.",
     ],
   },
   "beaconsfield": {

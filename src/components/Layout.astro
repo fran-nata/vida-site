@@ -21,8 +21,10 @@ interface Props {
   /** Absolute path (leading slash) of the social preview image. */
   ogImage?: string;
   ogType?: 'website' | 'article';
+  /** Keeps a page out of search results. */
+  noindex?: boolean;
 }
-const { title, description: rawDescription, canonicalPath, lang = 'fr', alternatePath, ogImage = '/images/quartier-residentiel-grand-montreal-pellicule-fenetre.jpg', ogType = 'website' } = Astro.props;
+const { title, description: rawDescription, canonicalPath, lang = 'fr', alternatePath, ogImage = '/images/quartier-residentiel-grand-montreal-pellicule-fenetre.jpg', ogType = 'website', noindex = false } = Astro.props;
 const description = fitDescription(rawDescription);
 if (import.meta.env.PROD && (title.length > 65 || description.length > 165 || description.length < 70)) {
   console.warn(`[seo] ${canonicalPath}: title ${title.length} chars, description ${description.length} chars`);
@@ -65,6 +67,7 @@ const homeCrumbLd = canonicalPath === '/' || canonicalPath === '/en/'
       />
     </noscript>
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={ogType} />

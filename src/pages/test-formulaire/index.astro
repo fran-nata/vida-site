@@ -1,0 +1,19 @@
+---
+// A trial of another quote form. Not linked from anywhere, hidden from search engines
+// and left out of the sitemap. The homepage estimator is unchanged.
+import Layout from '../../components/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+<Layout
+  title="Essai du formulaire d’estimation | Vida Vitres"
+  description="Page d’essai d’un nouveau formulaire d’estimation pour les pellicules de fenêtres Vida Vitres, à Montréal et dans les environs."
+  canonicalPath="/test-formulaire/"
+  noindex
+>
+  <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Essai du formulaire' }]} />
+  <section class="max-w-[720px] mx-auto px-5 sm:px-8 py-8 sm:py-12" data-pagefind-ignore="all">
+    <h1 class="font-heading text-[28px] sm:text-[36px] font-bold tracking-tight text-center mb-8">Estimez votre projet</h1>
+    <div data-vv-asset="estimateur-de-pellicule-pour-fenetres" data-vv-placement="test-formulaire" data-vv-locale="fr"></div>
+    <script is:inline async src="https://vida-vitres-app.pages.dev/embed.js"></script>
+  </section>
+</Layout>

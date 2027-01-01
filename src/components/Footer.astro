@@ -46,8 +46,8 @@ const popularCities = cities.slice(0, 3);
             <a href={site.phoneHref} class="flex items-center gap-2"><span aria-hidden="true">📞</span> {site.phone}</a>
             <a href={site.emailHref} class="flex items-center gap-2"><span aria-hidden="true">✉️</span> {site.email}</a>
             <a href={site.googleProfile} target="_blank" rel="noopener">Read our Google reviews</a>
-            <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
-            <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+            <a href={site.facebook} target="_blank" rel="noopener" class="flex items-center gap-2"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" class="shrink-0" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.08V12h3.02V9.36c0-2.99 1.79-4.64 4.52-4.64 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.92-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg> Facebook</a>
+            <a href={site.instagram} target="_blank" rel="noopener" class="flex items-center gap-2"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" class="shrink-0" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg> Instagram</a>
             <a href="/en/about/">About</a>
             <a href="/en/blog/">Blog</a>
             <a href="/en/guides/">Guides</a>
@@ -91,8 +91,8 @@ const popularCities = cities.slice(0, 3);
             <a href={site.phoneHref} class="flex items-center gap-2"><span aria-hidden="true">📞</span> {site.phone}</a>
             <a href={site.emailHref} class="flex items-center gap-2"><span aria-hidden="true">✉️</span> {site.email}</a>
             <a href={site.googleProfile} target="_blank" rel="noopener">Lire nos avis Google</a>
-            <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
-            <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+            <a href={site.facebook} target="_blank" rel="noopener" class="flex items-center gap-2"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" class="shrink-0" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.08V12h3.02V9.36c0-2.99 1.79-4.64 4.52-4.64 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.92-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z"/></svg> Facebook</a>
+            <a href={site.instagram} target="_blank" rel="noopener" class="flex items-center gap-2"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" class="shrink-0" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg> Instagram</a>
             <a href="/a-propos/">À propos</a>
             <a href="/blog/">Blogue</a>
             <a href="/guides/">Guides pratiques</a>
@@ -106,7 +106,7 @@ const popularCities = cities.slice(0, 3);
       </div>
     )}
     <div class="border-t border-white/10 pt-6 flex items-center justify-between flex-wrap gap-3 text-[13px]">
-      <span>© 2026 {site.name}. {isEn ? 'All rights reserved.' : 'Tous droits réservés.'}</span>
+      <span>© {new Date().getFullYear()} {site.name}. {isEn ? 'All rights reserved.' : 'Tous droits réservés.'}</span>
       <div class="flex items-center gap-5 flex-wrap">
         <a href={isEn ? '/en/privacy-policy/' : '/politique-de-confidentialite/'} class="text-footer-muted hover:text-white transition-colors duration-200">{isEn ? 'Privacy Policy' : 'Politique de confidentialité'}</a>
         <a href={isEn ? '/en/terms-of-use/' : '/conditions-utilisation/'} class="text-footer-muted hover:text-white transition-colors duration-200">{isEn ? 'Terms of Use' : "Conditions d'utilisation"}</a>

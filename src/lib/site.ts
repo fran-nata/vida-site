@@ -6,4 +6,6 @@ export const site = {
   email: 'info@vidavitres.com',
   emailHref: 'mailto:info@vidavitres.com',
   googleProfile: 'https://share.google/BTdQlTKFoTukEgKV4',
+  facebook: 'https://www.facebook.com/vidavitres',
+  instagram: 'https://www.instagram.com/vidavitres',
 };
